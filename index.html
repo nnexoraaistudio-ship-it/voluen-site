@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Voluen — Tecnologia e inteligência para resolver problemas reais</title>
 <meta name="description" content="A Voluen é uma empresa brasileira de tecnologia que desenvolve plataformas e soluções inteligentes para resolver desafios reais da sociedade e das organizações." />
@@ -13,6 +14,8 @@
 <link rel="icon" href="favicon-32.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <script>
+  // Segurança: o site não abre dentro de outro site (evita golpes de clique escondido).
+  if (window.top !== window.self) { window.top.location = window.self.location; }
   // Links antigos (voluen.com.br/#/...) eram do Imperatriz em Alerta: levam para o novo endereço.
   if (location.hash.indexOf('#/') === 0) location.replace('https://imperatriz.voluen.com.br/' + location.hash);
 </script>
@@ -27,7 +30,6 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:#fff;l
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.2}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 header{background:linear-gradient(135deg,var(--azul),var(--noite));color:#fff;padding:28px 0 72px}
-header img{height:40px;display:block;margin-bottom:64px}
 header h1{font-size:clamp(30px,5vw,48px);max-width:680px;font-weight:700}
 header p{margin-top:18px;max-width:620px;font-size:18px;opacity:.9}
 section{padding:56px 0}
@@ -44,16 +46,45 @@ h2{font-size:28px;color:var(--noite);margin-bottom:18px;font-weight:700}
 a{color:var(--azul)}
 footer{background:var(--noite);color:#cfe0f5;padding:32px 0;font-size:14px}
 footer a{color:#fff}
+
+html{scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,43,90,.92);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav img{height:26px;margin:0;display:block}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
+nav a:hover{opacity:1}
+@media(max-width:640px){nav ul{gap:14px}nav li.opc{display:none}}
+header{position:relative;overflow:hidden;padding:0 0 96px}
+header .hero{position:relative;z-index:1;padding-top:72px}
+header::before,header::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(43,179,230,.35)}
+header::before{width:520px;height:520px;right:-140px;top:40px}
+header::after{width:300px;height:300px;right:-30px;top:150px;border-color:rgba(43,179,230,.55);box-shadow:0 0 0 60px rgba(43,179,230,.06)}
+header .ponto{position:absolute;right:104px;top:260px;width:18px;height:18px;border-radius:50%;background:var(--ciano);box-shadow:0 0 30px 8px rgba(43,179,230,.6)}
+header .eyebrow{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ciano);margin-bottom:14px}
+.eyebrow2{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ciano);margin-bottom:8px}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(7,43,90,.10)}
+.valores{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.num{font-family:Outfit,sans-serif;font-weight:700;font-size:30px;color:var(--ciano);line-height:1;margin-bottom:10px}
+.faixa{background:linear-gradient(135deg,var(--azul),var(--noite));color:#fff;text-align:center;padding:48px 0}
+.faixa p{font-family:Outfit,sans-serif;font-size:clamp(20px,3vw,28px);font-weight:600;max-width:760px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<nav><div class="wrap">
   <img src="logo-branco.svg" alt="voluen" />
+  <ul><li class="opc"><a href="#quem">Quem somos</a></li><li class="opc"><a href="#atuacao">Atuação</a></li><li><a href="#produto">Produto</a></li><li><a href="#contato">Contato</a></li></ul>
+</div></nav>
+<header><span class="ponto"></span><div class="wrap hero">
+  <span class="eyebrow">Empresa brasileira de tecnologia</span>
   <h1>Tecnologia e inteligência para resolver problemas reais.</h1>
   <p>A Voluen é uma empresa de tecnologia que desenvolve plataformas, sistemas e soluções inteligentes para a sociedade, as organizações e os serviços essenciais.</p>
 </div></header>
 
-<section><div class="wrap">
+<section id="quem"><div class="wrap">
+  <span class="eyebrow2">A Voluen</span>
   <h2>Quem somos</h2>
   <p>Conectamos pessoas, dados e instituições para transformar problemas em informação, melhorar processos e apoiar decisões.</p>
   <div class="grade">
@@ -62,18 +93,22 @@ footer a{color:#fff}
   </div>
 </div></section>
 
+<div class="faixa"><div class="wrap"><p>Transformamos problemas reais em informação, e informação em decisões melhores.</p></div></div>
+
 <section class="gelo"><div class="wrap">
+  <span class="eyebrow2">O que nos guia</span>
   <h2>Nossos valores</h2>
-  <div class="grade">
-    <div class="card"><h3>Propósito</h3><p>Desenvolvemos tecnologia com objetivos claros e impacto real.</p></div>
-    <div class="card"><h3>Inteligência</h3><p>Transformamos dados e conhecimento em decisões e soluções melhores.</p></div>
-    <div class="card"><h3>Confiabilidade</h3><p>Construímos relações de confiança e cumprimos o que prometemos.</p></div>
-    <div class="card"><h3>Evolução contínua</h3><p>Aprendemos, inovamos e aprimoramos nossas soluções constantemente.</p></div>
-    <div class="card"><h3>Responsabilidade</h3><p>Agimos com ética, transparência e respeito às pessoas, aos dados e aos recursos envolvidos.</p></div>
+  <div class="grade valores">
+    <div class="card"><div class="num">01</div><h3>Propósito</h3><p>Desenvolvemos tecnologia com objetivos claros e impacto real.</p></div>
+    <div class="card"><div class="num">02</div><h3>Inteligência</h3><p>Transformamos dados e conhecimento em decisões e soluções melhores.</p></div>
+    <div class="card"><div class="num">03</div><h3>Confiabilidade</h3><p>Construímos relações de confiança e cumprimos o que prometemos.</p></div>
+    <div class="card"><div class="num">04</div><h3>Evolução contínua</h3><p>Aprendemos, inovamos e aprimoramos nossas soluções constantemente.</p></div>
+    <div class="card"><div class="num">05</div><h3>Responsabilidade</h3><p>Agimos com ética, transparência e respeito às pessoas, aos dados e aos recursos envolvidos.</p></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="atuacao"><div class="wrap">
+  <span class="eyebrow2">Frentes de atuação</span>
   <h2>Onde atuamos</h2>
   <div class="grade">
     <div class="card"><h3>Tecnologia urbana e ambiental</h3><p>Cidades, infraestrutura, meio ambiente e gestão territorial.</p></div>
@@ -83,7 +118,8 @@ footer a{color:#fff}
   <p class="nota">Começamos pelas soluções urbanas. As demais frentes são possibilidades de atuação progressiva.</p>
 </div></section>
 
-<section class="gelo"><div class="wrap">
+<section class="gelo" id="produto"><div class="wrap">
+  <span class="eyebrow2">Em operação</span>
   <h2>Nosso primeiro produto</h2>
   <div class="produto">
     <h3>Imperatriz em Alerta</h3>
@@ -92,7 +128,8 @@ footer a{color:#fff}
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="contato"><div class="wrap">
+  <span class="eyebrow2">Fale com a gente</span>
   <h2>Contato</h2>
   <p>Para conversar com a Voluen: <a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a></p>
 </div></section>
