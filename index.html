@@ -160,6 +160,10 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .combo .op li{padding:9px 10px;border-radius:8px;font-size:15px;font-weight:400;color:#072B5A;cursor:pointer}
 .combo .op li.on,.combo .op li:hover{background:#F3F6FA;color:#0B4DA2}
 .combo .op li.vazio{color:rgba(7,43,90,.6);cursor:default}
+.redes{display:flex;gap:12px;margin-top:18px}
+.redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1.5px solid rgba(255,255,255,.45);margin:0;transition:background .2s,color .2s,transform .2s}
+.redes a:hover{background:#fff;color:#0B4DA2;transform:translateY(-2px)}
+.redes svg{width:20px;height:20px}
 /* footer */
 footer{background:#072B5A;color:rgba(255,255,255,.75);padding:56px 0 32px;font-size:14.5px}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -324,6 +328,7 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
     <p>Prefeituras, órgãos públicos, empresas e instituições: conte o desafio e a Voluen responde por e-mail.</p>
     <ul class="vant"><li>Retorno direto por e-mail</li><li>Conversa sem compromisso</li><li>Seus dados são usados só para este contato</li></ul>
     <a class="btn borda" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a>
+    <div class="redes"><a href="https://www.instagram.com/voluen.ofc" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Voluen" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/company/voluen-solu%C3%A7oes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Voluen" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9h3.2v10.5H4.5zM6.1 3.8a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM9.7 9h3v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.2v5.6h-3.2v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6v5.1H9.7z"/></svg></a><a href="https://www.youtube.com/channel/UCa5PRmnaFDjdW0UJkDZf11Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Voluen" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a></div>
   </div>
   <form class="form rv d1" method="POST" action="https://formsubmit.co/contato@voluen.com.br">
     <div id="ok" class="msg-ok" role="status" hidden><strong>Mensagem enviada!</strong> Recebemos o seu contato e responderemos em breve por e-mail.</div>
@@ -349,7 +354,7 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><img src="logo-branco.svg" alt="voluen" /><p>Tecnologia e inteligência para resolver problemas reais.</p></div>
+    <div><img src="logo-branco.svg" alt="voluen" /><p>Tecnologia e inteligência para resolver problemas reais.</p><div class="redes"><a href="https://www.instagram.com/voluen.ofc" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Voluen" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/company/voluen-solu%C3%A7oes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Voluen" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9h3.2v10.5H4.5zM6.1 3.8a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM9.7 9h3v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.2v5.6h-3.2v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6v5.1H9.7z"/></svg></a><a href="https://www.youtube.com/channel/UCa5PRmnaFDjdW0UJkDZf11Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Voluen" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a></div></div>
     <div><h4>Voluen</h4><a href="#quem">Quem somos</a><a href="#atuacao">Atuação</a><a href="#valores">Valores</a></div>
     <div><h4>Contato</h4><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="https://imperatriz.voluen.com.br/">Imperatriz em Alerta</a><span>Imperatriz, Maranhão</span></div>
   </div>
