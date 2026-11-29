@@ -24,116 +24,285 @@
 @font-face{font-family:Outfit;font-weight:700;src:url(fontes/Outfit_700Bold.ttf)}
 @font-face{font-family:Inter;font-weight:400;src:url(fontes/Inter_400Regular.ttf)}
 @font-face{font-family:Inter;font-weight:600;src:url(fontes/Inter_600SemiBold.ttf)}
-:root{--azul:#0B4DA2;--noite:#072B5A;--ciano:#2BB3E6;--gelo:#F3F6FA;--texto:#1b2a41}
+:root{--azul:#0B4DA2;--noite:#072B5A;--ciano:#2BB3E6;--gelo:#F3F6FA;--texto:#1b2a41;--mudo:#51627d;--grad:linear-gradient(135deg,#0B4DA2,#1A7FCB 60%,#2BB3E6)}
 *{box-sizing:border-box;margin:0}
-body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.2}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{background:linear-gradient(135deg,var(--azul),var(--noite));color:#fff;padding:28px 0 72px}
-header h1{font-size:clamp(30px,5vw,48px);max-width:680px;font-weight:700}
-header p{margin-top:18px;max-width:620px;font-size:18px;opacity:.9}
-section{padding:56px 0}
-section.gelo{background:var(--gelo)}
-h2{font-size:28px;color:var(--noite);margin-bottom:18px;font-weight:700}
-.grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:20px}
-.card{background:#fff;border-radius:14px;padding:20px;border:1px solid #dde5f0}
-.card h3{font-size:18px;color:var(--azul);margin-bottom:6px;font-weight:600}
-.card p{font-size:15px}
-.nota{font-size:14px;margin-top:16px;opacity:.75}
-.produto{background:linear-gradient(135deg,var(--azul),var(--noite));color:#fff;border-radius:16px;padding:28px}
-.produto h3{font-size:24px;margin-bottom:8px}
-.botao{display:inline-block;margin-top:16px;background:#fff;color:var(--azul);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:999px}
-a{color:var(--azul)}
-footer{background:var(--noite);color:#cfe0f5;padding:32px 0;font-size:14px}
-footer a{color:#fff}
-
 html{scroll-behavior:smooth}
-nav{position:sticky;top:0;z-index:5;background:rgba(7,43,90,.92);backdrop-filter:blur(8px)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-nav img{height:26px;margin:0;display:block}
-nav ul{display:flex;gap:22px;list-style:none;padding:0}
-nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
-nav a:hover{opacity:1}
-@media(max-width:640px){nav ul{gap:14px}nav li.opc{display:none}}
-header{position:relative;overflow:hidden;padding:0 0 96px}
-header .hero{position:relative;z-index:1;padding-top:72px}
-header::before,header::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(43,179,230,.35)}
-header::before{width:520px;height:520px;right:-140px;top:40px}
-header::after{width:300px;height:300px;right:-30px;top:150px;border-color:rgba(43,179,230,.55);box-shadow:0 0 0 60px rgba(43,179,230,.06)}
-header .ponto{position:absolute;right:104px;top:260px;width:18px;height:18px;border-radius:50%;background:var(--ciano);box-shadow:0 0 30px 8px rgba(43,179,230,.6)}
-header .eyebrow{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ciano);margin-bottom:14px}
-.eyebrow2{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ciano);margin-bottom:8px}
-.card{transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(7,43,90,.10)}
-.valores{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.num{font-family:Outfit,sans-serif;font-weight:700;font-size:30px;color:var(--ciano);line-height:1;margin-bottom:10px}
-.faixa{background:linear-gradient(135deg,var(--azul),var(--noite));color:#fff;text-align:center;padding:48px 0}
-.faixa p{font-family:Outfit,sans-serif;font-size:clamp(20px,3vw,28px);font-weight:600;max-width:760px;margin:0 auto}
-@media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.15;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--azul)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--azul);margin-bottom:12px}
+.escuro .eyebrow,header .eyebrow{color:var(--ciano)}
+h2{font-size:clamp(28px,4vw,40px);color:var(--noite);font-weight:700;margin-bottom:16px}
+.escuro h2{color:#fff}
+.lead{font-size:18px;color:var(--mudo);max-width:640px}
+section{padding:96px 0}
+.gelo{background:var(--gelo)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.claro{background:#fff;color:var(--azul)}
+.btn.claro:hover{box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.btn.borda{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn.borda:hover{background:rgba(255,255,255,.1)}
+.btn.azul{background:var(--azul);color:#fff}
+.btn.azul:hover{box-shadow:0 10px 28px rgba(11,77,162,.35)}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:10;transition:background .3s,box-shadow .3s}
+nav.sol{background:rgba(7,43,90,.94);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav img{height:28px;display:block}
+nav ul{display:flex;gap:30px;list-style:none;padding:0;align-items:center}
+nav ul a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
+nav ul a:hover{opacity:1}
+nav ul a.btn{padding:10px 20px;font-size:14px;opacity:1;color:var(--azul)}
+/* hero */
+header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 85% 20%,#1A7FCB55,transparent 60%),linear-gradient(135deg,#0B4DA2 0%,#072B5A 70%);padding:150px 0 110px}
+header::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 75% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 75% 40%,#000,transparent 70%)}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+header h1{font-size:clamp(36px,5.4vw,60px);font-weight:700;letter-spacing:-.01em}
+header h1 em{font-style:normal;color:var(--ciano)}
+header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
+.acoes{display:flex;gap:14px;flex-wrap:wrap}
+.visual{position:relative;aspect-ratio:1;max-width:460px;margin-left:auto;width:100%}
+.visual svg{width:100%;height:100%;overflow:visible}
+.anel{transform-origin:250px 250px;animation:gira 40s linear infinite}
+.anel.b{animation-duration:60s;animation-direction:reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.pulso{transform-origin:250px 250px;animation:pulsa 3.2s ease-out infinite}
+.pulso.b{animation-delay:1.6s}
+@keyframes pulsa{from{transform:scale(.3);opacity:.8}to{transform:scale(1.6);opacity:0}}
+/* faixa de pilares */
+.pilares{background:var(--noite);color:#fff;padding:0}
+.pilares .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.pilares div{padding:34px 24px;border-left:1px solid rgba(255,255,255,.12)}
+.pilares div:first-child{border-left:0}
+.pilares strong{display:block;font-family:Outfit,sans-serif;font-size:22px;color:var(--ciano);margin-bottom:4px}
+.pilares span{font-size:15px;opacity:.8}
+/* quem somos */
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.pontos{display:grid;gap:18px;margin-top:8px}
+.ponto{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:16px;background:var(--gelo)}
+.ponto svg,.icone svg{flex:none;width:44px;height:44px}
+.ponto h3{font-size:18px;color:var(--noite);margin-bottom:2px}
+.ponto p{font-size:15px;color:var(--mudo)}
+/* frentes */
+.grade{display:grid;gap:24px;grid-template-columns:repeat(3,1fr);margin-top:48px}
+.frente{background:#fff;border-radius:20px;padding:32px;border:1px solid #dde5f0;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.frente::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.frente:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(7,43,90,.12);border-color:transparent}
+.frente:hover::before{transform:scaleX(1)}
+.icone{width:60px;height:60px;border-radius:16px;background:var(--grad);display:grid;place-items:center;margin-bottom:22px}
+.icone svg{width:30px;height:30px}
+.frente h3{font-size:21px;color:var(--noite);margin-bottom:8px}
+.frente p{color:var(--mudo);font-size:15.5px}
+.tag{display:inline-block;margin-top:18px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--gelo);color:var(--azul)}
+.tag.on{background:#dff3fb;color:#06678c}
+/* como */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;counter-reset:p;position:relative}
+.passo{position:relative;padding-top:20px}
+.passo::before{content:"";position:absolute;top:0;left:0;right:-24px;height:2px;background:linear-gradient(90deg,var(--ciano),#ffffff22)}
+.passo:last-child::before{right:0;background:linear-gradient(90deg,var(--ciano),transparent)}
+.passo::after{content:"";position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ciano);box-shadow:0 0 14px var(--ciano)}
+.passo b{font-family:Outfit,sans-serif;font-size:20px;display:block;margin:14px 0 6px;color:#fff}
+.passo p{font-size:15px;color:#c3d6ee}
+.escuro{background:radial-gradient(900px 400px at 10% 0,#1A7FCB33,transparent 60%),var(--noite);color:#fff}
+/* produto */
+.produto{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.lista{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:12px}
+.lista li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.lista li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--grad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.painel{background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(7,43,90,.2);border:1px solid #dde5f0;overflow:hidden}
+.painel .topo{display:flex;gap:7px;padding:14px 18px;background:var(--gelo);border-bottom:1px solid #dde5f0;align-items:center}
+.painel .topo i{width:10px;height:10px;border-radius:50%;background:#c6d3e6}
+.painel .topo span{margin-left:10px;font-size:12px;color:var(--mudo)}
+.painel .corpo{padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--gelo);border-radius:12px;padding:12px 14px}
+.kpi small{font-size:11px;color:var(--mudo);display:block}
+.kpi b{font-family:Outfit,sans-serif;font-size:22px;color:var(--noite)}
+.mapa{height:180px;border-radius:14px;background:#e8f0fa;position:relative;overflow:hidden}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+/* valores */
+.valores{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
+.valor{padding:24px 20px;border-radius:16px;background:#fff;border:1px solid #dde5f0}
+.valor .num{font-family:Outfit,sans-serif;font-weight:700;font-size:28px;color:var(--ciano);margin-bottom:10px}
+.valor h3{font-size:18px;color:var(--noite);margin-bottom:6px}
+.valor p{font-size:14.5px;color:var(--mudo)}
+/* mv */
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.mv div{padding:34px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.mv h3{font-size:22px;color:var(--ciano);margin-bottom:10px}
+.mv p{color:#dbe8f7}
+/* cta */
+.cta{background:var(--grad);color:#fff;text-align:center;padding:84px 0}
+.cta h2{color:#fff;max-width:720px;margin:0 auto 14px}
+.cta p{opacity:.92;margin-bottom:30px;font-size:18px}
+/* footer */
+footer{background:#041a38;color:#a9bfdc;padding:56px 0 32px;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer img{height:30px;margin-bottom:14px}
+footer h4{color:#fff;font-family:Outfit,sans-serif;font-size:16px;margin-bottom:12px}
+footer a{color:#cfe0f5;text-decoration:none;display:block;margin-bottom:8px}
+footer a:hover{color:#fff}
+footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.ok{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media(max-width:900px){
+ section{padding:68px 0}
+ .hero,.dois,.produto,.mv{grid-template-columns:1fr}
+ .visual{max-width:340px;margin:10px auto 0}
+ .grade,.passos,.valores,footer .cols{grid-template-columns:1fr 1fr}
+ .pilares .wrap{grid-template-columns:1fr}
+ .pilares div{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding:20px 24px}
+ .pilares div:first-child{border-top:0}
+ nav ul li.opc{display:none}
+ header{padding:116px 0 72px}
+}
+@media(max-width:560px){.grade,.passos,.valores,footer .cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <img src="logo-branco.svg" alt="voluen" />
-  <ul><li class="opc"><a href="#quem">Quem somos</a></li><li class="opc"><a href="#atuacao">Atuação</a></li><li><a href="#produto">Produto</a></li><li><a href="#contato">Contato</a></li></ul>
+<nav id="nav"><div class="wrap">
+  <a href="#topo" aria-label="Voluen"><img src="logo-branco.svg" alt="voluen" /></a>
+  <ul><li class="opc"><a href="#quem">Quem somos</a></li><li class="opc"><a href="#atuacao">Atuação</a></li><li class="opc"><a href="#produto">Produto</a></li><li class="opc"><a href="#valores">Valores</a></li><li><a class="btn claro" href="#contato">Fale conosco</a></li></ul>
 </div></nav>
-<header><span class="ponto"></span><div class="wrap hero">
-  <span class="eyebrow">Empresa brasileira de tecnologia</span>
-  <h1>Tecnologia e inteligência para resolver problemas reais.</h1>
-  <p>A Voluen é uma empresa de tecnologia que desenvolve plataformas, sistemas e soluções inteligentes para a sociedade, as organizações e os serviços essenciais.</p>
+
+<header id="topo"><div class="wrap hero">
+  <div>
+    <span class="eyebrow">Empresa brasileira de tecnologia</span>
+    <h1>Tecnologia e inteligência para <em>resolver problemas reais.</em></h1>
+    <p class="sub">Desenvolvemos plataformas, sistemas e soluções inteligentes que conectam pessoas e organizações e transformam dados em decisões melhores.</p>
+    <div class="acoes"><a class="btn claro" href="#produto">Conheça nosso produto</a><a class="btn borda" href="#contato">Fale conosco</a></div>
+  </div>
+  <div class="visual" aria-hidden="true">
+    <svg viewBox="0 0 500 500">
+      <defs><radialGradient id="nuc"><stop offset="0" stop-color="#2BB3E6"/><stop offset="1" stop-color="#0B4DA2"/></radialGradient></defs>
+      <circle class="pulso" cx="250" cy="250" r="220" fill="none" stroke="#2BB3E6" stroke-width="2"/>
+      <circle class="pulso b" cx="250" cy="250" r="220" fill="none" stroke="#2BB3E6" stroke-width="2"/>
+      <circle cx="250" cy="250" r="210" fill="none" stroke="#ffffff22"/>
+      <circle cx="250" cy="250" r="150" fill="none" stroke="#ffffff33"/>
+      <g class="anel"><circle cx="250" cy="250" r="210" fill="none"/><circle cx="250" cy="40" r="9" fill="#2BB3E6"/><circle cx="432" cy="355" r="6" fill="#fff"/><circle cx="90" cy="360" r="7" fill="#2BB3E6" opacity=".7"/></g>
+      <g class="anel b"><circle cx="250" cy="100" r="7" fill="#fff"/><circle cx="380" cy="325" r="10" fill="#2BB3E6"/><circle cx="130" cy="300" r="5" fill="#fff"/></g>
+      <path d="M250 250L250 100M250 250L380 325M250 250L130 300" stroke="#2BB3E6" stroke-opacity=".35"/>
+      <circle cx="250" cy="250" r="64" fill="url(#nuc)" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+      <circle cx="250" cy="250" r="22" fill="#fff"/>
+    </svg>
+  </div>
 </div></header>
 
-<section id="quem"><div class="wrap">
-  <span class="eyebrow2">A Voluen</span>
-  <h2>Quem somos</h2>
-  <p>Conectamos pessoas, dados e instituições para transformar problemas em informação, melhorar processos e apoiar decisões.</p>
+<div class="pilares"><div class="wrap">
+  <div class="rv"><strong>Pessoas</strong><span>Ouvimos quem vive o problema.</span></div>
+  <div class="rv d1"><strong>Dados</strong><span>Transformamos relatos em informação confiável.</span></div>
+  <div class="rv d2"><strong>Decisões</strong><span>Entregamos clareza para quem decide.</span></div>
+</div></div>
+
+<section id="quem"><div class="wrap dois">
+  <div class="rv">
+    <span class="eyebrow">A Voluen</span>
+    <h2>Tecnologia séria, feita para ser útil.</h2>
+    <p class="lead">Conectamos pessoas, dados e instituições para transformar problemas em informação, melhorar processos e apoiar decisões. Nascemos em Imperatriz, no Maranhão, e pensamos grande: soluções que possam servir a muitas cidades e setores.</p>
+  </div>
+  <div class="pontos">
+    <div class="ponto rv"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid #dde5f0"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg><div><h3>Conexão</h3><p>Aproximamos cidadãos, empresas e instituições em uma mesma plataforma.</p></div></div>
+    <div class="ponto rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid #dde5f0"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><h3>Inteligência</h3><p>Dados organizados que viram mapas, indicadores e relatórios.</p></div></div>
+    <div class="ponto rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid #dde5f0"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Confiança</h3><p>Segurança, transparência e respeito aos dados e às pessoas.</p></div></div>
+  </div>
+</div></section>
+
+<section class="gelo" id="atuacao"><div class="wrap">
+  <div class="rv"><span class="eyebrow">Frentes de atuação</span>
+  <h2>Onde a Voluen atua</h2>
+  <p class="lead">Começamos pelas soluções urbanas e evoluímos, passo a passo, para outras áreas em que a tecnologia faz diferença.</p></div>
   <div class="grade">
-    <div class="card"><h3>Missão</h3><p>Desenvolver tecnologias, plataformas e soluções inteligentes que simplifiquem processos, conectem pessoas e organizações e contribuam para resolver problemas reais.</p></div>
-    <div class="card"><h3>Visão</h3><p>Ser reconhecida até 2035 como uma empresa brasileira de tecnologia capaz de desenvolver soluções inovadoras, relevantes e escaláveis, gerando impacto em diferentes setores da sociedade.</p></div>
+    <div class="frente rv"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Tecnologia urbana e ambiental</h3><p>Cidades, infraestrutura, meio ambiente e gestão territorial, com informação para a gestão pública agir mais rápido.</p><span class="tag on">Em operação</span></div>
+    <div class="frente rv d1"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3>Serviços essenciais</h3><p>Saúde, água, segurança e monitoramento: áreas em que a informação certa, na hora certa, muda o resultado.</p><span class="tag">Próximos passos</span></div>
+    <div class="frente rv d2"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Soluções institucionais</h3><p>Sistemas para empresas e instituições públicas ou privadas, sob medida para cada necessidade.</p><span class="tag">Próximos passos</span></div>
   </div>
 </div></section>
 
-<div class="faixa"><div class="wrap"><p>Transformamos problemas reais em informação, e informação em decisões melhores.</p></div></div>
-
-<section class="gelo"><div class="wrap">
-  <span class="eyebrow2">O que nos guia</span>
-  <h2>Nossos valores</h2>
-  <div class="grade valores">
-    <div class="card"><div class="num">01</div><h3>Propósito</h3><p>Desenvolvemos tecnologia com objetivos claros e impacto real.</p></div>
-    <div class="card"><div class="num">02</div><h3>Inteligência</h3><p>Transformamos dados e conhecimento em decisões e soluções melhores.</p></div>
-    <div class="card"><div class="num">03</div><h3>Confiabilidade</h3><p>Construímos relações de confiança e cumprimos o que prometemos.</p></div>
-    <div class="card"><div class="num">04</div><h3>Evolução contínua</h3><p>Aprendemos, inovamos e aprimoramos nossas soluções constantemente.</p></div>
-    <div class="card"><div class="num">05</div><h3>Responsabilidade</h3><p>Agimos com ética, transparência e respeito às pessoas, aos dados e aos recursos envolvidos.</p></div>
+<section class="escuro"><div class="wrap">
+  <div class="rv"><span class="eyebrow">Como trabalhamos</span>
+  <h2>Do problema real à decisão.</h2>
+  <p class="lead" style="color:#c3d6ee">Um caminho simples e claro em todos os nossos projetos.</p></div>
+  <div class="passos">
+    <div class="passo rv"><b>1. Escutar</b><p>Entendemos o problema com quem convive com ele.</p></div>
+    <div class="passo rv d1"><b>2. Conectar</b><p>Reunimos pessoas e instituições em uma plataforma simples.</p></div>
+    <div class="passo rv d2"><b>3. Analisar</b><p>Organizamos os dados em mapas, indicadores e relatórios.</p></div>
+    <div class="passo rv d3"><b>4. Decidir</b><p>Entregamos informação clara para agir com segurança.</p></div>
   </div>
 </div></section>
 
-<section id="atuacao"><div class="wrap">
-  <span class="eyebrow2">Frentes de atuação</span>
-  <h2>Onde atuamos</h2>
-  <div class="grade">
-    <div class="card"><h3>Tecnologia urbana e ambiental</h3><p>Cidades, infraestrutura, meio ambiente e gestão territorial.</p></div>
-    <div class="card"><h3>Serviços essenciais</h3><p>Saúde, água, segurança e monitoramento.</p></div>
-    <div class="card"><h3>Soluções institucionais</h3><p>Sistemas para empresas e instituições públicas ou privadas.</p></div>
+<section id="produto"><div class="wrap produto">
+  <div class="rv">
+    <span class="eyebrow">Em operação</span>
+    <h2>Imperatriz em Alerta</h2>
+    <p class="lead">Nosso primeiro produto. Moradores avisam sobre alagamentos e problemas de drenagem, e a gestão pública acompanha tudo em um painel com mapa e relatórios.</p>
+    <ul class="lista"><li>Gratuito para o cidadão, direto do celular.</li><li>Painel com mapa de calor para a gestão pública.</li><li>Relatórios mensais e semestrais para apoiar decisões.</li></ul>
+    <a class="btn azul" href="https://imperatriz.voluen.com.br/">Acessar o Imperatriz em Alerta</a>
   </div>
-  <p class="nota">Começamos pelas soluções urbanas. As demais frentes são possibilidades de atuação progressiva.</p>
-</div></section>
-
-<section class="gelo" id="produto"><div class="wrap">
-  <span class="eyebrow2">Em operação</span>
-  <h2>Nosso primeiro produto</h2>
-  <div class="produto">
-    <h3>Imperatriz em Alerta</h3>
-    <p>Plataforma em que moradores avisam sobre alagamentos e problemas de drenagem, e a gestão pública acompanha tudo em um painel com mapa e relatórios. Gratuita para o cidadão.</p>
-    <a class="botao" href="https://imperatriz.voluen.com.br/">Acessar o Imperatriz em Alerta</a>
+  <div class="painel rv d1" aria-hidden="true">
+    <div class="topo"><i></i><i></i><i></i><span>imperatriz.voluen.com.br</span></div>
+    <div class="corpo">
+      <div class="kpis"><div class="kpi"><small>Ocorrências</small><b>Mapa</b></div><div class="kpi"><small>Prioridade</small><b>Alta</b></div><div class="kpi"><small>Relatório</small><b>Mensal</b></div></div>
+      <div class="mapa"><svg viewBox="0 0 400 180" preserveAspectRatio="none">
+        <defs><radialGradient id="q1"><stop offset="0" stop-color="#e5484d" stop-opacity=".75"/><stop offset="1" stop-color="#e5484d" stop-opacity="0"/></radialGradient><radialGradient id="q2"><stop offset="0" stop-color="#f5a524" stop-opacity=".7"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></radialGradient></defs>
+        <path d="M0 120C70 90 120 150 200 110S330 70 400 100" stroke="#fff" stroke-width="14" fill="none"/>
+        <path d="M80 0C90 60 70 120 110 180M260 0C250 70 290 120 270 180" stroke="#fff" stroke-width="9" fill="none"/>
+        <circle cx="130" cy="110" r="46" fill="url(#q1)"/><circle cx="280" cy="85" r="38" fill="url(#q2)"/><circle cx="210" cy="140" r="28" fill="url(#q2)"/>
+        <circle cx="130" cy="110" r="5" fill="#e5484d"/><circle cx="280" cy="85" r="5" fill="#f5a524"/><circle cx="210" cy="140" r="4" fill="#f5a524"/>
+      </svg></div>
+    </div>
   </div>
 </div></section>
 
-<section id="contato"><div class="wrap">
-  <span class="eyebrow2">Fale com a gente</span>
-  <h2>Contato</h2>
-  <p>Para conversar com a Voluen: <a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a></p>
+<section class="gelo" id="valores"><div class="wrap">
+  <div class="rv"><span class="eyebrow">O que nos guia</span><h2>Nossos valores</h2></div>
+  <div class="valores">
+    <div class="valor rv"><div class="num">01</div><h3>Propósito</h3><p>Tecnologia com objetivos claros e impacto real.</p></div>
+    <div class="valor rv d1"><div class="num">02</div><h3>Inteligência</h3><p>Dados e conhecimento viram decisões e soluções melhores.</p></div>
+    <div class="valor rv d2"><div class="num">03</div><h3>Confiabilidade</h3><p>Relações de confiança e compromisso com o que prometemos.</p></div>
+    <div class="valor rv d3"><div class="num">04</div><h3>Evolução contínua</h3><p>Aprendemos, inovamos e aprimoramos sempre.</p></div>
+    <div class="valor rv d3"><div class="num">05</div><h3>Responsabilidade</h3><p>Ética, transparência e respeito às pessoas e aos dados.</p></div>
+  </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Voluen · Imperatriz, Maranhão · Tecnologia e inteligência para resolver problemas reais.</div></footer>
+<section class="escuro"><div class="wrap">
+  <div class="rv"><span class="eyebrow">Nosso rumo</span><h2>Missão e visão</h2></div>
+  <div class="mv">
+    <div class="rv"><h3>Missão</h3><p>Desenvolver tecnologias, plataformas e soluções inteligentes que simplifiquem processos, conectem pessoas e organizações e contribuam para resolver problemas reais.</p></div>
+    <div class="rv d1"><h3>Visão</h3><p>Ser reconhecida até 2035 como uma empresa brasileira de tecnologia capaz de desenvolver soluções inovadoras, relevantes e escaláveis, gerando impacto em diferentes setores da sociedade.</p></div>
+  </div>
+</div></section>
+
+<section class="cta" id="contato"><div class="wrap rv">
+  <h2>Vamos resolver um problema real juntos?</h2>
+  <p>Prefeituras, empresas e instituições: fale com a Voluen.</p>
+  <a class="btn claro" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><img src="logo-branco.svg" alt="voluen" /><p>Tecnologia e inteligência para resolver problemas reais.</p></div>
+    <div><h4>Voluen</h4><a href="#quem">Quem somos</a><a href="#atuacao">Atuação</a><a href="#valores">Valores</a></div>
+    <div><h4>Contato</h4><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="https://imperatriz.voluen.com.br/">Imperatriz em Alerta</a><span>Imperatriz, Maranhão</span></div>
+  </div>
+  <div class="fim">© 2026 Voluen. Todos os direitos reservados.</div>
+</div></footer>
+<script>
+(function(){
+  var n=document.getElementById('nav');
+  function f(){n.classList.toggle('sol',window.scrollY>40)}
+  f();addEventListener('scroll',f,{passive:true});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('ok')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ok');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
