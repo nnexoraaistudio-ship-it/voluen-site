@@ -44,7 +44,7 @@ p{text-wrap:pretty}
 a{color:var(--azul)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .eyebrow{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--azul);margin-bottom:12px}
-.escuro .eyebrow,header .eyebrow{color:var(--ciano)}
+.escuro .eyebrow{color:var(--ciano)}
 h2{font-size:clamp(28px,4vw,40px);color:var(--noite);font-weight:700;margin-bottom:16px}
 .escuro h2{color:#fff}
 .lead{font-size:18px;color:var(--mudo);max-width:640px}
@@ -57,6 +57,8 @@ section{padding:96px 0}
 .btn.borda{border:1.5px solid rgba(255,255,255,.5);color:#fff}
 .btn.borda:hover{background:rgba(255,255,255,.1)}
 .btn.azul{background:var(--azul);color:#fff}
+.btn.contorno{border:1.5px solid var(--azul);color:var(--azul)}
+.btn.contorno:hover{background:rgba(11,77,162,.07)}
 .btn.azul:hover{box-shadow:0 10px 28px rgba(11,77,162,.35)}
 :focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
 /* nav */
@@ -65,16 +67,19 @@ nav.sol{background:rgba(7,43,90,.94);backdrop-filter:blur(10px);box-shadow:0 2px
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 nav img{height:28px;display:block}
 nav ul{display:flex;gap:30px;list-style:none;padding:0;align-items:center}
-nav ul a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
+nav ul a{color:var(--noite);text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
 nav ul a:hover{opacity:1}
-nav ul a.btn{padding:10px 20px;font-size:14px;opacity:1;color:var(--azul)}
+nav ul a.btn{padding:10px 20px;font-size:14px;opacity:1;color:#fff;background:var(--azul)}
+nav ul a.btn.claro{background:var(--azul);color:#fff}
+nav.sol ul a{color:#fff}nav.sol ul a.btn.claro{background:#fff;color:var(--azul)}
+nav .l-cor{display:block}nav .l-bco{display:none}nav.sol .l-cor{display:none}nav.sol .l-bco{display:block}
 /* hero */
-header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 85% 20%,#1A7FCB55,transparent 60%),linear-gradient(135deg,#0B4DA2 0%,#072B5A 70%);padding:150px 0 110px}
-header::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 75% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 75% 40%,#000,transparent 70%)}
+header{position:relative;overflow:hidden;color:var(--noite);background:radial-gradient(900px 560px at 78% 45%,rgba(43,179,230,.18),transparent 65%),linear-gradient(180deg,#F3F6FA 0%,#fff 100%);padding:150px 0 110px}
+header::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,77,162,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,77,162,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 75% 45%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 75% 45%,#000,transparent 70%)}
 .hero{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 header h1{white-space:nowrap;font-size:clamp(34px,5.1vw,64px);font-weight:700;letter-spacing:-.01em}
-header h1 em{font-style:normal;color:var(--ciano)}
-header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
+header h1 em{font-style:normal;color:var(--azul)}
+header p.sub{margin:22px 0 34px;font-size:19px;color:var(--mudo);max-width:540px}
 .acoes{display:flex;gap:14px;flex-wrap:wrap}
 .visual{position:relative;aspect-ratio:1;max-width:500px;margin-left:auto;width:100%}
 .visual svg{width:100%;height:100%;overflow:visible}
@@ -90,24 +95,17 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .pulso.b{animation-delay:1.6s}
 @keyframes pulsa{from{transform:scale(.3);opacity:.8}to{transform:scale(1.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.dado{display:none}}
-.troca{position:relative;display:inline-block;color:var(--ciano);vertical-align:bottom;height:1.2em;overflow:hidden}
+.troca{position:relative;display:inline-block;color:var(--azul);vertical-align:bottom;height:1.2em;overflow:hidden}
 .troca .dim{visibility:hidden;display:block;height:0}
 .troca .w{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transform:translateY(60%);filter:blur(6px);animation:palavra 10.4s infinite}
 .troca .w:nth-child(2){animation-delay:0s}.troca .w:nth-child(3){animation-delay:2.6s}.troca .w:nth-child(4){animation-delay:5.2s}.troca .w:nth-child(5){animation-delay:7.8s}
 @keyframes palavra{0%{opacity:0;transform:translateY(60%);filter:blur(6px)}4%,22%{opacity:1;transform:none;filter:none}26%,100%{opacity:0;transform:translateY(-60%);filter:blur(6px)}}
-.of{fill:none;stroke:#2BB3E6;stroke-width:2;vector-effect:non-scaling-stroke;transform-origin:250px 250px;opacity:0;animation:onda-fora 5.4s cubic-bezier(.2,.6,.3,1) infinite}
-@keyframes onda-fora{0%{transform:scale(.6);opacity:0}12%{opacity:.7}100%{transform:scale(2.4);opacity:0}}
-.respira{transform-origin:250px 250px;animation:respira 6s ease-in-out infinite}
-@keyframes respira{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
-.emite{animation:emite 2.7s ease-in-out infinite}
-@keyframes emite{0%,100%{opacity:1}50%{opacity:.45}}
-@media(prefers-reduced-motion:reduce){.troca .w{display:none}.troca .w.fix{display:block;opacity:1;transform:none;filter:none}.of{display:none}}
-/* faixa de pilares */
-.pilares{background:var(--noite);color:#fff;padding:0}
+@media(prefers-reduced-motion:reduce){.troca .w{display:none}.troca .w.fix{display:block;opacity:1;transform:none;filter:none}/* faixa de pilares */
+.pilares{background:#fff;color:var(--noite);padding:0;border-top:1px solid rgba(11,77,162,.12);border-bottom:1px solid rgba(11,77,162,.12)}
 .pilares .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.pilares div{padding:34px 24px;border-left:1px solid rgba(255,255,255,.12)}
+.pilares div{padding:34px 24px;border-left:1px solid rgba(11,77,162,.12)}
 .pilares div:first-child{border-left:0}
-.pilares strong{display:block;font-family:Outfit,sans-serif;font-size:22px;color:var(--ciano);margin-bottom:4px}
+.pilares strong{display:block;font-family:Outfit,sans-serif;font-size:22px;color:var(--azul);margin-bottom:4px}
 .pilares span{font-size:15px;opacity:.8}
 /* quem somos */
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
@@ -211,7 +209,7 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
  .visual{max-width:340px;margin:10px auto 0}
  .grade,.passos,.valores,footer .cols{grid-template-columns:1fr 1fr}
  .pilares .wrap{grid-template-columns:1fr}
- .pilares div{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding:20px 24px}
+ .pilares div{border-left:0;border-top:1px solid rgba(11,77,162,.12);padding:20px 24px}
  .pilares div:first-child{border-top:0}
  nav ul li.opc{display:none}
  header{padding:116px 0 72px}
@@ -222,7 +220,7 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
 </head>
 <body>
 <nav id="nav"><div class="wrap">
-  <a href="#topo" aria-label="Voluen"><img src="logo-branco.svg" alt="voluen" /></a>
+  <a href="#topo" aria-label="Voluen"><img class="l-cor" src="logo-cor.svg" alt="voluen" /><img class="l-bco" src="logo-branco.svg" alt="" /></a>
   <ul><li class="opc"><a href="#quem">Quem somos</a></li><li class="opc"><a href="#atuacao">Atuação</a></li><li class="opc"><a href="#produto">Produto</a></li><li class="opc"><a href="#valores">Valores</a></li><li><a class="btn claro" href="#contato">Fale conosco</a></li></ul>
 </div></nav>
 
@@ -231,16 +229,28 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
     <span class="eyebrow">Empresa brasileira de tecnologia</span>
     <h1>Tecnologia<br>para <span class="troca" aria-label="resolver"><span class="dim" aria-hidden="true">simplificar.</span><span class="w" aria-hidden="true">conectar.</span><span class="w" aria-hidden="true">prever.</span><span class="w fix" aria-hidden="true">resolver.</span><span class="w" aria-hidden="true">simplificar.</span></span></h1>
     <p class="sub">Tecnologia e inteligência para resolver problemas reais. Desenvolvemos plataformas e soluções que conectam pessoas, organizações e dados.</p>
-    <div class="acoes"><a class="btn claro" href="#produto">Conheça nosso produto</a><a class="btn borda" href="#contato">Fale conosco</a></div>
+    <div class="acoes"><a class="btn azul" href="#produto">Conheça nosso produto</a><a class="btn contorno" href="#contato">Fale conosco</a></div>
   </div>
   <div class="visual" aria-hidden="true">
-    <svg viewBox="0 0 500 500" role="img" aria-label="Símbolo da Voluen emitindo sinal">
-      <defs><radialGradient id="brilho"><stop offset="0" stop-color="#2BB3E6" stop-opacity=".5"/><stop offset=".55" stop-color="#2BB3E6" stop-opacity=".12"/><stop offset="1" stop-color="#2BB3E6" stop-opacity="0"/></radialGradient></defs>
-      <circle class="respira" cx="250" cy="250" r="240" fill="url(#brilho)"/>
-      <circle class="of" cx="250" cy="250" r="100" style="animation-delay:0.0s"/><circle class="of" cx="250" cy="250" r="100" style="animation-delay:1.8s"/><circle class="of" cx="250" cy="250" r="100" style="animation-delay:3.6s"/>
-      <path class="emite" d="M291.9 134.9A122.5 122.5 0 0 1 365.1 208.1" stroke="#2BB3E6" stroke-width="24.6" stroke-linecap="round" fill="none"/>
-      <circle cx="250" cy="250" r="70" fill="none" stroke="#fff" stroke-width="33"/>
-      <circle class="nuc" cx="250" cy="250" r="25" fill="#2BB3E6"/>
+    <svg viewBox="0 0 500 500" role="img" aria-label="Rede de sinais que se expande a partir do símbolo da Voluen">
+      <defs>
+        <radialGradient id="brilho"><stop offset="0" stop-color="#2BB3E6" stop-opacity=".3"/><stop offset=".6" stop-color="#2BB3E6" stop-opacity=".1"/><stop offset="1" stop-color="#2BB3E6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#2BB3E6" stop-opacity=".55"/><stop offset="1" stop-color="#2BB3E6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="espoca" gradientUnits="userSpaceOnUse" x1="250" y1="250" x2="250" y2="15"><stop offset="0" stop-color="#2BB3E6" stop-opacity="0"/><stop offset="1" stop-color="#2BB3E6"/></linearGradient>
+      </defs>
+      <g class="par p1"><circle class="respira" cx="250" cy="250" r="230" fill="url(#brilho)"/></g>
+      <g class="par p2">
+        <circle cx="250" cy="250" r="185" fill="none" stroke="#0B4DA2" stroke-opacity=".16"/>
+        <circle cx="250" cy="250" r="235" fill="none" stroke="#0B4DA2" stroke-opacity=".1"/>
+        <circle class="gira-lento" cx="250" cy="250" r="140" fill="none" stroke="#2BB3E6" stroke-opacity=".5" stroke-dasharray="1 9" stroke-width="2" stroke-linecap="round"/>
+        <g class="waves"><circle cx="250" cy="250" r="60" fill="none" stroke="#2BB3E6" stroke-width="2.2" opacity="0"><animate attributeName="r" values="60;245" dur="6s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines=".2 .6 .3 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;.8;0" keyTimes="0;.12;1" dur="6s" begin="0s" repeatCount="indefinite"/></circle><circle cx="250" cy="250" r="60" fill="none" stroke="#2BB3E6" stroke-width="2.2" opacity="0"><animate attributeName="r" values="60;245" dur="6s" begin="2s" repeatCount="indefinite" calcMode="spline" keySplines=".2 .6 .3 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;.8;0" keyTimes="0;.12;1" dur="6s" begin="2s" repeatCount="indefinite"/></circle><circle cx="250" cy="250" r="60" fill="none" stroke="#2BB3E6" stroke-width="2.2" opacity="0"><animate attributeName="r" values="60;245" dur="6s" begin="4s" repeatCount="indefinite" calcMode="spline" keySplines=".2 .6 .3 1" keyTimes="0;1"/><animate attributeName="opacity" values="0;.8;0" keyTimes="0;.12;1" dur="6s" begin="4s" repeatCount="indefinite"/></circle></g>
+      </g>
+      <g class="par p3"><g class="orb a"><path d="M250 250L250.0 65.0" stroke="#2BB3E6" stroke-opacity=".5" stroke-width="1.5" fill="none"/><circle cx="250.0" cy="65.0" r="20" fill="url(#halo)"/><circle cx="250.0" cy="65.0" r="8" fill="#0B4DA2"/><circle cx="250.0" cy="65.0" r="3.6" fill="#2BB3E6"/><circle r="3.4" fill="#2BB3E6" class="dado"><animateMotion dur="5.4s" begin="0.0s" repeatCount="indefinite" path="M250 250L250.0 65.0L250 250" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="5.4s" begin="0.0s" repeatCount="indefinite"/></circle><path d="M250 250L410.2 342.5" stroke="#2BB3E6" stroke-opacity=".5" stroke-width="1.5" fill="none"/><circle cx="410.2" cy="342.5" r="20" fill="url(#halo)"/><circle cx="410.2" cy="342.5" r="8" fill="#0B4DA2"/><circle cx="410.2" cy="342.5" r="3.6" fill="#2BB3E6"/><circle r="3.4" fill="#2BB3E6" class="dado"><animateMotion dur="5.4s" begin="0.9s" repeatCount="indefinite" path="M250 250L410.2 342.5L250 250" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="5.4s" begin="0.9s" repeatCount="indefinite"/></circle><path d="M250 250L89.8 342.5" stroke="#2BB3E6" stroke-opacity=".5" stroke-width="1.5" fill="none"/><circle cx="89.8" cy="342.5" r="20" fill="url(#halo)"/><circle cx="89.8" cy="342.5" r="8" fill="#0B4DA2"/><circle cx="89.8" cy="342.5" r="3.6" fill="#2BB3E6"/><circle r="3.4" fill="#2BB3E6" class="dado"><animateMotion dur="5.4s" begin="1.8s" repeatCount="indefinite" path="M250 250L89.8 342.5L250 250" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="5.4s" begin="1.8s" repeatCount="indefinite"/></circle></g><g class="orb b"><path d="M250 250L453.5 132.5" stroke="#2BB3E6" stroke-opacity=".5" stroke-width="1.5" fill="none"/><circle cx="453.5" cy="132.5" r="20" fill="url(#halo)"/><circle cx="453.5" cy="132.5" r="8" fill="#0B4DA2"/><circle cx="453.5" cy="132.5" r="3.6" fill="#2BB3E6"/><circle r="3.4" fill="#2BB3E6" class="dado"><animateMotion dur="7.2s" begin="2.7s" repeatCount="indefinite" path="M250 250L453.5 132.5L250 250" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="7.2s" begin="2.7s" repeatCount="indefinite"/></circle><path d="M250 250L250.0 485.0" stroke="#2BB3E6" stroke-opacity=".5" stroke-width="1.5" fill="none"/><circle cx="250.0" cy="485.0" r="20" fill="url(#halo)"/><circle cx="250.0" cy="485.0" r="8" fill="#0B4DA2"/><circle cx="250.0" cy="485.0" r="3.6" fill="#2BB3E6"/><circle r="3.4" fill="#2BB3E6" class="dado"><animateMotion dur="7.2s" begin="3.6s" repeatCount="indefinite" path="M250 250L250.0 485.0L250 250" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="7.2s" begin="3.6s" repeatCount="indefinite"/></circle><path d="M250 250L46.5 132.5" stroke="#2BB3E6" stroke-opacity=".5" stroke-width="1.5" fill="none"/><circle cx="46.5" cy="132.5" r="20" fill="url(#halo)"/><circle cx="46.5" cy="132.5" r="8" fill="#0B4DA2"/><circle cx="46.5" cy="132.5" r="3.6" fill="#2BB3E6"/><circle r="3.4" fill="#2BB3E6" class="dado"><animateMotion dur="7.2s" begin="4.5s" repeatCount="indefinite" path="M250 250L46.5 132.5L250 250" keyTimes="0;.5;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="7.2s" begin="4.5s" repeatCount="indefinite"/></circle></g></g>
+      <g class="par p4">
+        <path d="M284.1 156.4A99.6 99.6 0 0 1 343.6 215.9" stroke="#2BB3E6" stroke-width="20" stroke-linecap="round" fill="none" />
+        <circle cx="250" cy="250" r="56.9" fill="none" stroke="#0B4DA2" stroke-width="26.7"/>
+        <circle class="nuc" cx="250" cy="250" r="20.5" fill="#2BB3E6"/>
+      </g>
     </svg>
   </div>
 </div></header>
@@ -471,6 +481,13 @@ var cid_reset=function(){};
 })();
 
 
+(function(){
+  var h=document.querySelector('header .visual');
+  if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(hover:none)').matches)return;
+  var box=document.querySelector('header');
+  box.addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();
+    h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+})();
 </script>
 </body>
 </html>
