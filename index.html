@@ -67,7 +67,12 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .acoes{display:flex;gap:14px;flex-wrap:wrap}
 .visual{position:relative;aspect-ratio:1;max-width:460px;margin-left:auto;width:100%}
 .visual svg{width:100%;height:100%;overflow:visible}
-.anel{transform-origin:250px 250px;animation:gira 40s linear infinite}
+.onda{animation:onda 3.2s ease-out infinite}
+@keyframes onda{0%{opacity:0}30%{opacity:.8}100%{opacity:0}}
+.nuc{transform-origin:215px 285px;animation:bate 3.2s ease-in-out infinite}
+@keyframes bate{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.orb{transform-origin:215px 285px;animation:gira 60s linear infinite;stroke-dasharray:2 10}
+.anel{animation:gira 40s linear infinite}
 .anel.b{animation-duration:60s;animation-direction:reverse}
 @keyframes gira{to{transform:rotate(360deg)}}
 .pulso{transform-origin:250px 250px;animation:pulsa 3.2s ease-out infinite}
@@ -206,16 +211,14 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
   </div>
   <div class="visual" aria-hidden="true">
     <svg viewBox="0 0 500 500">
-      <defs><radialGradient id="nuc"><stop offset="0" stop-color="#2BB3E6"/><stop offset="1" stop-color="#0B4DA2"/></radialGradient></defs>
-      <circle class="pulso" cx="250" cy="250" r="220" fill="none" stroke="#2BB3E6" stroke-width="2"/>
-      <circle class="pulso b" cx="250" cy="250" r="220" fill="none" stroke="#2BB3E6" stroke-width="2"/>
-      <circle cx="250" cy="250" r="210" fill="none" stroke="#ffffff22"/>
-      <circle cx="250" cy="250" r="150" fill="none" stroke="#ffffff33"/>
-      <g class="anel"><circle cx="250" cy="250" r="210" fill="none"/><circle cx="250" cy="40" r="9" fill="#2BB3E6"/><circle cx="432" cy="355" r="6" fill="#fff"/><circle cx="90" cy="360" r="7" fill="#2BB3E6" opacity=".7"/></g>
-      <g class="anel b"><circle cx="250" cy="100" r="7" fill="#fff"/><circle cx="380" cy="325" r="10" fill="#2BB3E6"/><circle cx="130" cy="300" r="5" fill="#fff"/></g>
-      <path d="M250 250L250 100M250 250L380 325M250 250L130 300" stroke="#2BB3E6" stroke-opacity=".35"/>
-      <circle cx="250" cy="250" r="64" fill="url(#nuc)" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
-      <circle cx="250" cy="250" r="22" fill="#fff"/>
+      <defs><radialGradient id="brilho"><stop offset="0" stop-color="#2BB3E6" stop-opacity=".35"/><stop offset="1" stop-color="#2BB3E6" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="215" cy="285" r="230" fill="url(#brilho)"/>
+      <circle class="orb" cx="215" cy="285" r="200" fill="none" stroke="#fff" stroke-opacity=".12"/>
+      <circle cx="215" cy="285" r="120" fill="none" stroke="#fff" stroke-opacity=".1"/>
+      <path class="onda" d="M278.3 111.2A185 185 0 0 1 388.8 221.7" stroke="#2BB3E6" stroke-width="20" stroke-linecap="round" fill="none" opacity="0.55" style="animation-delay:0.0s"/><path class="onda" d="M294.3 67.0A232 232 0 0 1 433.0 205.7" stroke="#2BB3E6" stroke-width="15" stroke-linecap="round" fill="none" opacity="0.38" style="animation-delay:0.5s"/><path class="onda" d="M310.4 22.8A279 279 0 0 1 477.2 189.6" stroke="#2BB3E6" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.24" style="animation-delay:1.0s"/>
+      <path class="" d="M262.1 155.5A137.8 137.8 0 0 1 344.5 237.9" stroke="#2BB3E6" stroke-width="27.7" stroke-linecap="round" fill="none"/>
+      <circle cx="215" cy="285" r="78.7" fill="none" stroke="#fff" stroke-width="36.9"/>
+      <circle class="nuc" cx="215" cy="285" r="28.3" fill="#2BB3E6"/>
     </svg>
   </div>
 </div></header>
