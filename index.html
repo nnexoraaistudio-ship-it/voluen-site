@@ -24,7 +24,7 @@
 @font-face{font-family:Outfit;font-weight:700;src:url(fontes/Outfit_700Bold.ttf)}
 @font-face{font-family:Inter;font-weight:400;src:url(fontes/Inter_400Regular.ttf)}
 @font-face{font-family:Inter;font-weight:600;src:url(fontes/Inter_600SemiBold.ttf)}
-:root{--azul:#0B4DA2;--noite:#072B5A;--ciano:#2BB3E6;--gelo:#F3F6FA;--texto:#1b2a41;--mudo:#51627d;--grad:linear-gradient(135deg,#0B4DA2,#1A7FCB 60%,#2BB3E6)}
+:root{--azul:#0B4DA2;--noite:#072B5A;--ciano:#2BB3E6;--gelo:#F3F6FA;--texto:#072B5A;--mudo:rgba(7,43,90,.72);--grad:linear-gradient(135deg,#0B4DA2,#1A7FCB 60%,#2BB3E6)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -89,7 +89,7 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .ponto p{font-size:15px;color:var(--mudo)}
 /* frentes */
 .grade{display:grid;gap:24px;grid-template-columns:repeat(3,1fr);margin-top:48px}
-.frente{background:#fff;border-radius:20px;padding:32px;border:1px solid #dde5f0;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.frente{background:#fff;border-radius:20px;padding:32px;border:1px solid rgba(11,77,162,.16);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
 .frente::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .frente:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(7,43,90,.12);border-color:transparent}
 .frente:hover::before{transform:scaleX(1)}
@@ -98,7 +98,7 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .frente h3{font-size:21px;color:var(--noite);margin-bottom:8px}
 .frente p{color:var(--mudo);font-size:15.5px}
 .tag{display:inline-block;margin-top:18px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--gelo);color:var(--azul)}
-.tag.on{background:#dff3fb;color:#06678c}
+.tag.on{background:#F3F6FA;color:#0B4DA2}
 /* como */
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;counter-reset:p;position:relative}
 .passo{position:relative;padding-top:20px}
@@ -106,35 +106,35 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .passo:last-child::before{right:0;background:linear-gradient(90deg,var(--ciano),transparent)}
 .passo::after{content:"";position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ciano);box-shadow:0 0 14px var(--ciano)}
 .passo b{font-family:Outfit,sans-serif;font-size:20px;display:block;margin:14px 0 6px;color:#fff}
-.passo p{font-size:15px;color:#c3d6ee}
+.passo p{font-size:15px;color:rgba(255,255,255,.8)}
 .escuro{background:radial-gradient(900px 400px at 10% 0,#1A7FCB33,transparent 60%),var(--noite);color:#fff}
 /* produto */
 .produto{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
 .lista{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:12px}
 .lista li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-.lista li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--grad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.painel{background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(7,43,90,.2);border:1px solid #dde5f0;overflow:hidden}
-.painel .topo{display:flex;gap:7px;padding:14px 18px;background:var(--gelo);border-bottom:1px solid #dde5f0;align-items:center}
-.painel .topo i{width:10px;height:10px;border-radius:50%;background:#c6d3e6}
+.lista li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat,var(--grad)}
+.painel{background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(7,43,90,.2);border:1px solid rgba(11,77,162,.16);overflow:hidden}
+.painel .topo{display:flex;gap:7px;padding:14px 18px;background:var(--gelo);border-bottom:1px solid rgba(11,77,162,.16);align-items:center}
+.painel .topo i{width:10px;height:10px;border-radius:50%;background:rgba(11,77,162,.25)}
 .painel .topo span{margin-left:10px;font-size:12px;color:var(--mudo)}
 .painel .corpo{padding:22px}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .kpi{background:var(--gelo);border-radius:12px;padding:12px 14px}
 .kpi small{font-size:11px;color:var(--mudo);display:block}
 .kpi b{font-family:Outfit,sans-serif;font-size:22px;color:var(--noite)}
-.mapa{height:180px;border-radius:14px;background:#e8f0fa;position:relative;overflow:hidden}
+.mapa{height:180px;border-radius:14px;background:#F3F6FA;position:relative;overflow:hidden}
 .mapa svg{position:absolute;inset:0;width:100%;height:100%}
 /* valores */
 .valores{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:44px}
-.valor{padding:24px 20px;border-radius:16px;background:#fff;border:1px solid #dde5f0}
-.valor .num{font-family:Outfit,sans-serif;font-weight:700;font-size:28px;color:var(--ciano);margin-bottom:10px}
+.valor{padding:24px 20px;border-radius:16px;background:#fff;border:1px solid rgba(11,77,162,.16)}
+.valor .num{font-family:Outfit,sans-serif;font-weight:700;font-size:28px;color:var(--azul);margin-bottom:10px}
 .valor h3{font-size:18px;color:var(--noite);margin-bottom:6px}
 .valor p{font-size:14.5px;color:var(--mudo)}
 /* mv */
 .mv{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
 .mv div{padding:34px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
 .mv h3{font-size:22px;color:var(--ciano);margin-bottom:10px}
-.mv p{color:#dbe8f7}
+.mv p{color:rgba(255,255,255,.88)}
 /* cta */
 .cta{background:var(--grad);color:#fff;padding:84px 0}
 .cta h2{color:#fff;max-width:720px;margin:0 auto 14px}
@@ -145,18 +145,18 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .vant li::before{content:"✓ ";font-weight:700}
 .form{background:#fff;color:var(--texto);border-radius:20px;padding:28px;display:grid;gap:14px;box-shadow:0 24px 60px rgba(7,43,90,.3)}
 .form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--noite)}
-.form input,.form select,.form textarea{font:inherit;font-size:15px;font-weight:400;padding:11px 12px;border:1px solid #c9d6e8;border-radius:10px;background:#fff;color:var(--texto);width:100%}
+.form input,.form select,.form textarea{font:inherit;font-size:15px;font-weight:400;padding:11px 12px;border:1px solid rgba(11,77,162,.3);border-radius:10px;background:#fff;color:var(--texto);width:100%}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--ciano);border-color:transparent}
 .l2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .btn{background:var(--azul);color:#fff;border:0;cursor:pointer;justify-content:center}
-.msg-ok{background:#e3f7ec;color:#0b6b3a;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.msg-ok{background:#F3F6FA;color:#0B4DA2;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
 @media(max-width:900px){.contato{grid-template-columns:1fr}.l2{grid-template-columns:1fr}}
 /* footer */
-footer{background:#041a38;color:#a9bfdc;padding:56px 0 32px;font-size:14.5px}
+footer{background:#072B5A;color:rgba(255,255,255,.75);padding:56px 0 32px;font-size:14.5px}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 footer img{height:30px;margin-bottom:14px}
 footer h4{color:#fff;font-family:Outfit,sans-serif;font-size:16px;margin-bottom:12px}
-footer a{color:#cfe0f5;text-decoration:none;display:block;margin-bottom:8px}
+footer a{color:rgba(255,255,255,.85);text-decoration:none;display:block;margin-bottom:8px}
 footer a:hover{color:#fff}
 footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
 /* revelar ao rolar */
@@ -220,9 +220,9 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
     <p class="lead">Conectamos pessoas, dados e instituições para transformar problemas em informação, melhorar processos e apoiar decisões. Nascemos em Imperatriz, no Maranhão, e pensamos grande: soluções que possam servir a muitas cidades e setores.</p>
   </div>
   <div class="pontos">
-    <div class="ponto rv"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid #dde5f0"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg><div><h3>Conexão</h3><p>Aproximamos cidadãos, empresas e instituições em uma mesma plataforma.</p></div></div>
-    <div class="ponto rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid #dde5f0"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><h3>Inteligência</h3><p>Dados organizados que viram mapas, indicadores e relatórios.</p></div></div>
-    <div class="ponto rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid #dde5f0"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Confiança</h3><p>Segurança, transparência e respeito aos dados e às pessoas.</p></div></div>
+    <div class="ponto rv"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid rgba(11,77,162,.16)"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg><div><h3>Conexão</h3><p>Aproximamos cidadãos, empresas e instituições em uma mesma plataforma.</p></div></div>
+    <div class="ponto rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid rgba(11,77,162,.16)"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><h3>Inteligência</h3><p>Dados organizados que viram mapas, indicadores e relatórios.</p></div></div>
+    <div class="ponto rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4DA2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#fff;border-radius:12px;padding:9px;border:1px solid rgba(11,77,162,.16)"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Confiança</h3><p>Segurança, transparência e respeito aos dados e às pessoas.</p></div></div>
   </div>
 </div></section>
 
@@ -240,7 +240,7 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
 <section class="escuro"><div class="wrap">
   <div class="rv"><span class="eyebrow">Como trabalhamos</span>
   <h2>Do problema real à decisão.</h2>
-  <p class="lead" style="color:#c3d6ee">Um caminho simples e claro em todos os nossos projetos.</p></div>
+  <p class="lead" style="color:rgba(255,255,255,.8)">Um caminho simples e claro em todos os nossos projetos.</p></div>
   <div class="passos">
     <div class="passo rv"><b>1. Escutar</b><p>Entendemos o problema com quem convive com ele.</p></div>
     <div class="passo rv d1"><b>2. Conectar</b><p>Reunimos pessoas e instituições em uma plataforma simples.</p></div>
@@ -262,11 +262,11 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
     <div class="corpo">
       <div class="kpis"><div class="kpi"><small>Ocorrências</small><b>Mapa</b></div><div class="kpi"><small>Prioridade</small><b>Alta</b></div><div class="kpi"><small>Relatório</small><b>Mensal</b></div></div>
       <div class="mapa"><svg viewBox="0 0 400 180" preserveAspectRatio="none">
-        <defs><radialGradient id="q1"><stop offset="0" stop-color="#e5484d" stop-opacity=".75"/><stop offset="1" stop-color="#e5484d" stop-opacity="0"/></radialGradient><radialGradient id="q2"><stop offset="0" stop-color="#f5a524" stop-opacity=".7"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></radialGradient></defs>
+        <defs><radialGradient id="q1"><stop offset="0" stop-color="#0B4DA2" stop-opacity=".75"/><stop offset="1" stop-color="#0B4DA2" stop-opacity="0"/></radialGradient><radialGradient id="q2"><stop offset="0" stop-color="#2BB3E6" stop-opacity=".7"/><stop offset="1" stop-color="#2BB3E6" stop-opacity="0"/></radialGradient></defs>
         <path d="M0 120C70 90 120 150 200 110S330 70 400 100" stroke="#fff" stroke-width="14" fill="none"/>
         <path d="M80 0C90 60 70 120 110 180M260 0C250 70 290 120 270 180" stroke="#fff" stroke-width="9" fill="none"/>
         <circle cx="130" cy="110" r="46" fill="url(#q1)"/><circle cx="280" cy="85" r="38" fill="url(#q2)"/><circle cx="210" cy="140" r="28" fill="url(#q2)"/>
-        <circle cx="130" cy="110" r="5" fill="#e5484d"/><circle cx="280" cy="85" r="5" fill="#f5a524"/><circle cx="210" cy="140" r="4" fill="#f5a524"/>
+        <circle cx="130" cy="110" r="5" fill="#0B4DA2"/><circle cx="280" cy="85" r="5" fill="#2BB3E6"/><circle cx="210" cy="140" r="4" fill="#2BB3E6"/>
       </svg></div>
     </div>
   </div>
