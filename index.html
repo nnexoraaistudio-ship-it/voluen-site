@@ -149,7 +149,7 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--ciano);border-color:transparent}
 .l2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .btn{background:var(--azul);color:#fff;border:0;cursor:pointer;justify-content:center}
-.ok{background:#e3f7ec;color:#0b6b3a;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.msg-ok{background:#e3f7ec;color:#0b6b3a;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
 @media(max-width:900px){.contato{grid-template-columns:1fr}.l2{grid-template-columns:1fr}}
 /* footer */
 footer{background:#041a38;color:#a9bfdc;padding:56px 0 32px;font-size:14.5px}
@@ -299,7 +299,7 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
     <a class="btn borda" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a>
   </div>
   <form class="form rv d1" method="POST" action="https://formsubmit.co/contato@voluen.com.br">
-    <div id="ok" class="ok" role="status" hidden>Mensagem enviada! Obrigado, responderemos em breve.</div>
+    <div id="ok" class="msg-ok" role="status" hidden>Mensagem enviada! Obrigado, responderemos em breve.</div>
     <input type="hidden" name="_subject" value="Novo contato pelo site da Voluen" />
     <input type="hidden" name="_next" value="https://voluen.com.br/?enviado=1#contato" />
     <input type="hidden" name="_template" value="table" />
