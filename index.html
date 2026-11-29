@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://formsubmit.co; object-src 'none'; base-uri 'none'; form-action https://formsubmit.co; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://formsubmit.co https://servicodados.ibge.gov.br; object-src 'none'; base-uri 'none'; form-action https://formsubmit.co; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Voluen — Tecnologia e inteligência para resolver problemas reais</title>
@@ -150,7 +150,8 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .l2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .btn{background:var(--azul);color:#fff;border:0;cursor:pointer;justify-content:center}
 .msg-erro{background:#F3F6FA;color:#072B5A;border:1px solid #0B4DA2;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
-.msg-ok{background:#F3F6FA;color:#0B4DA2;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.msg-ok{background:#F3F6FA;color:#072B5A;border-left:5px solid #2BB3E6;padding:16px 18px;border-radius:12px;font-size:15px;line-height:1.5}
+.msg-ok strong{display:block;font-family:Outfit,sans-serif;font-size:19px;color:#0B4DA2}
 @media(max-width:900px){.contato{grid-template-columns:1fr}.l2{grid-template-columns:1fr}}
 /* footer */
 footer{background:#072B5A;color:rgba(255,255,255,.75);padding:56px 0 32px;font-size:14.5px}
@@ -318,7 +319,7 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
     <a class="btn borda" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a>
   </div>
   <form class="form rv d1" method="POST" action="https://formsubmit.co/contato@voluen.com.br">
-    <div id="ok" class="msg-ok" role="status" hidden>Mensagem enviada! Obrigado, responderemos em breve.</div>
+    <div id="ok" class="msg-ok" role="status" hidden><strong>Mensagem enviada!</strong> Recebemos o seu contato e responderemos em breve por e-mail.</div>
     <div id="erro" class="msg-erro" role="alert" hidden>Não foi possível enviar agora. Tente novamente ou escreva para contato@voluen.com.br.</div>
     <input type="hidden" name="_subject" value="Novo contato pelo site da Voluen" />
     <input type="hidden" name="_next" value="https://voluen.com.br/?enviado=1#contato" />
@@ -329,8 +330,9 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
       <select name="Tipo" required><option value="">Selecione</option><option>Prefeitura ou órgão público</option><option>Empresa</option><option>Instituição (universidade, ONG, etc.)</option><option>Outro</option></select></label>
     <div class="l2"><label>Seu nome<input name="Nome" required maxlength="100" autocomplete="name" /></label>
     <label>Instituição<input name="Instituicao" required maxlength="120" autocomplete="organization" /></label></div>
-    <div class="l2"><label>Cidade / UF<input name="Cidade" maxlength="80" autocomplete="address-level2" /></label>
-    <label>Telefone (opcional)<input name="Telefone" type="tel" maxlength="30" autocomplete="tel" /></label></div>
+    <div class="l2"><label>Estado<select name="Estado" id="uf" required><option value="">Selecione</option><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option><option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SP">São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option></select></label>
+    <label>Cidade<select name="Cidade" id="cidade" required disabled><option value="">Escolha o estado primeiro</option></select></label></div>
+    <label>Telefone (opcional)<input name="Telefone" id="tel" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite DDD e número, só com números" autocomplete="tel-national" /></label>
     <label>E-mail<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
     <label>Mensagem<textarea name="Mensagem" rows="4" required maxlength="1500"></textarea></label>
     <button class="btn claro" type="submit" id="enviar">Enviar mensagem</button>
@@ -366,9 +368,32 @@ if(location.search.indexOf('enviado=1')>-1){var o=document.getElementById('ok');
     var d={};new FormData(f).forEach(function(v,k){d[k]=v});
     fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json()})
-      .then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();ok.hidden=false}else{er.hidden=false}})
+      .then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();document.getElementById('cidade').disabled=true;ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'})}else{er.hidden=false}})
       .catch(function(){er.hidden=false})
       .then(function(){b.disabled=false;b.textContent='Enviar mensagem'});
+  });
+})();
+
+(function(){
+  var uf=document.getElementById('uf'),ci=document.getElementById('cidade'),tel=document.getElementById('tel');
+  if(tel)tel.addEventListener('input',function(){
+    var d=tel.value.replace(/\D/g,'').slice(0,11),r=d;
+    if(d.length>2)r='('+d.slice(0,2)+') '+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?'-'+d.slice(d.length>10?7:6):'');
+    else if(d.length>0)r='('+d;
+    tel.value=r;
+  });
+  if(!uf||!ci||!window.fetch)return;
+  var cache={};
+  function pronto(l){ci.innerHTML='<option value="">Selecione a cidade</option>'+l.map(function(n){var o=document.createElement('option');o.textContent=n;o.value=n;return o.outerHTML}).join('');ci.disabled=false}
+  uf.addEventListener('change',function(){
+    var u=uf.value;ci.disabled=true;
+    if(!u){ci.innerHTML='<option value="">Escolha o estado primeiro</option>';return}
+    ci.innerHTML='<option value="">Carregando cidades...</option>';
+    if(cache[u]){pronto(cache[u]);return}
+    fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/'+u+'/municipios?orderBy=nome')
+      .then(function(r){return r.json()})
+      .then(function(j){cache[u]=j.map(function(m){return m.nome});pronto(cache[u])})
+      .catch(function(){ci.innerHTML='<option value="">Não foi possível carregar. Escolha o estado de novo.</option>'});
   });
 })();
 </script>
