@@ -153,6 +153,13 @@ header p.sub{margin:22px 0 34px;font-size:19px;opacity:.9;max-width:540px}
 .msg-ok{background:#F3F6FA;color:#072B5A;border-left:5px solid #2BB3E6;padding:16px 18px;border-radius:12px;font-size:15px;line-height:1.5}
 .msg-ok strong{display:block;font-family:Outfit,sans-serif;font-size:19px;color:#0B4DA2}
 @media(max-width:900px){.contato{grid-template-columns:1fr}.l2{grid-template-columns:1fr}}
+.combo{position:relative}
+.combo .ci{padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4DA2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center/16px no-repeat}
+.combo .ci:disabled{background-color:#F3F6FA;cursor:not-allowed}
+.combo .op{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow:auto;list-style:none;padding:6px;margin:0;background:#fff;border:1px solid rgba(11,77,162,.3);border-radius:12px;box-shadow:0 16px 36px rgba(7,43,90,.22)}
+.combo .op li{padding:9px 10px;border-radius:8px;font-size:15px;font-weight:400;color:#072B5A;cursor:pointer}
+.combo .op li.on,.combo .op li:hover{background:#F3F6FA;color:#0B4DA2}
+.combo .op li.vazio{color:rgba(7,43,90,.6);cursor:default}
 /* footer */
 footer{background:#072B5A;color:rgba(255,255,255,.75);padding:56px 0 32px;font-size:14.5px}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -330,8 +337,9 @@ footer .fim{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,2
       <select name="Tipo" required><option value="">Selecione</option><option>Prefeitura ou órgão público</option><option>Empresa</option><option>Instituição (universidade, ONG, etc.)</option><option>Outro</option></select></label>
     <div class="l2"><label>Seu nome<input name="Nome" required maxlength="100" autocomplete="name" /></label>
     <label>Instituição<input name="Instituicao" required maxlength="120" autocomplete="organization" /></label></div>
-    <div class="l2"><label>Estado<select name="Estado" id="uf" required><option value="">Selecione</option><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option><option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SP">São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option></select></label>
-    <label>Cidade<select name="Cidade" id="cidade" required disabled><option value="">Escolha o estado primeiro</option></select></label></div>
+    <div class="l2">
+      <label>Estado<div class="combo" id="c-uf"><input type="text" class="ci" placeholder="Digite ou escolha" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" required /><input type="hidden" name="Estado" /><ul class="op" role="listbox" hidden></ul></div></label>
+      <label>Cidade<div class="combo" id="c-cid"><input type="text" class="ci" placeholder="Escolha o estado primeiro" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" required disabled /><input type="hidden" name="Cidade" /><ul class="op" role="listbox" hidden></ul></div></label></div>
     <label>Telefone (opcional)<input name="Telefone" id="tel" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite DDD e número, só com números" autocomplete="tel-national" /></label>
     <label>E-mail<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
     <label>Mensagem<textarea name="Mensagem" rows="4" required maxlength="1500"></textarea></label>
@@ -368,33 +376,68 @@ if(location.search.indexOf('enviado=1')>-1){var o=document.getElementById('ok');
     var d={};new FormData(f).forEach(function(v,k){d[k]=v});
     fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json()})
-      .then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();document.getElementById('cidade').disabled=true;ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'})}else{er.hidden=false}})
+      .then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();cid_reset();ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'})}else{er.hidden=false}})
       .catch(function(){er.hidden=false})
       .then(function(){b.disabled=false;b.textContent='Enviar mensagem'});
   });
 })();
 
+var cid_reset=function(){};
 (function(){
-  var uf=document.getElementById('uf'),ci=document.getElementById('cidade'),tel=document.getElementById('tel');
+  var tel=document.getElementById('tel');
   if(tel)tel.addEventListener('input',function(){
     var d=tel.value.replace(/\D/g,'').slice(0,11),r=d;
     if(d.length>2)r='('+d.slice(0,2)+') '+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?'-'+d.slice(d.length>10?7:6):'');
     else if(d.length>0)r='('+d;
     tel.value=r;
   });
-  if(!uf||!ci||!window.fetch)return;
-  var cache={};
-  function pronto(l){ci.innerHTML='<option value="">Selecione a cidade</option>'+l.map(function(n){var o=document.createElement('option');o.textContent=n;o.value=n;return o.outerHTML}).join('');ci.disabled=false}
-  uf.addEventListener('change',function(){
-    var u=uf.value;ci.disabled=true;
-    if(!u){ci.innerHTML='<option value="">Escolha o estado primeiro</option>';return}
-    ci.innerHTML='<option value="">Carregando cidades...</option>';
-    if(cache[u]){pronto(cache[u]);return}
+  function norm(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+  function combo(box,onPick){
+    var inp=box.querySelector('.ci'),hid=box.querySelector('input[type=hidden]'),ul=box.querySelector('.op'),items=[],ativo=-1,vis=[];
+    function fecha(){ul.hidden=true;inp.setAttribute('aria-expanded','false');ativo=-1}
+    function pinta(){
+      var q=norm(inp.value);
+      vis=items.filter(function(it){return !q||norm(it.l).indexOf(q)>-1||(it.v.length===2&&norm(it.v)===q)});
+      ul.innerHTML='';
+      if(!vis.length){var e=document.createElement('li');e.className='vazio';e.textContent='Nenhum resultado';ul.appendChild(e)}
+      vis.forEach(function(it,n){var li=document.createElement('li');li.textContent=it.l;li.setAttribute('role','option');
+        li.addEventListener('mousedown',function(ev){ev.preventDefault();escolhe(it)});ul.appendChild(li)});
+      ul.hidden=false;inp.setAttribute('aria-expanded','true');
+    }
+    function escolhe(it){hid.value=it.v;inp.value=it.l;inp.setCustomValidity('');fecha();if(onPick)onPick(it.v)}
+    function marca(){Array.prototype.forEach.call(ul.querySelectorAll('li'),function(li,n){li.classList.toggle('on',n===ativo)});var a=ul.children[ativo];if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'})}
+    inp.addEventListener('focus',function(){if(items.length)pinta()});
+    inp.addEventListener('click',function(){if(items.length&&ul.hidden)pinta()});
+    inp.addEventListener('input',function(){hid.value='';inp.setCustomValidity(inp.value?'Escolha uma opção da lista.':'');if(onPick)onPick('');ativo=-1;if(items.length)pinta()});
+    inp.addEventListener('keydown',function(ev){
+      if(ev.key==='ArrowDown'){ev.preventDefault();if(ul.hidden)pinta();ativo=Math.min(ativo+1,vis.length-1);marca()}
+      else if(ev.key==='ArrowUp'){ev.preventDefault();ativo=Math.max(ativo-1,0);marca()}
+      else if(ev.key==='Enter'&&!ul.hidden){ev.preventDefault();if(vis[ativo])escolhe(vis[ativo]);else if(vis.length===1)escolhe(vis[0])}
+      else if(ev.key==='Escape'){fecha()}
+    });
+    inp.addEventListener('blur',function(){
+      if(!hid.value&&inp.value){var q=norm(inp.value),m=items.filter(function(it){return norm(it.l)===q||norm(it.v)===q});if(m.length===1){escolhe(m[0]);return}}
+      if(!hid.value){inp.value='';inp.setCustomValidity('')}
+      fecha();
+    });
+    return {set:function(l){items=l;hid.value='';inp.value='';inp.disabled=false},reset:function(t){items=[];hid.value='';inp.value='';inp.disabled=true;inp.placeholder=t;fecha()},inp:inp};
+  }
+  var cache={},cid;
+  var ufs=[["AC","Acre"],["AL","Alagoas"],["AP","Amapá"],["AM","Amazonas"],["BA","Bahia"],["CE","Ceará"],["DF","Distrito Federal"],["ES","Espírito Santo"],["GO","Goiás"],["MA","Maranhão"],["MT","Mato Grosso"],["MS","Mato Grosso do Sul"],["MG","Minas Gerais"],["PA","Pará"],["PB","Paraíba"],["PR","Paraná"],["PE","Pernambuco"],["PI","Piauí"],["RJ","Rio de Janeiro"],["RN","Rio Grande do Norte"],["RS","Rio Grande do Sul"],["RO","Rondônia"],["RR","Roraima"],["SC","Santa Catarina"],["SP","São Paulo"],["SE","Sergipe"],["TO","Tocantins"]].map(function(a){return {v:a[0],l:a[1]}});
+  var cuf=combo(document.getElementById('c-uf'),function(u){
+    if(!cid)return;
+    if(!u){cid.reset('Escolha o estado primeiro');return}
+    cid.reset('Carregando cidades...');
+    if(cache[u]){cid.set(cache[u]);cid.inp.placeholder='Digite ou escolha';return}
+    if(!window.fetch)return;
     fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/'+u+'/municipios?orderBy=nome')
       .then(function(r){return r.json()})
-      .then(function(j){cache[u]=j.map(function(m){return m.nome});pronto(cache[u])})
-      .catch(function(){ci.innerHTML='<option value="">Não foi possível carregar. Escolha o estado de novo.</option>'});
+      .then(function(j){cache[u]=j.map(function(m){return {v:m.nome,l:m.nome}});cid.set(cache[u]);cid.inp.placeholder='Digite ou escolha'})
+      .catch(function(){cid.reset('Não foi possível carregar. Escolha o estado de novo.')});
   });
+  cid=combo(document.getElementById('c-cid'));
+  cid_reset=function(){cid.reset('Escolha o estado primeiro')};
+  cuf.set(ufs);cuf.inp.placeholder='Digite ou escolha';
 })();
 </script>
 </body>
