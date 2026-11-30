@@ -54,8 +54,8 @@ def footer_html():
     return f'''<footer><div class="wrap">
   <div class="cols">
     <div><img src="/logo-branco.svg" alt="voluen" width="110" height="30" /><p>Tecnologia e inteligência para resolver problemas reais.</p>{redes_html()}</div>
-    <div><h4>Voluen</h4>{col}</div>
-    <div><h4>Contato</h4><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="https://imperatriz.voluen.com.br/">Voluen Alerta (protótipo)</a><span>Imperatriz, Maranhão</span></div>
+    <div><span class="ft">Voluen</span>{col}</div>
+    <div><span class="ft">Contato</span><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="https://imperatriz.voluen.com.br/">Voluen Alerta (protótipo)</a><span>Imperatriz, Maranhão</span></div>
   </div>
   <div class="fim">© 2026 Voluen. Todos os direitos reservados.</div>
 </div></footer>'''
