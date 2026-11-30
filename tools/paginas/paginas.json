@@ -8,7 +8,6 @@
   "descricao": "A Voluen é uma empresa brasileira de tecnologia que desenvolve plataformas e soluções inteligentes para resolver desafios reais da sociedade e das organizações.",
   "scripts": [
    "site.js",
-   "form.js",
    "hero.js"
   ]
  },
@@ -68,5 +67,17 @@
   "corpo": "privacidade.html",
   "titulo": "Política de privacidade — Voluen",
   "descricao": "Como o site da Voluen trata os dados enviados pelo formulário de contato: finalidade, base legal, compartilhamento e direitos do titular."
+ },
+ {
+  "arquivo": "contato/index.html",
+  "url": "/contato/",
+  "corpo": "contato.html",
+  "titulo": "Contato e parcerias — Voluen",
+  "descricao": "Fale com a Voluen: apresente uma necessidade, peça uma demonstração do Voluen Alerta, proponha uma parceria ou faça um contato institucional.",
+  "scripts": [
+   "site.js",
+   "form.js",
+   "contato.js"
+  ]
  }
 ]

@@ -19,7 +19,7 @@
  ],
  "cta": [
   "Fale conosco",
-  "/#contato"
+  "/contato/"
  ],
  "rodape": [
   [
@@ -48,7 +48,7 @@
   ],
   [
    "Contato",
-   "/#contato"
+   "/contato/"
   ]
  ]
 }
