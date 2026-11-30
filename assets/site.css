@@ -310,3 +310,42 @@ nav ul.menu-m{display:block}
  .indice a{border:0;padding:4px 0;margin:0}
  .sobre{padding-top:48px}
 }
+
+/* ---- Etapa 3: soluções ---- */
+.estagios{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);position:relative;counter-reset:e}
+.estagios li{padding:34px 24px 0 0;position:relative;counter-increment:e}
+.estagios li::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:rgba(11,77,162,.25)}
+.estagios li::after{content:counter(e);position:absolute;top:-13px;left:0;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--azul);color:var(--azul);font:700 13px Outfit,sans-serif;display:grid;place-items:center}
+.estagios b{display:block;font-family:Outfit,sans-serif;font-size:19px;color:var(--noite);margin-bottom:6px}
+.estagios p{font-size:15px;color:var(--mudo)}
+.obs{margin-top:34px;padding:16px 20px;border-left:4px solid var(--ciano);background:var(--gelo);color:var(--noite);font-weight:600;max-width:720px}
+.item-sol{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;margin-top:36px}
+.ficha{margin:22px 0 26px;display:grid;gap:0}
+.ficha>div{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:14px 0;border-top:1px solid rgba(11,77,162,.2)}
+.ficha dt{font-weight:600;color:var(--azul);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.ficha dd{margin:0;color:var(--mudo)}
+.dois-ed{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.claro-selo{border-color:rgba(255,255,255,.7);color:#fff;margin:0 0 26px}
+.topo-interno .acoes{margin-top:4px}
+.passos-ed{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.passos-ed li{border-top:2px solid var(--noite);padding-top:20px}
+.passos-ed .n{font-family:Outfit,sans-serif;font-weight:700;font-size:38px;color:var(--azul);display:block;line-height:1}
+.passos-ed h3{font-size:21px;color:var(--noite);margin:12px 0 6px}
+.passos-ed p{font-size:15.5px;color:var(--mudo)}
+.duas-listas{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.duas-listas h3{font-size:22px;color:var(--noite);margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--noite)}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.fim-cta{text-align:left}
+.fim-cta .wrap{max-width:820px}
+.fim-cta .acoes{margin-top:8px}
+@media(max-width:900px){
+ .estagios,.passos-ed{grid-template-columns:1fr;gap:26px}
+ .estagios li{padding:0 0 0 44px}
+ .estagios li::before{top:0;bottom:-26px;left:12px;right:auto;width:2px;height:auto}
+ .estagios li:last-child::before{display:none}
+ .estagios li::after{top:0}
+ .item-sol,.dois-ed,.duas-listas,.demos{grid-template-columns:1fr;gap:28px}
+ .ficha>div{grid-template-columns:1fr;gap:2px}
+}
+.btn.azul-borda{border:1.5px solid var(--azul);color:var(--azul);background:transparent}
+.btn.azul-borda:hover{background:rgba(11,77,162,.08)}
