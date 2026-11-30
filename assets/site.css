@@ -349,3 +349,35 @@ nav ul.menu-m{display:block}
 }
 .btn.azul-borda{border:1.5px solid var(--azul);color:var(--azul);background:transparent}
 .btn.azul-borda:hover{background:rgba(11,77,162,.08)}
+
+/* ---- Etapa 4: metodologia, tecnologia, segurança e privacidade ---- */
+.metodo{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px;position:relative}
+.metodo li{position:relative;padding-top:56px}
+.metodo li::before{content:"";position:absolute;top:19px;left:0;right:-28px;height:2px;background:linear-gradient(90deg,var(--azul),rgba(11,77,162,.25))}
+.metodo li:nth-child(4)::before,.metodo li:nth-child(8)::before{right:0;background:linear-gradient(90deg,var(--azul),rgba(11,77,162,.1))}
+.metodo .n{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--azul);color:#fff;font:700 18px Outfit,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 6px var(--gelo)}
+.metodo li:nth-child(8) .n{background:var(--ciano);color:var(--noite)}
+.metodo h3{font-size:19px;color:var(--noite);margin-bottom:6px}
+.metodo p{font-size:15px;color:var(--mudo)}
+.volta{margin-top:34px;font-weight:600;color:var(--azul)}
+.volta span{font-size:22px;margin-right:6px;vertical-align:-2px}
+.metodo-sec .obs{background:#fff}
+.comp{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;margin-top:40px}
+.comp>div{padding:24px 0;border-top:1px solid rgba(11,77,162,.22)}
+.comp h3{font-size:20px;color:var(--noite);margin-bottom:6px}
+.comp p{color:var(--mudo);font-size:16px}
+.princ.largo .n{font-size:22px}
+.princ.largo li{padding:26px 0}
+.princ.largo p{max-width:640px}
+.legal{max-width:780px;padding-top:70px;padding-bottom:90px}
+.legal h2{font-size:24px;margin:38px 0 10px}
+.legal p,.legal li{color:var(--mudo);font-size:17px;margin-bottom:12px}
+.legal ul{padding-left:22px}
+.aviso-leg{border-left:4px solid var(--ciano);background:var(--gelo);padding:16px 20px;color:var(--noite)!important}
+@media(max-width:900px){
+ .metodo{grid-template-columns:1fr;gap:28px}
+ .metodo li{padding:0 0 0 62px;min-height:44px}
+ .metodo li::before,.metodo li:nth-child(4)::before{top:40px;bottom:-28px;left:19px;right:auto;width:2px;height:auto}
+ .metodo li:nth-child(8)::before{display:none}
+ .comp{grid-template-columns:1fr}
+}
