@@ -1,9 +1,13 @@
 if(location.search.indexOf('enviado=1')>-1){var o=document.getElementById('ok');if(o)o.hidden=false}
 
+var t0=Date.now();
 (function(){
   var f=document.querySelector('form.form');if(!f||!window.fetch)return;
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    // Ajuda de usabilidade e filtro básico de robôs. NÃO é proteção de segurança: o navegador pode ser contornado.
+    var msg=(f.querySelector('[name=Mensagem]')||{}).value||'';
+    if(Date.now()-t0<4000||(msg.match(/https?:\/\//gi)||[]).length>2){document.getElementById('erro').hidden=false;return}
     var b=document.getElementById('enviar'),ok=document.getElementById('ok'),er=document.getElementById('erro');
     ok.hidden=true;er.hidden=true;b.disabled=true;b.textContent='Enviando...';
     var d={};new FormData(f).forEach(function(v,k){d[k]=v});
