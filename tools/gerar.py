@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Gera as páginas HTML do site a partir de tools/paginas/*.html.
+
+O site continua estático: este script só evita repetir cabeçalho, rodapé e
+metadados em cada página. Rode `python3 tools/gerar.py` na raiz do repositório
+e envie os HTML gerados junto com as fontes. Nada aqui roda no servidor.
+"""
+import json, pathlib, sys
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+PAGINAS = RAIZ / "tools" / "paginas"
+SITE = "https://voluen.com.br"
+OG = SITE + "/og-voluen-v2.jpg"
+DATA = "2026-11-30"
+
+CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
+       "img-src 'self' data:; font-src 'self'; connect-src https://formsubmit.co https://servicodados.ibge.gov.br; "
+       "object-src 'none'; base-uri 'none'; form-action https://formsubmit.co; upgrade-insecure-requests")
+
+REDES = [
+    ("Instagram", "https://www.instagram.com/voluen.ofc"),
+    ("LinkedIn", "https://www.linkedin.com/company/voluen-solu%C3%A7oes/"),
+    ("YouTube", "https://www.youtube.com/channel/UCa5PRmnaFDjdW0UJkDZf11Q"),
+]
+ICONES = {
+ "Instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>',
+ "LinkedIn": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.78 2.66 4.78 6.12v5.83h-4v-5.17c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.26h-4V9.75z"/></svg>',
+ "YouTube": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.84C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.46A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.84c1.6.46 7.8.46 7.8.46s6.2 0 7.8-.46a2.6 2.6 0 0 0 1.8-1.84A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+}
+
+# Menu: (rótulo, endereço, atual). Atualizado a cada etapa, conforme as páginas passam a existir.
+MENU = json.loads((PAGINAS / "menu.json").read_text(encoding="utf-8"))
+
+def redes_html():
+    return '<div class="redes">' + "".join(
+        f'<a href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n} da Voluen" title="{n}">{ICONES[n]}</a>'
+        for n, u in REDES) + "</div>"
+
+def nav_html(atual):
+    itens = "".join(
+        f'<li class="opc"><a href="{h}"{" aria-current=\"page\"" if h.rstrip("/") == atual.rstrip("/") else ""}>{r}</a></li>'
+        for r, h in MENU["itens"])
+    cta_r, cta_h = MENU["cta"]
+    itens_m = "".join(f'<li><a href="{h}">{r}</a></li>' for r, h in MENU["itens"] + [tuple(MENU["cta"])])
+    return f'''<nav id="nav" aria-label="Principal"><div class="wrap">
+  <a href="/" aria-label="Voluen, página inicial"><img src="/logo-branco.svg" alt="voluen" width="110" height="28" /></a>
+  <ul>{itens}<li><a class="btn claro" href="{cta_h}">{cta_r}</a></li></ul>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-m" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</div>
+<ul class="menu-m" id="menu-m" hidden>{itens_m}</ul></nav>'''
+
+def footer_html():
+    col = "".join(f'<a href="{h}">{r}</a>' for r, h in MENU["rodape"])
+    return f'''<footer><div class="wrap">
+  <div class="cols">
+    <div><img src="/logo-branco.svg" alt="voluen" width="110" height="30" /><p>Tecnologia e inteligência para resolver problemas reais.</p>{redes_html()}</div>
+    <div><h4>Voluen</h4>{col}</div>
+    <div><h4>Contato</h4><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="https://imperatriz.voluen.com.br/">Voluen Alerta (protótipo)</a><span>Imperatriz, Maranhão</span></div>
+  </div>
+  <div class="fim">© 2026 Voluen. Todos os direitos reservados.</div>
+</div></footer>'''
+
+def ld_org():
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "Organization", "name": "Voluen",
+        "url": SITE + "/", "logo": SITE + "/logo-cor.svg",
+        "slogan": "Tecnologia e inteligência para resolver problemas reais.",
+        "email": "contato@voluen.com.br", "sameAs": [u for _, u in REDES]},
+        ensure_ascii=False)
+
+def pagina(meta, corpo, scripts):
+    url = SITE + meta["url"]
+    sc = "".join(f'<script src="/assets/{s}" defer></script>' for s in scripts)
+    org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="{CSP}" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0B4DA2" />
+<title>{meta["titulo"]}</title>
+<meta name="description" content="{meta["descricao"]}" />
+<link rel="canonical" href="{url}" />
+<meta property="og:title" content="{meta.get("og_titulo", meta["titulo"])}" />
+<meta property="og:description" content="{meta["descricao"]}" />
+<meta property="og:url" content="{url}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Voluen" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:image" content="{OG}" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Voluen: tecnologia e inteligência para resolver problemas reais" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{meta.get("og_titulo", meta["titulo"])}" />
+<meta name="twitter:description" content="{meta["descricao"]}" />
+<meta name="twitter:image" content="{OG}" />
+<link rel="icon" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/fontes/Outfit_700Bold.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script src="/assets/guard.js"></script>
+{org}
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+{nav_html(meta["url"])}
+<main id="conteudo">
+{corpo}
+</main>
+{footer_html()}
+{sc}
+</body>
+</html>
+'''
+
+def main():
+    cfg = json.loads((PAGINAS / "paginas.json").read_text(encoding="utf-8"))
+    sitemap = []
+    for p in cfg:
+        corpo = (PAGINAS / p["corpo"]).read_text(encoding="utf-8")
+        html = pagina(p, corpo, p.get("scripts", ["site.js"]))
+        destino = RAIZ / p["arquivo"]
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(html, encoding="utf-8")
+        if p.get("sitemap", True):
+            sitemap.append(p["url"])
+    linhas = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATA}</lastmod></url>\n" for u in sitemap)
+    (RAIZ / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + linhas + "</urlset>\n",
+        encoding="utf-8")
+    print("páginas:", len(cfg))
+
+if __name__ == "__main__":
+    sys.exit(main())

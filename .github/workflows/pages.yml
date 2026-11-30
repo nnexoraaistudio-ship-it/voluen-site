@@ -18,7 +18,9 @@ jobs:
       - name: Separar arquivos do site
         run: |
           mkdir _site
-          cp -r index.html CNAME *.svg *.png *.jpg fontes _site/
+          # Publica tudo, exceto arquivos de desenvolvimento e documentação do repositório.
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tools' --exclude='_site' \
+            --exclude='*.md' ./ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

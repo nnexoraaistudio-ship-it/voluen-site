@@ -1,0 +1,10 @@
+[
+  {"arquivo": "index.html", "url": "/", "corpo": "inicio.html",
+   "titulo": "Voluen — Tecnologia e inteligência para resolver problemas reais",
+   "og_titulo": "Voluen | Tecnologia e inteligência para resolver problemas reais",
+   "descricao": "A Voluen é uma empresa brasileira de tecnologia que desenvolve plataformas e soluções inteligentes para resolver desafios reais da sociedade e das organizações.",
+   "scripts": ["site.js", "form.js", "hero.js"]},
+  {"arquivo": "404.html", "url": "/404.html", "corpo": "404.html", "sitemap": false,
+   "titulo": "Página não encontrada — Voluen",
+   "descricao": "A página que você procura não existe ou mudou de endereço.", "scripts": ["site.js"]}
+]
