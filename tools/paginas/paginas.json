@@ -33,5 +33,19 @@
   "scripts": [
    "site.js"
   ]
+ },
+ {
+  "arquivo": "solucoes/index.html",
+  "url": "/solucoes/",
+  "corpo": "solucoes.html",
+  "titulo": "Soluções — Voluen",
+  "descricao": "As soluções da Voluen e o estágio de cada uma: disponível, protótipo, em desenvolvimento ou em validação. Hoje, o Voluen Alerta é um protótipo funcional em validação."
+ },
+ {
+  "arquivo": "solucoes/voluen-alerta/index.html",
+  "url": "/solucoes/voluen-alerta/",
+  "corpo": "alerta.html",
+  "titulo": "Voluen Alerta — protótipo para alagamentos e drenagem urbana",
+  "descricao": "Protótipo funcional em fase de validação: moradores registram problemas de alagamento e drenagem, a equipe confere e a gestão acompanha em mapa, indicadores e relatórios."
  }
 ]
