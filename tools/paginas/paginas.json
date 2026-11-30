@@ -47,5 +47,26 @@
   "corpo": "alerta.html",
   "titulo": "Voluen Alerta — protótipo para alagamentos e drenagem urbana",
   "descricao": "Protótipo funcional em fase de validação: moradores registram problemas de alagamento e drenagem, a equipe confere e a gestão acompanha em mapa, indicadores e relatórios."
+ },
+ {
+  "arquivo": "como-pensamos/index.html",
+  "url": "/como-pensamos/",
+  "corpo": "como.html",
+  "titulo": "Como pensamos — metodologia e tecnologia da Voluen",
+  "descricao": "A abordagem de oito etapas que a Voluen está desenvolvendo e validando, e as competências tecnológicas que exerce hoje, sem exageros."
+ },
+ {
+  "arquivo": "seguranca/index.html",
+  "url": "/seguranca/",
+  "corpo": "seguranca.html",
+  "titulo": "Segurança, privacidade e responsabilidade — Voluen",
+  "descricao": "Os compromissos da Voluen com proteção de dados, segurança da informação, transparência e uso responsável da tecnologia, e o que ainda não afirmamos."
+ },
+ {
+  "arquivo": "privacidade/index.html",
+  "url": "/privacidade/",
+  "corpo": "privacidade.html",
+  "titulo": "Política de privacidade — Voluen",
+  "descricao": "Como o site da Voluen trata os dados enviados pelo formulário de contato: finalidade, base legal, compartilhamento e direitos do titular."
  }
 ]
