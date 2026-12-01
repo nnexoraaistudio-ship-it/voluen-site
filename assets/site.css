@@ -340,3 +340,25 @@ nav ul.menu-m{display:block}
  .par-contato{grid-template-columns:1fr;gap:36px}
 }
 #formulario{scroll-margin-top:96px}
+
+/* topo da home: camadas */
+.he{position:relative;overflow:hidden;min-height:max(100vh,680px);display:flex;align-items:center;padding:110px 0 80px;color:#fff;
+ background:radial-gradient(900px 640px at 70% 58%,rgba(43,179,230,.30),transparent 62%),radial-gradient(600px 400px at 0 0,rgba(26,127,203,.35),transparent 70%),linear-gradient(120deg,#0B4DA2 0%,#08397A 45%,#051F44 100%)}
+.he::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 55%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 55%,#000,transparent 70%)}
+.he .wrap{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:center;width:100%}
+.he h1{font-size:clamp(40px,4.9vw,70px);line-height:1;letter-spacing:-.02em;white-space:normal;margin:6px 0 24px}
+.he h1 em{font-style:normal;color:#5CCBF0}
+.he .sub{max-width:500px;font-size:19px;color:rgba(255,255,255,.86);margin:0 0 34px}
+.estado{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:10px 18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:14px;color:#fff;background:rgba(7,43,90,.35)}
+.estado i{flex:none;width:8px;height:8px;border-radius:50%;background:#2BB3E6;box-shadow:0 0 10px #2BB3E6}
+.estado a{color:#5CCBF0;font-weight:600;text-decoration:none}
+.camadas{width:100%;max-width:760px;margin-left:auto}
+.camadas svg{width:100%;height:auto;overflow:visible}
+.sep{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.camadas:hover .sep{transform:translateY(calc(var(--i)*-14px))}
+.cam-l{animation:flutua 7s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.rot{font:600 12px Inter,sans-serif;fill:#fff;letter-spacing:.14em;text-transform:uppercase}
+.rot2{font:400 13px Inter,sans-serif;fill:rgba(255,255,255,.75)}
+@media(prefers-reduced-motion:reduce){.cam-l{animation:none}}
+@media(max-width:900px){.he .wrap{grid-template-columns:1fr}.camadas{margin:10px auto 0}}
