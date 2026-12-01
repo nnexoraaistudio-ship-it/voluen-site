@@ -68,9 +68,16 @@ def ld_org():
         "email": "contato@voluen.com.br", "sameAs": [u for _, u in REDES]},
         ensure_ascii=False)
 
+def ver(nome):
+    """Versão pelo conteúdo do arquivo: evita que o navegador use cópia antiga em cache."""
+    import hashlib, pathlib
+    arq = pathlib.Path(__file__).resolve().parent.parent / "assets" / nome
+    return hashlib.md5(arq.read_bytes()).hexdigest()[:8]
+
+
 def pagina(meta, corpo, scripts):
     url = SITE + meta["url"]
-    sc = "".join(f'<script src="/assets/{s}" defer></script>' for s in scripts)
+    sc = "".join(f'<script src="/assets/{s}?v={ver(s)}" defer></script>' for s in scripts)
     org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -101,8 +108,8 @@ def pagina(meta, corpo, scripts):
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fontes/Outfit_700Bold.ttf" as="font" type="font/ttf" crossorigin />
-<link rel="stylesheet" href="/assets/site.css" />
-<script src="/assets/guard.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v={ver('site.css')}" />
+<script src="/assets/guard.js?v={ver('guard.js')}"></script>
 {org}
 </head>
 <body>
