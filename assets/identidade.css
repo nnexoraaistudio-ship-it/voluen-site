@@ -166,4 +166,12 @@ header.topo::after{display:none}
  .alerta-g{grid-template-columns:1fr}
  .faixa a{max-width:none}
 }
+.gs{animation-duration:22s}
+.aro{animation:anel 1.8s cubic-bezier(.3,.6,.2,1) .2s forwards}
+@keyframes anel{to{stroke-dashoffset:0}}
+.arco{animation:arcoin .8s ease 1.4s forwards}
+@keyframes arcoin{to{opacity:1}}
+.pino{transform-box:fill-box;transform-origin:center;animation:pinoin .7s cubic-bezier(.3,1.6,.5,1) 1.1s both;transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pinoin{from{scale:0}to{scale:1}}
+@media(prefers-reduced-motion:reduce){.aro{animation:none;stroke-dashoffset:0}.arco{animation:none;opacity:1}.pino{animation:none}.gs{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.tp,.lin{animation:none!important;stroke-dashoffset:0!important}.gira,.cont,.nd,.dash{animation:none!important}.marca{animation:none!important;opacity:1}.waves{display:none}.cam{transition:none;transform:none!important}}
