@@ -109,6 +109,7 @@ def pagina(meta, corpo, scripts):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fontes/Outfit_700Bold.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="stylesheet" href="/assets/site.css?v={ver('site.css')}" />
+<link rel="stylesheet" href="/assets/identidade.css?v={ver('identidade.css')}" />
 <script src="/assets/guard.js?v={ver('guard.js')}"></script>
 {org}
 </head>
