@@ -3,7 +3,7 @@
   "arquivo": "index.html",
   "url": "/",
   "corpo": "inicio.html",
-  "titulo": "Voluen — Tecnologia e inteligência para resolver problemas reais",
+  "titulo": "Voluen",
   "og_titulo": "Voluen | Tecnologia e inteligência para resolver problemas reais",
   "descricao": "A Voluen é uma empresa brasileira de tecnologia que desenvolve plataformas e soluções inteligentes para resolver desafios reais da sociedade e das organizações.",
   "scripts": [
@@ -14,12 +14,13 @@
   "arquivo": "sobre/index.html",
   "url": "/sobre/",
   "corpo": "sobre.html",
-  "titulo": "Sobre a Voluen — origem, propósito e princípios",
+  "titulo": "Sobre — Voluen",
   "descricao": "Como a Voluen nasceu em Imperatriz, por que existe, como entende problemas e quais são seus princípios e compromissos. Empresa de tecnologia em fase inicial.",
   "scripts": [
    "site.js",
    "indice.js"
-  ]
+  ],
+  "og_titulo": "Sobre a Voluen — origem, propósito e princípios"
  },
  {
   "arquivo": "404.html",
@@ -37,46 +38,52 @@
   "url": "/solucoes/",
   "corpo": "solucoes.html",
   "titulo": "Soluções — Voluen",
-  "descricao": "As soluções da Voluen e o estágio de cada uma: disponível, protótipo, em desenvolvimento ou em validação. Hoje, o Voluen Alerta é um protótipo funcional em validação."
+  "descricao": "As soluções da Voluen e o estágio de cada uma: disponível, protótipo, em desenvolvimento ou em validação. Hoje, o Voluen Alerta é um protótipo funcional em validação.",
+  "og_titulo": "Soluções — Voluen"
  },
  {
   "arquivo": "solucoes/voluen-alerta/index.html",
   "url": "/solucoes/voluen-alerta/",
   "corpo": "alerta.html",
-  "titulo": "Voluen Alerta — protótipo para alagamentos e drenagem urbana",
-  "descricao": "Protótipo funcional em fase de validação: moradores registram problemas de alagamento e drenagem, a equipe confere e a gestão acompanha em mapa, indicadores e relatórios."
+  "titulo": "Voluen Alerta",
+  "descricao": "Protótipo funcional em fase de validação: moradores registram problemas de alagamento e drenagem, a equipe confere e a gestão acompanha em mapa, indicadores e relatórios.",
+  "og_titulo": "Voluen Alerta — protótipo para alagamentos e drenagem urbana"
  },
  {
   "arquivo": "como-pensamos/index.html",
   "url": "/como-pensamos/",
   "corpo": "como.html",
-  "titulo": "Como pensamos — metodologia e tecnologia da Voluen",
-  "descricao": "A abordagem de oito etapas que a Voluen está desenvolvendo e validando, e as competências tecnológicas que exerce hoje, sem exageros."
+  "titulo": "Como pensamos — Voluen",
+  "descricao": "A abordagem de oito etapas que a Voluen está desenvolvendo e validando, e as competências tecnológicas que exerce hoje, sem exageros.",
+  "og_titulo": "Como pensamos — metodologia e tecnologia da Voluen"
  },
  {
   "arquivo": "seguranca/index.html",
   "url": "/seguranca/",
   "corpo": "seguranca.html",
-  "titulo": "Segurança, privacidade e responsabilidade — Voluen",
-  "descricao": "Os compromissos da Voluen com proteção de dados, segurança da informação, transparência e uso responsável da tecnologia, e o que ainda não afirmamos."
+  "titulo": "Segurança — Voluen",
+  "descricao": "Os compromissos da Voluen com proteção de dados, segurança da informação, transparência e uso responsável da tecnologia, e o que ainda não afirmamos.",
+  "og_titulo": "Segurança, privacidade e responsabilidade — Voluen"
  },
  {
   "arquivo": "privacidade/index.html",
   "url": "/privacidade/",
   "corpo": "privacidade.html",
-  "titulo": "Política de privacidade — Voluen",
-  "descricao": "Como o site da Voluen trata os dados enviados pelo formulário de contato: finalidade, base legal, compartilhamento e direitos do titular."
+  "titulo": "Privacidade — Voluen",
+  "descricao": "Como o site da Voluen trata os dados enviados pelo formulário de contato: finalidade, base legal, compartilhamento e direitos do titular.",
+  "og_titulo": "Política de privacidade — Voluen"
  },
  {
   "arquivo": "contato/index.html",
   "url": "/contato/",
   "corpo": "contato.html",
-  "titulo": "Contato e parcerias — Voluen",
+  "titulo": "Contato — Voluen",
   "descricao": "Fale com a Voluen: apresente uma necessidade, peça uma demonstração do Voluen Alerta, proponha uma parceria ou faça um contato institucional.",
   "scripts": [
    "site.js",
    "form.js",
    "contato.js"
-  ]
+  ],
+  "og_titulo": "Contato e parcerias — Voluen"
  }
 ]
