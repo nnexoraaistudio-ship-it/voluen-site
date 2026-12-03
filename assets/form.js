@@ -1,24 +1,26 @@
-if(location.search.indexOf('enviado=1')>-1){var o=document.getElementById('ok');if(o)o.hidden=false}
-
 var t0=Date.now();
 (function(){
-  var f=document.querySelector('form.form');if(!f||!window.fetch)return;
+  var f=document.querySelector('form.form');if(!f)return;
+  var NUM='559981816552';
+  function mostra(id){var e=document.getElementById(id);if(e)e.hidden=false}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    // Ajuda de usabilidade e filtro básico de robôs. NÃO é proteção de segurança: o navegador pode ser contornado.
-    var msg=(f.querySelector('[name=Mensagem]')||{}).value||'';
-    if(Date.now()-t0<4000||(msg.match(/https?:\/\//gi)||[]).length>2){document.getElementById('erro').hidden=false;return}
-    var b=document.getElementById('enviar'),ok=document.getElementById('ok'),er=document.getElementById('erro');
-    ok.hidden=true;er.hidden=true;b.disabled=true;b.textContent='Enviando...';
-    var d={};new FormData(f).forEach(function(v,k){d[k]=v});
-    fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
-      .then(function(r){return r.json()})
-      .then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();cid_reset();ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'})}else{er.hidden=false}})
-      .catch(function(){er.hidden=false})
-      .then(function(){b.disabled=false;b.textContent='Enviar mensagem'});
+    var ok=document.getElementById('ok'),er=document.getElementById('erro');ok.hidden=true;er.hidden=true;
+    // Filtro básico de robôs (usabilidade, não segurança).
+    var g=function(n){var el=f.querySelector('[name='+n+']');return el?(el.value||'').trim():''};
+    var msg=g('Mensagem');
+    if(g('_honey')||Date.now()-t0<4000||(msg.match(/https?:\/\//gi)||[]).length>2){er.hidden=false;return}
+    var ass=f.querySelector('[name=Assunto]'),assTxt=ass&&ass.selectedIndex>0?ass.options[ass.selectedIndex].text:'';
+    var linhas=['Olá, Voluen! Vim pelo site.','','*Assunto:* '+assTxt,'*Tipo de organização:* '+g('Tipo'),'*Nome:* '+g('Nome'),'*Instituição:* '+g('Instituicao'),'*Local:* '+g('Cidade')+' - '+g('Estado')];
+    if(g('Telefone'))linhas.push('*Telefone:* '+g('Telefone'));
+    linhas.push('*E-mail:* '+g('email'),'','*Mensagem:*',msg);
+    var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(linhas.join('\n'));
+    var l=document.getElementById('wa-link');if(l)l.href=url;
+    var w=window.open(url,'_blank','noopener');
+    if(!w)location.href=url;
+    ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'});
   });
 })();
-
 var cid_reset=function(){};
 (function(){
   var tel=document.getElementById('tel');

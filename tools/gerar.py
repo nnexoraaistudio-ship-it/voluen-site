@@ -14,8 +14,8 @@ OG = SITE + "/og-voluen-v2.jpg"
 DATA = "2026-11-30"
 
 CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
-       "img-src 'self' data:; font-src 'self'; connect-src https://formsubmit.co https://servicodados.ibge.gov.br; "
-       "object-src 'none'; base-uri 'none'; form-action https://formsubmit.co; upgrade-insecure-requests")
+       "img-src 'self' data:; font-src 'self'; connect-src https://servicodados.ibge.gov.br; "
+       "object-src 'none'; base-uri 'none'; form-action https://wa.me; upgrade-insecure-requests")
 
 REDES = [
     ("Instagram", "https://www.instagram.com/voluen.ofc"),
