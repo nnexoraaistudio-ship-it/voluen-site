@@ -1,6 +1,8 @@
 # Proteções que dependem do GitHub (plano e configuração manual)
 
 O que o código do repositório **já faz sozinho**: verificação VWQS em todo PR, verificador da main nos PRs, comparação anti-enfraquecimento, testes do protocolo, CODEOWNERS, monitoramento e restauração (workflows).
+**Atalho (1 minuto):** *Settings → Rules → Rulesets → New ruleset → **Import a ruleset*** e escolha `tools/vwqs/ruleset-main.json`. Ele liga PR obrigatório, o check `VWQS / Verificação`, bloqueio de force-push e de exclusão da `main`, sem bypass. (O Claude não consegue criar rulesets: o acesso da sessão à API de configurações é bloqueado.)
+
 O que **só passa a valer** com configuração na conta (repositório público: tudo abaixo existe no plano gratuito, salvo indicação):
 
 | Proteção | Onde ligar (Settings do repositório) | Plano | Estado |
