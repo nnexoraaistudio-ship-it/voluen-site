@@ -48,6 +48,7 @@ jobs:
           cat /tmp/relatorio.md >> "$GITHUB_STEP_SUMMARY"
           exit 0
       - name: O protocolo do PR não pode enfraquecer o da base
+        id: comparar
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           set -eu
@@ -62,10 +63,23 @@ jobs:
             printf '\n> **Alteração no protocolo ou nos workflows:** %s\n> Requer revisão específica do dono antes do merge.\n' "$ALTERADOS" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Testes do próprio protocolo (falhas intencionais)
+        id: testes
+        if: ${{ !cancelled() }}
         run: python3 tools/vwqs/testes/test_vwqs.py
       - name: Resultado final
+        if: ${{ !cancelled() }}
+        env:
+          RES_COMPARAR: ${{ steps.comparar.outcome }}
+          RES_TESTES: ${{ steps.testes.outcome }}
         run: |
-          if [ "${STATUS_QA:-1}" != "0" ]; then
-            echo "::error::VWQS reprovou: há problema crítico ou alto sem dispensa válida. Veja o resumo do job."
+          # Veredito único: qualquer verificação obrigatória que falhe (ou que nem tenha
+          # rodado) reprova o VWQS, mesmo que uma etapa anterior já tenha falhado.
+          FALHAS=""
+          if [ "${STATUS_QA:-1}" != "0" ]; then FALHAS="$FALHAS verificação-estática"; fi
+          if [ "$EVENTO" = "pull_request" ] && [ "${RES_COMPARAR:-}" != "success" ]; then FALHAS="$FALHAS comparação-do-protocolo(${RES_COMPARAR:-não-rodou})"; fi
+          if [ "${RES_TESTES:-}" != "success" ]; then FALHAS="$FALHAS testes-do-protocolo(${RES_TESTES:-não-rodou})"; fi
+          if [ -n "$FALHAS" ]; then
+            echo "::error::VWQS reprovou. Falhas obrigatórias:$FALHAS"
             exit 1
           fi
+          echo "VWQS aprovado: todas as verificações obrigatórias passaram."
