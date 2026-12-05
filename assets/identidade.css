@@ -1,7 +1,7 @@
 /* Voluen — evolução da identidade digital.
    Carregado depois de site.css. Para voltar ao visual anterior, basta remover o link
    em tools/gerar.py e restaurar tools/paginas/inicio.html (ver SEGURANCA.md / histórico do git). */
-:root{--graf:#161C24;--mineral:#F5F4F0;--min:#566377;--lin:#D5D9DF;--noite:#161C24;--texto:#161C24;--mudo:#3A4554;--azul-noite:#072B5A}
+:root{--graf:#161C24;--mineral:#F5F4F0;--lin:#D5D9DF;--noite:#161C24;--texto:#161C24;--mudo:#3A4554;--azul-noite:#072B5A}
 body{background:var(--mineral);color:var(--graf)}
 .wrap{max-width:1264px;padding-left:32px;padding-right:32px}
 .grade{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
@@ -33,12 +33,12 @@ nav ul a.btn:hover,nav ul a.btn.claro:hover{background:none;transform:none;box-s
 /* tipografia e seções */
 h2{font-size:clamp(30px,3.4vw,48px);line-height:1.1;letter-spacing:-.02em;color:var(--graf)}
 .escuro h2,.cta h2{color:#fff}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.16em;color:var(--min)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.16em;color:#0B4DA2}
 .eyebrow::before{content:"";width:28px;height:1px;background:#0B4DA2}
 .escuro .eyebrow,header .eyebrow,.topo-interno .eyebrow,.cta .eyebrow{color:#E4ECF7}
 .escuro .eyebrow::before,header .eyebrow::before,.topo-interno .eyebrow::before{background:#7FD8F5}
 .lead{color:var(--mudo)}
-.escuro .lead,.claro-txt{color:#C5CDD8}
+.escuro .lead,.claro-txt{color:#F3F6FA}
 section{padding:112px 0}
 .gelo{background:#F3F6FA}
 .branco{background:#fff}
@@ -46,7 +46,7 @@ section{padding:112px 0}
 .rot{grid-column:1/4;display:flex;flex-direction:column;gap:14px;padding-top:10px;border-top:1px solid var(--graf);align-self:start}
 .rot .n{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;color:#0B4DA2}
 .rot .et{font:600 12px/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--graf)}
-.escuro .rot{border-color:rgba(245,244,240,.4)}.escuro .rot .n{color:#2BB3E6}.escuro .rot .et{color:#C5CDD8}
+.escuro .rot{border-color:rgba(245,244,240,.4)}.escuro .rot .n{color:#2BB3E6}.escuro .rot .et{color:#F3F6FA}
 .cta .rot{border-color:rgba(255,255,255,.5)}.cta .rot .n{color:#fff}.cta .rot .et{color:#fff}
 .corpo{grid-column:4/13;min-width:0}
 .grande{font:600 clamp(32px,3.9vw,56px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;max-width:860px;color:var(--graf)}
@@ -65,20 +65,20 @@ section{padding:112px 0}
 .fluxo li{counter-increment:e;padding-top:34px}
 .fluxo .ponto-s{width:13px;height:13px;background:var(--graf);border:1px solid var(--mineral);box-shadow:none}
 .fluxo li:last-child .ponto-s{background:#2BB3E6;border-color:#2BB3E6}
-.fluxo b::before{content:"0" counter(e);display:block;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;color:#9AA7B8;margin-bottom:10px}
-.fluxo p{color:#C5CDD8}
+.fluxo b::before{content:"0" counter(e);display:block;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;color:#2BB3E6;margin-bottom:10px}
+.fluxo p{color:#F3F6FA}
 .alerta-g{grid-column:4/13;display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:start}
 .alerta-g h2{font-size:clamp(34px,4vw,56px)}
 .alerta-g .direcao{grid-column:1/-1}
 .selo{display:inline-flex;align-items:center;gap:10px;border-radius:0;border:1px solid var(--graf);color:var(--graf);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;margin:22px 0 26px}
 .selo::before{content:"";width:7px;height:7px;border-radius:50%;background:#2BB3E6}
 .selo.claro-selo{border-color:rgba(245,244,240,.6);color:#fff}
-.nota{border-left:2px solid #0B4DA2;color:var(--min);font-size:14.5px;margin:22px 0 30px;padding-left:14px}
+.nota{border-left:2px solid #0B4DA2;color:#072B5A;font-size:14.5px;margin:22px 0 30px;padding-left:14px}
 .moldura{border-radius:0;box-shadow:none;border:1px solid #C3CAD3;background:#fff}
 .moldura .barra{background:var(--mineral);border-bottom:1px solid var(--lin);padding:10px 14px}
 .moldura .barra i{width:8px;height:8px;background:#B9C1CC}
-.moldura .barra span{color:var(--min)}
-.moldura figcaption{background:#fff;border-top:1px solid var(--lin);color:var(--min)}
+.moldura .barra span{color:#072B5A}
+.moldura figcaption{background:#fff;border-top:1px solid var(--lin);color:#072B5A}
 .direcao{border-top:1px solid var(--lin);color:var(--mudo)}
 .estagios li::before{background:var(--lin)}
 .estagios li::after{border-color:#0B4DA2;border-radius:50%}
@@ -108,12 +108,12 @@ section{padding:112px 0}
 /* cabeçalho das páginas internas: grafite com anéis orbitais */
 .topo-interno{background:#0B4DA2;background-image:repeating-radial-gradient(circle at 92% 130%,transparent 0 58px,rgba(255,255,255,.12) 58px 59px);padding:132px 0 76px}
 .topo-interno h1{letter-spacing:-.02em}
-.topo-interno .sub{color:#E4ECF7}
+.topo-interno .sub{color:#F3F6FA}
 
 /* rodapé */
-footer{background:var(--graf);color:#C5CDD8}
-footer .fim{border-top-color:rgba(245,244,240,.14);color:#9AA7B8}
-footer a{color:#C5CDD8}
+footer{background:var(--graf);color:#F3F6FA}
+footer .fim{border-top-color:rgba(245,244,240,.14);color:#F3F6FA}
+footer a{color:#F3F6FA}
 
 /* topo da página inicial */
 header.topo{position:relative;padding:68px 0 0;background:linear-gradient(180deg,#0B4DA2 0%,#0A468F 100%);overflow:hidden;color:#fff}
@@ -124,7 +124,7 @@ header.topo::after{display:none}
 .hero-v h1{font-size:clamp(40px,4.7vw,68px);line-height:1.04;color:#fff;max-width:700px;white-space:normal;letter-spacing:-.02em;margin:0}
 .hero-v h1 b{color:#7FD8F5;font-weight:700}
 .hero-v .eyebrow{margin-bottom:28px}
-.hero-v .sub{max-width:540px;font-size:18.5px;color:#E4ECF7;margin:30px 0 38px}
+.hero-v .sub{max-width:540px;font-size:18.5px;color:#F3F6FA;margin:30px 0 38px}
 .orbita{display:block;width:118%;max-width:none;margin-left:-8%;height:auto}
 .tp,.lin{stroke-dasharray:1;stroke-dashoffset:1;animation:desenha 2.6s cubic-bezier(.3,.6,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes desenha{to{stroke-dashoffset:0}}
