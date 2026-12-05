@@ -226,6 +226,27 @@ class TestProtecaoDoProtocolo(unittest.TestCase):
         self.assertGreaterEqual(len(qa.CHECKS), 30)
 
 
+class TestVeredito(unittest.TestCase):
+    """O veredito do CI não pode ser pulado quando uma etapa obrigatória falha antes dele."""
+
+    def setUp(self):
+        self.wf = (RAIZ / ".github" / "workflows" / "qa.yml").read_text(encoding="utf-8")
+
+    def test_veredito_roda_sempre_e_olha_todas_as_etapas(self):
+        final = self.wf[self.wf.index("- name: Resultado final"):]
+        self.assertIn("!cancelled()", final.split("run:")[0], "veredito deve rodar mesmo após falha anterior")
+        for ref in ("STATUS_QA", "steps.comparar.outcome", "steps.testes.outcome"):
+            self.assertIn(ref, final, f"veredito ignora {ref}")
+        self.assertIn("exit 1", final)
+
+    def test_testes_do_protocolo_rodam_mesmo_se_etapa_anterior_falhar(self):
+        bloco = self.wf[self.wf.index("- name: Testes do próprio protocolo"):self.wf.index("- name: Resultado final")]
+        self.assertIn("!cancelled()", bloco)
+
+    def test_nenhuma_etapa_obrigatoria_tolera_falha(self):
+        self.assertNotIn("continue-on-error", self.wf)
+
+
 class TestMonitor(Base):
     def servir(self, d):
         import functools, http.server, threading
