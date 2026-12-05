@@ -1,0 +1,71 @@
+{
+  "versao_protocolo": "1.0",
+  "nome": "Voluen Web Quality Standard (VWQS)",
+  "site_url": "https://voluen.com.br",
+  "marca": {
+    "paleta_oficial": ["#0B4DA2", "#072B5A", "#2BB3E6", "#F3F6FA", "#FFFFFF"],
+    "neutros_e_tons_toleraveis": ["#000", "#161C24", "#F5F4F0", "#7FD8F5", "#5CCBF0", "#BFE6F7", "#E4ECF7", "#C5D6EE", "#D5E2F3", "#E9EEF5", "#0A3F85", "#0A468F", "#1A7FCB", "#0B1D3A", "#C5CDD8", "#9AA7B8", "#566377", "#D5D9DF", "#3A4554", "#C3CAD3", "#B9C1CC", "#B6BDC8", "#2A3446", "#B6C2D4"],
+    "familias_permitidas": ["outfit", "inter", "system-ui", "sans-serif"],
+    "raio_maximo_px": 4,
+    "slogan": "Tecnologia e inteligência para resolver problemas reais."
+  },
+  "contraste": {
+    "wcag_texto_normal": 4.5,
+    "wcag_texto_grande_e_componentes": 3.0,
+    "padrao_interno_voluen_texto_corrido": 7.0,
+    "pares": [
+      {"nome": "branco sobre azul institucional", "fg": "#FFFFFF", "bg": "#0B4DA2"},
+      {"nome": "branco sobre azul noite", "fg": "#FFFFFF", "bg": "#072B5A"},
+      {"nome": "branco sobre grafite", "fg": "#FFFFFF", "bg": "#161C24"},
+      {"nome": "ciano claro sobre azul institucional (destaque do título)", "fg": "#7FD8F5", "bg": "#0B4DA2", "grande": true},
+      {"nome": "ciano claro sobre azul noite", "fg": "#7FD8F5", "bg": "#072B5A"},
+      {"nome": "azul institucional sobre gelo", "fg": "#0B4DA2", "bg": "#F3F6FA"},
+      {"nome": "azul institucional sobre branco", "fg": "#0B4DA2", "bg": "#FFFFFF"},
+      {"nome": "azul noite sobre gelo", "fg": "#072B5A", "bg": "#F3F6FA"},
+      {"nome": "grafite sobre mineral (fundo bege)", "fg": "#161C24", "bg": "#F5F4F0"},
+      {"nome": "texto de apoio sobre mineral", "fg": "#3A4554", "bg": "#F5F4F0"},
+      {"nome": "texto de apoio sobre branco", "fg": "#3A4554", "bg": "#FFFFFF"},
+      {"nome": "azul claro sobre azul institucional (texto secundário do topo)", "fg": "#E4ECF7", "bg": "#0B4DA2"},
+      {"nome": "azul claro sobre azul noite (texto secundário)", "fg": "#C5D6EE", "bg": "#072B5A"},
+      {"nome": "cinza claro sobre grafite (texto secundário)", "fg": "#C5CDD8", "bg": "#161C24"},
+      {"nome": "ciano 2BB3E6 sobre azul noite (somente destaque)", "fg": "#2BB3E6", "bg": "#072B5A", "grande": true}
+    ]
+  },
+  "links": {
+    "hosts_externos_autorizados": ["www.instagram.com", "www.linkedin.com", "www.youtube.com", "wa.me", "imperatriz.voluen.com.br", "alerta.voluen.com.br", "voluen.com.br", "schema.org"]
+  },
+  "seguranca": {
+    "scripts_externos_autorizados": [],
+    "conexoes_autorizadas": [
+      {"host": "https://servicodados.ibge.gov.br", "finalidade": "Lista de municípios no formulário de contato (sem dados pessoais enviados)"}
+    ],
+    "destinos_de_formulario_autorizados": ["https://wa.me"],
+    "armazenamento_no_navegador_autorizado": [],
+    "rastreadores_proibidos": ["googletagmanager", "google-analytics", "gtag(", "fbq(", "connect.facebook.net", "hotjar", "clarity.ms", "doubleclick", "mixpanel", "segment.com"],
+    "cdns_proibidos": ["cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com", "ajax.googleapis.com", "code.jquery.com"],
+    "arquivos_proibidos_na_raiz": [".env", ".pem", ".key", ".p12", ".whl", ".sqlite", ".db"]
+  },
+  "seo": {
+    "titulo_min": 25, "titulo_max": 70,
+    "descricao_min": 70, "descricao_max": 170,
+    "arquivos_google_obrigatorios": ["google1adf00fbc99fa30d.html"]
+  },
+  "desempenho": {
+    "orcamento_kb": {"html_por_pagina": 120, "css_total": 120, "js_total": 80, "imagem_unitaria_aviso": 250, "imagem_unitaria_alto": 500, "fontes_total": 400},
+    "laboratorio": {"lcp_ms_alto": 2500, "lcp_ms_medio": 2000, "cls_alto": 0.1, "cls_medio": 0.05},
+    "campo": "Métricas de usuários reais (CrUX/Search Console) não são coletadas por este protocolo; o relatório sempre declara isso."
+  },
+  "conteudo": {
+    "afirmacoes_proibidas": [
+      "nossos clientes", "clientes atendidos", "casos de sucesso", "parceria com a prefeitura", "contrato com a prefeitura",
+      "certificado iso", "iso 27001", "milhares de usu", "reduz[iu]mos", "% de redu", "aprovado pela prefeitura", "homologado"
+    ],
+    "revisar_conteudo": [
+      {"texto": "três sócios", "motivo": "A sociedade mudou em 01/12/2026; confirmar a redação com os sócios.", "severidade": "medio"}
+    ]
+  },
+  "resolucoes": [320, 390, 768, 1024, 1440, 1920],
+  "resolucoes_com_captura_completa": [390, 1440],
+  "alvo_toque_wcag_px": 24,
+  "alvo_toque_interno_px": 44
+}

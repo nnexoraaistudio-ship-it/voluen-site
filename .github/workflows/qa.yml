@@ -1,0 +1,71 @@
+name: VWQS
+# Voluen Web Quality Standard: roda em todo PR e em todo envio para a main.
+# Em PRs, o verificador usado é o da BRANCH BASE (main): um PR não consegue desligar uma
+# verificação editando o próprio verificador. O verificador do PR é comparado com o da base.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vwqs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verificacao:
+    name: VWQS / Verificação
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_REF: ${{ github.base_ref }}
+      EVENTO: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Escolher o verificador (o da main, quando for PR)
+        run: |
+          set -eu
+          PROTO="$GITHUB_WORKSPACE/tools/vwqs"
+          if [ "$EVENTO" = "pull_request" ]; then
+            git fetch --no-tags origin "$BASE_REF"
+            if git cat-file -e "origin/$BASE_REF:tools/vwqs/qa.py" 2>/dev/null; then
+              mkdir -p /tmp/base && git archive "origin/$BASE_REF" tools/vwqs | tar -x -C /tmp/base
+              PROTO=/tmp/base/tools/vwqs
+              echo "Verificador da base ($BASE_REF) em uso."
+            else
+              echo "::warning::A base ainda não tem o VWQS; usando o verificador do próprio PR (primeira instalação)."
+            fi
+          fi
+          echo "PROTO=$PROTO" >> "$GITHUB_ENV"
+      - name: Verificação VWQS (estática)
+        run: |
+          set +e
+          python3 "$PROTO/qa.py" --site "$GITHUB_WORKSPACE" --dados "$GITHUB_WORKSPACE/tools/vwqs/dados" --saida /tmp/relatorio.md > /dev/null
+          echo "STATUS_QA=$?" >> "$GITHUB_ENV"
+          cat /tmp/relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: O protocolo do PR não pode enfraquecer o da base
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          set -eu
+          if [ "$PROTO" != "$GITHUB_WORKSPACE/tools/vwqs" ]; then
+            python3 "$PROTO/qa.py" --listar > /tmp/base.json
+            python3 tools/vwqs/qa.py --listar > /tmp/pr.json
+            python3 tools/vwqs/qa.py --comparar /tmp/base.json /tmp/pr.json
+          fi
+          ALTERADOS=$(git diff --name-only "origin/$BASE_REF"...HEAD -- tools/vwqs .github | tr '\n' ' ')
+          if [ -n "$ALTERADOS" ]; then
+            echo "::warning::Este PR altera o protocolo/workflows ($ALTERADOS). Exige revisão específica do dono (CODEOWNERS)."
+            printf '\n> **Alteração no protocolo ou nos workflows:** %s\n> Requer revisão específica do dono antes do merge.\n' "$ALTERADOS" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Testes do próprio protocolo (falhas intencionais)
+        run: python3 tools/vwqs/testes/test_vwqs.py
+      - name: Resultado final
+        run: |
+          if [ "${STATUS_QA:-1}" != "0" ]; then
+            echo "::error::VWQS reprovou: há problema crítico ou alto sem dispensa válida. Veja o resumo do job."
+            exit 1
+          fi

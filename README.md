@@ -5,3 +5,5 @@ Site estático (HTML, CSS e JS puros), publicado pelo GitHub Pages em voluen.com
 - `assets/` tem o estilo e os scripts compartilhados. Nada é carregado de fora do domínio, exceto o envio do formulário (FormSubmit) e a lista de cidades (IBGE).
 - Links antigos `voluen.com.br/#/...` são redirecionados para o app em imperatriz.voluen.com.br.
 - Nenhuma chave, senha ou credencial pode ficar neste repositório.
+
+- Qualidade: o site segue o **VWQS 1.0** (`tools/vwqs/`, leia `PROTOCOLO.md`). Rode `python3 tools/vwqs/qa.py` antes de todo PR.

@@ -1,0 +1,58 @@
+{
+  "paginas": [
+    "/",
+    "/404.html",
+    "/como-pensamos/",
+    "/contato/",
+    "/privacidade/",
+    "/seguranca/",
+    "/sobre/",
+    "/solucoes/",
+    "/solucoes/voluen-alerta/"
+  ],
+  "arquivos_obrigatorios": [
+    "CNAME",
+    "robots.txt",
+    "sitemap.xml",
+    "favicon-32.png",
+    "apple-touch-icon.png",
+    "logo-branco.svg",
+    "logo-cor.svg",
+    "og-voluen-v2.jpg",
+    "google1adf00fbc99fa30d.html"
+  ],
+  "menu": [
+    "/como-pensamos/",
+    "/contato/",
+    "/privacidade/",
+    "/seguranca/",
+    "/sobre/",
+    "/solucoes/"
+  ],
+  "frases_obrigatorias": {
+    "/": [
+      "Tecnologia e inteligência",
+      "Voluen Alerta",
+      "Protótipo funcional em fase de validação"
+    ]
+  },
+  "links_obrigatorios": {
+    "/": [
+      "https://imperatriz.voluen.com.br/"
+    ]
+  },
+  "formularios": {
+    "/contato/": [
+      "Assunto",
+      "Cidade",
+      "Estado",
+      "Instituicao",
+      "Mensagem",
+      "Nome",
+      "Telefone",
+      "Tipo",
+      "_honey",
+      "email"
+    ]
+  }
+}

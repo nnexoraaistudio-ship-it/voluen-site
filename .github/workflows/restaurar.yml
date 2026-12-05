@@ -1,0 +1,50 @@
+name: Restaurar versão estável
+# Rollback: republica uma versão anterior (tag ou commit) no GitHub Pages. Só dispara manualmente.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag ou commit estável a restaurar (ex.: estavel-20261205-1)"
+        required: true
+      confirmar:
+        description: "Digite RESTAURAR para confirmar"
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      REF: ${{ inputs.ref }}
+      CONFIRMAR: ${{ inputs.confirmar }}
+    steps:
+      - name: Validar entrada
+        run: |
+          [ "$CONFIRMAR" = "RESTAURAR" ] || { echo "::error::Confirmação ausente."; exit 1; }
+          printf '%s' "$REF" | grep -Eq '^[A-Za-z0-9._/-]{3,100}$' || { echo "::error::ref inválida."; exit 1; }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - name: Separar arquivos do site
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tools' --exclude='_site' --exclude='*.md' ./ _site/
+          echo "Restaurando $(git rev-parse --short HEAD) ($REF)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
