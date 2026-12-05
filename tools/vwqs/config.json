@@ -7,6 +7,16 @@
     "neutros_e_tons_toleraveis": ["#000", "#161C24", "#F5F4F0", "#7FD8F5", "#5CCBF0", "#BFE6F7", "#E4ECF7", "#C5D6EE", "#D5E2F3", "#E9EEF5", "#0A3F85", "#0A468F", "#1A7FCB", "#0B1D3A", "#C5CDD8", "#9AA7B8", "#566377", "#D5D9DF", "#3A4554", "#C3CAD3", "#B9C1CC", "#B6BDC8", "#2A3446", "#B6C2D4"],
     "familias_permitidas": ["outfit", "inter", "system-ui", "sans-serif"],
     "raio_maximo_px": 4,
+    "excecoes_cantos": [
+      {
+        "seletor": ".vitrine .fone",
+        "raio_px": 26,
+        "escopo": "Somente a moldura do celular ilustrativo da vitrine do Voluen Alerta (figure.fone dentro de .vitrine). Nenhum outro elemento, seletor ou valor de raio.",
+        "justificativa": "Representa a carcaça de um objeto físico (aparelho celular), não um componente da interface; os componentes do site seguem com cantos de no máximo 4px.",
+        "aprovador": "Filipe Assunção (dono da marca)",
+        "data_aprovacao": "2026-12-05"
+      }
+    ],
     "slogan": "Tecnologia e inteligência para resolver problemas reais."
   },
   "contraste": {
@@ -25,9 +35,9 @@
       {"nome": "grafite sobre mineral (fundo bege)", "fg": "#161C24", "bg": "#F5F4F0"},
       {"nome": "texto de apoio sobre mineral", "fg": "#3A4554", "bg": "#F5F4F0"},
       {"nome": "texto de apoio sobre branco", "fg": "#3A4554", "bg": "#FFFFFF"},
-      {"nome": "azul claro sobre azul institucional (texto secundário do topo)", "fg": "#E4ECF7", "bg": "#0B4DA2"},
+      {"nome": "gelo sobre azul institucional (texto secundário do topo)", "fg": "#F3F6FA", "bg": "#0B4DA2"},
       {"nome": "azul claro sobre azul noite (texto secundário)", "fg": "#C5D6EE", "bg": "#072B5A"},
-      {"nome": "cinza claro sobre grafite (texto secundário)", "fg": "#C5CDD8", "bg": "#161C24"},
+      {"nome": "gelo sobre grafite (texto secundário)", "fg": "#F3F6FA", "bg": "#161C24"},
       {"nome": "ciano 2BB3E6 sobre azul noite (somente destaque)", "fg": "#2BB3E6", "bg": "#072B5A", "grande": true}
     ]
   },

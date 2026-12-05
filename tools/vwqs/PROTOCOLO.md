@@ -44,6 +44,9 @@ Só para **alto**. Arquivo `dados/excecoes.json`:
 `{"dispensas":[{"id":"LGPD-01","escopo":"trecho do local","justificativa":"...","aprovador":"nome","prazo":"AAAA-MM-DD"}]}`
 Sem justificativa, aprovador ou prazo futuro a dispensa é inválida (e vira problema alto `GOV-01`). **Crítico não se dispensa** (tentativa vira `GOV-01`). Prazo vencido = o problema volta a bloquear. Toda mudança nesse arquivo exige revisão do dono (CODEOWNERS).
 
+### 6.1 Exceções de canto arredondado (MARCA-02 estático e MARCA-03 navegador)
+Lista fechada em `config.json` > `marca.excecoes_cantos`. Cada exceção exige `seletor`, `raio_px`, `escopo`, `justificativa`, `aprovador` e `data_aprovacao`. Vale **só** para o seletor exato (apenas classes/ids, sem curingas, vírgulas ou tags soltas) com o raio exato; o mesmo raio em qualquer outro elemento, ou outro raio no mesmo elemento, continua sendo apontamento. Exceção incompleta ou ampla vira problema **alto** `MARCA-04` e não é aplicada. As exceções e o número de aplicações aparecem no relatório em seção própria, separada dos apontamentos. Exceção vigente: `.vitrine .fone` (26px), celular ilustrativo da vitrine, aprovada pelo dono em 2026-12-05.
+
 ## 7. Proteção contra enfraquecimento do protocolo
 1. Em PRs, o GitHub roda o verificador **da main**, não o do PR; o PR não consegue desligar uma verificação editando `qa.py`.
 2. `qa.py --comparar` falha se o PR remover uma verificação, rebaixar a gravidade, afrouxar o limite WCAG ou cortar resoluções.

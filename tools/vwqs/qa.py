@@ -42,6 +42,7 @@ reg("LGPD-01", "LGPD", "critico", "Armazenamento no navegador e rastreadores ava
 reg("LGPD-02", "LGPD", "alto", "Política de privacidade existe, está no rodapé e nos formulários")
 reg("MARCA-01", "Marca", "alto", "Fontes só Outfit/Inter; logo e slogan presentes")
 reg("MARCA-02", "Marca", "medio", "Cores dentro da paleta; cantos retos; sem texto em cinza (padrão interno)")
+reg("MARCA-04", "Marca", "alto", "Exceções de canto arredondado: escopo fechado (seletor exato, raio exato, justificativa, aprovador, data)")
 reg("A11Y-01", "Acessibilidade", "alto", "WCAG 2.2 AA (estático): idioma, H1, alt, rótulos, nomes, ids, foco")
 reg("A11Y-02", "Acessibilidade", "alto", "Contraste dos pares de cor da marca (WCAG AA) e padrão interno 7:1")
 reg("A11Y-03", "Acessibilidade", "medio", "Boas práticas internas: skip link, movimento reduzido, ordem de títulos")
@@ -179,6 +180,7 @@ class Ctx:
     def __init__(self, raiz, cfg, dados):
         self.raiz, self.cfg, self.dados = raiz, cfg, dados
         self.achados, self.exec = [], {}
+        self.excecoes_cantos_usadas = []
         self.paginas = []
         for p in sorted(raiz.rglob("*.html")):
             rel = p.relative_to(raiz).as_posix()
@@ -486,7 +488,39 @@ def cores_css(ctx):
     return res
 
 
+CAMPOS_EXCECAO_CANTO = ("seletor", "raio_px", "escopo", "justificativa", "aprovador", "data_aprovacao")
+SELETOR_FECHADO = re.compile(r"[.#][\w-]+( [.#][\w-]+)*")  # só classes/ids, sem curingas, vírgulas nem tags soltas
+
+
+def excecoes_validas(cfg):
+    """Devolve (válidas, problemas). Exceção incompleta ou ampla demais NÃO vale."""
+    ok, ruins = [], []
+    for e in cfg["marca"].get("excecoes_cantos", []):
+        faltam = [c for c in CAMPOS_EXCECAO_CANTO if not str(e.get(c, "")).strip()]
+        if faltam:
+            ruins.append((e, "campos ausentes: " + ", ".join(faltam)))
+        elif not SELETOR_FECHADO.fullmatch(e["seletor"]):
+            ruins.append((e, "seletor amplo demais (use só classes/ids, sem curingas, vírgulas ou tags)"))
+        elif not isinstance(e["raio_px"], (int, float)) or e["raio_px"] <= cfg["marca"]["raio_maximo_px"]:
+            ruins.append((e, "raio_px inválido"))
+        else:
+            ok.append(e)
+    return ok, ruins
+
+
+def excecao_de_canto_vale(ctx, seletor, raio):
+    """A exceção vale só para o seletor EXATO e o raio EXATO aprovados; o uso é registrado no relatório."""
+    for e in excecoes_validas(ctx.cfg)[0]:
+        if seletor == e["seletor"] and raio == f"{e['raio_px']}px":
+            ctx.excecoes_cantos_usadas.append({"seletor": seletor, "raio": raio, "origem": "estatico"})
+            return True
+    return False
+
+
 def v_marca(ctx):
+    for e, motivo in excecoes_validas(ctx.cfg)[1]:
+        ctx.add("MARCA-04", "alto", f"Exceção de canto inválida ({e.get('seletor', '?')}): {motivo}", "tools/vwqs/config.json", "governança do protocolo")
+    ctx.n("MARCA-04", len(ctx.cfg["marca"].get("excecoes_cantos", [])))
     m = ctx.cfg["marca"]
     ok = {hexnorm(c) for c in m["paleta_oficial"] + m["neutros_e_tons_toleraveis"]}
     ctx.n("MARCA-02", len(ctx.css))
@@ -506,12 +540,20 @@ def v_marca(ctx):
                 ctx.add("MARCA-01", "alto", f"Arquivo de fonte não existe: {src}", "assets/" + nome)
         if "@font-face" in sem and "font-display" not in sem:
             ctx.add("DES-01", "medio", "@font-face sem font-display (risco de texto invisível)", "assets/" + nome, "Core Web Vitals")
-        raios = {r.strip() for r in re.findall(r"border-radius\s*:\s*([^;}]+)", sem)} if nome == "identidade.css" else set()
-        for r in sorted(raios):
-            ctx.n("MARCA-02")
-            nums = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)px", r)]
-            if r.strip() != "50%" and nums and max(nums) > m["raio_maximo_px"]:
-                ctx.add("MARCA-02", "medio", f"Canto arredondado acima de {m['raio_maximo_px']}px ({r}); a identidade pede cantos retos", "assets/" + nome, "padrão interno")
+        if nome == "identidade.css":
+            vistos = set()
+            for sel, corpo in re.findall(r"([^{}]+)\{([^{}]*)\}", sem):
+                sel = " ".join(sel.split())
+                for r in (x.strip() for x in re.findall(r"border-radius\s*:\s*([^;}]+)", corpo)):
+                    ctx.n("MARCA-02")
+                    nums = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)px", r)]
+                    if r == "50%" or not nums or max(nums) <= m["raio_maximo_px"]:
+                        continue
+                    if excecao_de_canto_vale(ctx, sel, r):
+                        continue
+                    if (sel, r) not in vistos:
+                        vistos.add((sel, r))
+                        ctx.add("MARCA-02", "medio", f"Canto arredondado acima de {m['raio_maximo_px']}px ({r}) em `{sel}`; a identidade pede cantos retos", "assets/" + nome, "padrão interno")
         vars_ = dict(re.findall(r"(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b", sem))
         cinzas = set()
         for v in re.findall(r"(?<![\w-])color\s*:\s*(#[0-9a-fA-F]{3,8}|var\(--[\w-]+\))", sem):
@@ -813,12 +855,14 @@ def run(raiz, dados=None, hoje=None, navegador=None, cfg=None):
     ctx = Ctx(raiz, cfg, dados)
     ctx.hoje = hoje or datetime.datetime.now(datetime.timezone.utc).date()
     ctx.navegador_executado = False
+    ctx.excecoes_cantos_nav = {}
     for v in VERIFICADORES:
         v(ctx)
     if navegador:
         nav = carregar_json(navegador)
         ctx.navegador_executado = True
         ctx.navegador_meta = nav.get("meta", {})
+        ctx.excecoes_cantos_nav = nav.get("meta", {}).get("excecoes_de_canto_aplicadas", {})
         for k, n in nav.get("executados", {}).items():
             ctx.n(k, n)
         ctx.achados += nav.get("achados", [])
@@ -896,6 +940,16 @@ def relatorio(ctx, raiz):
     if not any(por.values()):
         L.append("Nenhum problema encontrado pelas verificações executadas.")
         L.append("")
+    L.append("## Exceções aprovadas (separadas dos apontamentos)")
+    validas = excecoes_validas(ctx.cfg)[0]
+    if validas:
+        for e in validas:
+            est = sum(1 for u in ctx.excecoes_cantos_usadas if u["seletor"] == e["seletor"])
+            nav_ = ctx.excecoes_cantos_nav.get(e["seletor"], 0) if ctx.navegador_executado else "não executado nesta rodada"
+            L.append(f"- Canto de {e['raio_px']}px em `{e['seletor']}`, aprovado por {e['aprovador']} em {e['data_aprovacao']}. Escopo: {e['escopo']} Justificativa: {e['justificativa']} Aplicações nesta rodada: estático {est}, navegador {nav_}.")
+    else:
+        L.append("Nenhuma exceção de canto ativa.")
+    L.append("")
     L.append("## Dispensas")
     if ctx.dispensas:
         for e in ctx.dispensas:
@@ -999,7 +1053,7 @@ def main():
     if a.saida:
         pathlib.Path(a.saida).write_text(rel, encoding="utf-8")
     if a.json:
-        pathlib.Path(a.json).write_text(json.dumps({"achados": ctx.achados}, ensure_ascii=False, indent=1, default=str))
+        pathlib.Path(a.json).write_text(json.dumps({"achados": ctx.achados, "excecoes_cantos_usadas": ctx.excecoes_cantos_usadas}, ensure_ascii=False, indent=1, default=str))
     print(rel)
     return 0 if veredito(ctx)[0] else 1
 
