@@ -105,7 +105,7 @@ class TestFalhasIntencionais(Base):
         self.exige(lambda d: gravar(d, ".github/workflows/novo.yml", "permissions:\n  contents: read\non: pull_request_target\njobs:\n  a:\n    steps:\n      - run: echo ${{ github.event.pull_request.head.ref }}\n"), "SUP-01", "critico")
         self.exige(lambda d: gravar(d, ".github/dependabot.yml", "version: 2\nupdates: []\n"), "SUP-02", "alto")
         self.exige(lambda d: (d / "logo-branco.svg").write_text("<svg/>"), "SUP-03", "alto")
-        self.exige(lambda d: (d / "fontes" / "Inter_400Regular.ttf").write_bytes(b"x"), "SUP-03", "alto")
+        self.exige(lambda d: (d / "fontes" / "Inter_400Regular.woff2").write_bytes(b"x"), "SUP-03", "alto")
 
     def test_marca(self):
         css = lambda t: sub("assets/identidade.css", "/* ---- v4", t + "\n/* ---- v4")

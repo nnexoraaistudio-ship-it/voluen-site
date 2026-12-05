@@ -1,7 +1,7 @@
-@font-face{font-family:Outfit;font-weight:600;src:url(../fontes/Outfit_600SemiBold.ttf)}
-@font-face{font-family:Outfit;font-weight:700;src:url(../fontes/Outfit_700Bold.ttf)}
-@font-face{font-family:Inter;font-weight:400;src:url(../fontes/Inter_400Regular.ttf)}
-@font-face{font-family:Inter;font-weight:600;src:url(../fontes/Inter_600SemiBold.ttf)}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(../fontes/Outfit_600SemiBold.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:700;font-display:swap;src:url(../fontes/Outfit_700Bold.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fontes/Inter_400Regular.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fontes/Inter_600SemiBold.woff2) format("woff2")}
 :root{--azul:#0B4DA2;--noite:#072B5A;--ciano:#2BB3E6;--gelo:#F3F6FA;--texto:#072B5A;--mudo:rgba(7,43,90,.72);--grad:linear-gradient(135deg,#0B4DA2,#1A7FCB 60%,#2BB3E6)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}

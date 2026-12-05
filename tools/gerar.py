@@ -109,7 +109,7 @@ def pagina(meta, corpo, scripts):
 <meta name="twitter:image" content="{OG}" />
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="preload" href="/fontes/Outfit_700Bold.ttf" as="font" type="font/ttf" crossorigin />
+<link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/site.css?v={ver('site.css')}" />
 <link rel="stylesheet" href="/assets/identidade.css?v={ver('identidade.css')}" />
 <script src="/assets/guard.js?v={ver('guard.js')}"></script>
