@@ -3,9 +3,9 @@
   "arquivo": "index.html",
   "url": "/",
   "corpo": "inicio.html",
-  "titulo": "Voluen",
-  "og_titulo": "Voluen | Tecnologia e inteligência para resolver problemas reais",
-  "descricao": "A Voluen é uma empresa brasileira de tecnologia que desenvolve plataformas e soluções inteligentes para resolver desafios reais da sociedade e das organizações.",
+  "titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
+  "og_titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
+  "descricao": "Voluen é uma empresa de tecnologia de Imperatriz (MA). Desenvolvemos software e soluções inteligentes para cidades, como o protótipo Voluen Alerta.",
   "scripts": [
    "site.js",
    "topo.js"
@@ -15,13 +15,13 @@
   "arquivo": "sobre/index.html",
   "url": "/sobre/",
   "corpo": "sobre.html",
-  "titulo": "Sobre — Voluen",
-  "descricao": "Como a Voluen nasceu em Imperatriz, por que existe, como entende problemas e quais são seus princípios e compromissos. Empresa de tecnologia em fase inicial.",
+  "titulo": "Sobre a Voluen | Empresa de tecnologia de Imperatriz",
+  "descricao": "Conheça a Voluen, empresa de tecnologia que nasceu em Imperatriz, no Maranhão: nossa origem, propósito e princípios no desenvolvimento de software.",
   "scripts": [
    "site.js",
    "indice.js"
   ],
-  "og_titulo": "Sobre a Voluen — origem, propósito e princípios"
+  "og_titulo": "Sobre a Voluen | Empresa de tecnologia de Imperatriz"
  },
  {
   "arquivo": "404.html",
@@ -38,53 +38,53 @@
   "arquivo": "solucoes/index.html",
   "url": "/solucoes/",
   "corpo": "solucoes.html",
-  "titulo": "Soluções — Voluen",
-  "descricao": "As soluções da Voluen e o estágio de cada uma: disponível, protótipo, em desenvolvimento ou em validação. Hoje, o Voluen Alerta é um protótipo funcional em validação.",
-  "og_titulo": "Soluções — Voluen"
+  "titulo": "Soluções para cidades e software | Voluen",
+  "descricao": "Soluções de tecnologia da Voluen para cidades e organizações, com o estágio de cada uma. Hoje, o Voluen Alerta é um protótipo em validação.",
+  "og_titulo": "Soluções para cidades e software | Voluen"
  },
  {
   "arquivo": "solucoes/voluen-alerta/index.html",
   "url": "/solucoes/voluen-alerta/",
   "corpo": "alerta.html",
-  "titulo": "Voluen Alerta",
-  "descricao": "Protótipo funcional em fase de validação: moradores registram problemas de alagamento e drenagem, a equipe confere e a gestão acompanha em mapa, indicadores e relatórios.",
-  "og_titulo": "Voluen Alerta — protótipo para alagamentos e drenagem urbana"
+  "titulo": "Voluen Alerta | Mapa de alagamentos em Imperatriz",
+  "descricao": "Voluen Alerta: protótipo em validação para registrar alagamentos e problemas de drenagem em Imperatriz e acompanhar tudo em mapa e relatórios.",
+  "og_titulo": "Voluen Alerta | Mapa de alagamentos em Imperatriz"
  },
  {
   "arquivo": "como-pensamos/index.html",
   "url": "/como-pensamos/",
   "corpo": "como.html",
-  "titulo": "Como pensamos — Voluen",
-  "descricao": "A abordagem de oito etapas que a Voluen está desenvolvendo e validando, e as competências tecnológicas que exerce hoje, sem exageros.",
-  "og_titulo": "Como pensamos — metodologia e tecnologia da Voluen"
+  "titulo": "Como pensamos | Metodologia de software da Voluen",
+  "descricao": "Como a Voluen desenvolve software e soluções de tecnologia: abordagem em oito etapas, em validação, partindo de problemas reais.",
+  "og_titulo": "Como pensamos | Metodologia de software da Voluen"
  },
  {
   "arquivo": "seguranca/index.html",
   "url": "/seguranca/",
   "corpo": "seguranca.html",
-  "titulo": "Segurança — Voluen",
-  "descricao": "Os compromissos da Voluen com proteção de dados, segurança da informação, transparência e uso responsável da tecnologia, e o que ainda não afirmamos.",
-  "og_titulo": "Segurança, privacidade e responsabilidade — Voluen"
+  "titulo": "Segurança e LGPD | Voluen",
+  "descricao": "Compromissos da Voluen com segurança da informação, proteção de dados e LGPD, com transparência sobre o que ainda não afirmamos.",
+  "og_titulo": "Segurança e LGPD | Voluen"
  },
  {
   "arquivo": "privacidade/index.html",
   "url": "/privacidade/",
   "corpo": "privacidade.html",
-  "titulo": "Privacidade — Voluen",
-  "descricao": "Como o site da Voluen trata os dados enviados pelo formulário de contato: finalidade, base legal, compartilhamento e direitos do titular.",
-  "og_titulo": "Política de privacidade — Voluen"
+  "titulo": "Política de Privacidade | Voluen",
+  "descricao": "Como a Voluen trata os dados do formulário de contato do site: finalidade, base legal, compartilhamento e direitos do titular (LGPD).",
+  "og_titulo": "Política de Privacidade | Voluen"
  },
  {
   "arquivo": "contato/index.html",
   "url": "/contato/",
   "corpo": "contato.html",
-  "titulo": "Contato — Voluen",
-  "descricao": "Fale com a Voluen: apresente uma necessidade, peça uma demonstração do Voluen Alerta, proponha uma parceria ou faça um contato institucional.",
+  "titulo": "Contato | Voluen, tecnologia em Imperatriz",
+  "descricao": "Fale com a Voluen, empresa de tecnologia de Imperatriz (MA): apresente uma necessidade, peça demonstração do Voluen Alerta ou proponha parceria.",
   "scripts": [
    "site.js",
    "form.js",
    "contato.js"
   ],
-  "og_titulo": "Contato e parcerias — Voluen"
+  "og_titulo": "Contato | Voluen, tecnologia em Imperatriz"
  }
 ]
