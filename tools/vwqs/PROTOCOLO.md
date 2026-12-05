@@ -66,3 +66,4 @@ Todo relatório traz: data (UTC), commit analisado (e se havia alterações não
 ## 11. Controle de versões do protocolo
 Versão em `config.json > versao_protocolo`. Mudança de regra = nova versão (1.1, 2.0) e registro em `CHANGELOG` abaixo.
 - **1.0 (2026-12-05):** versão inicial.
+- **1.0 (2026-12-05, encerramento):** versão 1.0 concluída; exceção de canto (§6.1) incluída antes do encerramento. Detalhes em `ENCERRAMENTO.md`. Sem mudança de regra.
