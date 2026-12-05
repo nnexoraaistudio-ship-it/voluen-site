@@ -65,6 +65,8 @@ def ld_org():
         "@context": "https://schema.org", "@type": "Organization", "name": "Voluen",
         "url": SITE + "/", "logo": SITE + "/logo-cor.svg",
         "slogan": "Tecnologia e inteligência para resolver problemas reais.",
+        "description": "Empresa de tecnologia de Imperatriz (MA) que desenvolve software e soluções inteligentes para cidades e organizações.",
+        "foundingLocation": {"@type": "Place", "name": "Imperatriz, Maranhão, Brasil"},
         "email": "contato@voluen.com.br", "sameAs": [u for _, u in REDES]},
         ensure_ascii=False)
 
