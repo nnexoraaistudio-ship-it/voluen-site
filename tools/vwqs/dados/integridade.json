@@ -2,11 +2,12 @@
   "sha256": {
     "apple-touch-icon.png": "987ccafeea03455d29d53b96fb2ca2914c8f01baab7e8af119cd0fca1128680d",
     "favicon-32.png": "ee6244e440a679c74546a888b785a5bd9348e4e2b33b8512816c763bb3f09a34",
-    "fontes/Inter_400Regular.ttf": "5f7e8e1d637d8535e113f6f99371902dd42c10436d0de68905a9b26c8963f9ba",
-    "fontes/Inter_600SemiBold.ttf": "00234ba1fb9d4fe745cf1768b5b121ec14f9d38ac1532ea3bc1e9b4550650743",
-    "fontes/Inter_700Bold.ttf": "3e4513d20f7a717d93489a3d02c99a2045fa376d68c6b4c88a11b4bb72a4645f",
-    "fontes/Outfit_600SemiBold.ttf": "bc0b7177f33ca7595d2a4610d2d3b1e2e13b65ea9328800599f69233993b70fc",
-    "fontes/Outfit_700Bold.ttf": "43596158d668681f8cd31c83a1d068657d48f5612479d791463b262043d54609",
+    "fontes/Inter_400Regular.woff2": "d46e8897bd31928cccc7f309bc65a922ec23c8ca633d6675393e2fd5dfe84e5e",
+    "fontes/Inter_600SemiBold.woff2": "669811940d926c4e4619ab670b056b2179a0514422d2f69f4d269eca0d2cb2de",
+    "fontes/Inter_700Bold.woff2": "b8a4bf4882d072bd7c952996de6be36ddef6fe7922ded65686aa5347193c7f91",
+    "fontes/LICENCAS-FONTES.txt": "0df3632146081d68f0d8a0e2dfccc72a2a203a73bab5bf994765852ec8f2ff02",
+    "fontes/Outfit_600SemiBold.woff2": "ac6f24fe1bd5bda35bc7920b7c1c826be693cf4cd05bc5e79850161fbc4852a6",
+    "fontes/Outfit_700Bold.woff2": "7f147a52c0c7657f0faf0637d3bb6c0e486e20389e0d7d151c592648fcc4f2eb",
     "logo-branco.svg": "7697449cbc1b8fcf17c878942cefd8d564542918f10c750feb9ffe44f449dc9a",
     "logo-cor.svg": "a651969a70b1d61991a839078d5f3215953b261af7b82a79974f85e5399b2f97",
     "og-voluen-v2.jpg": "6bfa5d4b0b1db67d9f9664aeaeffe413e2a150dea1ee053f2953f99a6ee6ccb6"
