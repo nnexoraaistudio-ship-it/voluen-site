@@ -4,6 +4,7 @@
 // Sobe um servidor local estático, testa 6 resoluções e grava achados no formato do qa.py.
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('playwright');
+const { decidirCanto } = require('./excecoes.js');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const RAIZ = path.resolve(arg('site', path.join(__dirname, '..', '..')));
 const SAIDA = arg('saida', 'vwqs-navegador.json');
@@ -11,7 +12,7 @@ const CAP = arg('capturas', 'vwqs-capturas');
 const CFG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 const LARG = CFG.resolucoes;
 const MEDIDAS = LARG.filter(w => CFG.resolucoes_com_captura_completa.includes(w)); // toque, contraste, cantos, LCP/CLS
-const achados = [], exec = {};
+const achados = [], exec = {}, excecoesAplicadas = {};
 const n = (id, q = 1) => { exec[id] = (exec[id] || 0) + q; };
 const add = (id, severidade, mensagem, onde, norma = 'boa prática') => achados.push({ id, severidade, mensagem, onde, norma });
 
@@ -153,14 +154,24 @@ const razao = (a, b) => { let x = lum(a), y = lum(b); if (x < y) [x, y] = [y, x]
         exec['_contraste_ignorados'] = (exec['_contraste_ignorados'] || 0) + cs.ignorados;
         // MARCA-03: cantos efetivos
         n('MARCA-03');
-        const raios = await page.evaluate((max) => {
-          const out = {};
+        const EXC = CFG.marca.excecoes_cantos || [];
+        const brutos = await page.evaluate((exc) => {
+          const out = [];
           for (const el of document.querySelectorAll('body *')) {
             const s = getComputedStyle(el); const r = parseFloat(s.borderTopLeftRadius);
-            if (r > max && s.borderTopLeftRadius.indexOf('%') < 0) { const k = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''); out[k] = s.borderTopLeftRadius; }
+            if (r > 0 && s.borderTopLeftRadius.indexOf('%') < 0) {
+              const k = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '');
+              out.push({ k, r, v: s.borderTopLeftRadius, casa: exc.map(e => el.matches(e.seletor)) });
+            }
           }
           return out;
-        }, CFG.marca.raio_maximo_px);
+        }, EXC);
+        const raios = {};
+        for (const b of brutos) {
+          const d = decidirCanto(b.r, b.casa, EXC, CFG.marca.raio_maximo_px);
+          if (d.tipo === 'achado') raios[b.k] = b.v;
+          else if (d.tipo === 'excecao') { const sel = EXC[d.indice].seletor; excecoesAplicadas[sel] = (excecoesAplicadas[sel] || 0) + 1; }
+        }
         Object.entries(raios).slice(0, 6).forEach(([k, v]) => add('MARCA-03', 'medio', `Canto arredondado efetivo ${v} em ${k} (a identidade pede cantos retos)`, onde, 'padrão interno'));
       }
       // capturas de evidência (sem repetir: home em todas as larguras; demais só em 390 e 1440)
@@ -204,7 +215,7 @@ const razao = (a, b) => { let x = lum(a), y = lum(b); if (x < y) [x, y] = [y, x]
   const lab = exec['_lab'] || []; const ign = exec['_contraste_ignorados'] || 0;
   delete exec['_lab']; delete exec['_contraste_ignorados'];
   fs.writeFileSync(SAIDA, JSON.stringify({
-    meta: { resolucoes: LARG, paginas: pags.length, capturas, lab_lcp_cls: lab, contraste_trechos_nao_avaliados_por_gradiente_ou_imagem: ign, perfil_mobile_lab: 'CPU 4x, rede ~1,6 Mbps/150 ms', capturas_em: CAP },
+    meta: { resolucoes: LARG, paginas: pags.length, capturas, lab_lcp_cls: lab, contraste_trechos_nao_avaliados_por_gradiente_ou_imagem: ign, perfil_mobile_lab: 'CPU 4x, rede ~1,6 Mbps/150 ms', capturas_em: CAP, excecoes_de_canto_aplicadas: excecoesAplicadas },
     executados: exec, achados: unicos
   }, null, 1));
   console.log(`navegador: ${pags.length} páginas × ${LARG.length} resoluções, ${capturas} capturas, ${unicos.length} achados (únicos)`);

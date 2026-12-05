@@ -5,7 +5,7 @@ Rodar: python3 tools/vwqs/testes/test_vwqs.py
 O protocolo só é considerado válido se estes testes passarem (e o relatório não deve
 ser lido como "tudo certo" só porque o qa.py executou sem erro).
 """
-import copy, datetime, json, pathlib, shutil, sys, tempfile, unittest
+import copy, datetime, json, pathlib, shutil, subprocess, sys, tempfile, unittest
 
 AQUI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
@@ -245,6 +245,72 @@ class TestVeredito(unittest.TestCase):
 
     def test_nenhuma_etapa_obrigatoria_tolera_falha(self):
         self.assertNotIn("continue-on-error", self.wf)
+
+
+class TestExcecaoCanto(Base):
+    """A exceção de canto do celular vale SÓ para `.vitrine .fone` com 26px (estático e navegador)."""
+    SEL = ".vitrine .fone"
+
+    def achados_raio(self, ctx):
+        return [a for a in ctx.achados if a["id"] == "MARCA-02" and "Canto arredondado" in a["mensagem"]]
+
+    def com_css(self, extra):
+        d = self.copia()
+        css = d / "assets" / "identidade.css"
+        css.write_text(css.read_text(encoding="utf-8") + "\n" + extra + "\n", encoding="utf-8")
+        return qa.run(d, hoje=HOJE)
+
+    def cfg_com(self, mut):
+        cfg = copy.deepcopy(qa.carregar_json(qa.AQUI / "config.json"))
+        mut(cfg["marca"]["excecoes_cantos"])
+        return qa.run(self.molde, hoje=HOJE, cfg=cfg)
+
+    def test_celular_autorizado_nao_gera_apontamento_mas_aparece_no_relatorio(self):
+        self.assertEqual(self.achados_raio(self.base), [])
+        self.assertEqual([u["seletor"] for u in self.base.excecoes_cantos_usadas], [self.SEL])
+        rel = qa.relatorio(self.base, self.molde)
+        self.assertIn("Exceções aprovadas", rel)
+        self.assertIn(self.SEL, rel)
+
+    def test_mesmo_raio_em_outro_seletor_continua_apontado(self):
+        for css in (".cartao{border-radius:26px}", ".topo .vitrine .fone{border-radius:26px}",
+                    ".vitrine .fone img{border-radius:26px}", ".vitrine .fone.x{border-radius:26px}"):
+            ctx = self.com_css(css)
+            self.assertTrue(self.achados_raio(ctx), f"exceção vazou para: {css}")
+
+    def test_seletor_autorizado_com_outro_raio_continua_apontado(self):
+        ctx = self.com_css(".vitrine .fone{border-radius:40px}")
+        self.assertTrue(any("(40px)" in a["mensagem"] for a in self.achados_raio(ctx)))
+
+    def test_lista_de_seletores_nao_herda_a_excecao(self):
+        ctx = self.com_css(".vitrine .fone, .cartao{border-radius:26px}")
+        self.assertTrue(self.achados_raio(ctx))
+
+    def test_excecao_incompleta_ou_ampla_nao_vale_e_reprova(self):
+        casos = [lambda l: l[0].pop("aprovador"), lambda l: l[0].pop("justificativa"), lambda l: l[0].pop("data_aprovacao"),
+                 lambda l: l[0].update(seletor="*"), lambda l: l[0].update(seletor="figure"),
+                 lambda l: l[0].update(seletor=".a, .b"), lambda l: l[0].update(raio_px=2)]
+        for mut in casos:
+            ctx = self.cfg_com(mut)
+            self.assertTrue([a for a in ctx.achados if a["id"] == "MARCA-04" and a["severidade"] == "alto"], "exceção inválida passou")
+            self.assertTrue(self.achados_raio(ctx), "exceção inválida foi aplicada")
+            self.assertFalse(qa.veredito(ctx)[0])
+
+    def test_navegador_decisao_so_para_seletor_e_raio_exatos(self):
+        exc = [{"seletor": self.SEL, "raio_px": 26}]
+        script = ("const {decidirCanto:d}=require(process.argv[1]);const E=JSON.parse(process.argv[2]);"
+                  "const r=[d(26,[true],E,4).tipo,d(26,[false],E,4).tipo,d(40,[true],E,4).tipo,d(8,[false],E,4).tipo,d(2,[false],E,4).tipo,d(26,[true,true],E,4).tipo];"
+                  "console.log(JSON.stringify(r))")
+        out = subprocess.run(["node", "-e", script, str(qa.AQUI / "excecoes.js"), json.dumps(exc)], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(out.stdout), ["excecao", "achado", "achado", "achado", "ok", "excecao"])
+
+    def test_navegador_usa_a_decisao_pura_e_a_config(self):
+        js = (qa.AQUI / "navegador.js").read_text(encoding="utf-8")
+        self.assertIn("require('./excecoes.js')", js)
+        self.assertIn("decidirCanto(", js)
+        self.assertIn("CFG.marca.excecoes_cantos", js)
+        self.assertIn("el.matches(e.seletor)", js)
 
 
 class TestMonitor(Base):
