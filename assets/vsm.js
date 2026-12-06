@@ -39,12 +39,12 @@
     for (j = 0; j < FIB; j++) fibras.push({ b: j % S, l: ((j * 0.6180339) % 1), w: .5 + ((j * 7) % 4) * .22, al: .2 + ((j * 11) % 6) * .07, ph: j * 2.3 });
     for (j = 0; j < SP; j++) sparks.push({ f: (j * 5) % FIB, v: .03 + ((j * 13) % 7) * .008, o: (j * .137) % 1, r: 1.1 + ((j * 3) % 4) * .5 });
     function pintaSeda(ms) {
-      var t = ms / 1000, m = W < 721, F = c.foco(m, W, H), step = lento ? 12 : 8, nx = Math.ceil(W / step) + 2, k, i, xx, u, Y = [], y, par;
+      var t = ms / 1000, m = W < 721, F = c.foco(m, W, H), ini = m ? .04 : (c.ini || .45), step = lento ? 12 : 8, nx = Math.ceil(W / step) + 2, k, i, xx, u, Y = [], y, par;
       x.clearRect(0, 0, W, H);
       x.globalCompositeOperation = c.claro ? 'source-over' : 'lighter';
       var mxp = mx * W, myp = my * H, cor = c.claro ? '11,77,162' : '127,216,245', cor2 = c.claro ? '43,179,230' : '255,255,255';
       for (k = 0; k <= S; k++) {
-        var arr = new Float32Array(nx), a = .08 + .02 * ((k * 5) % 4), f1 = 1 + (k % 3) * .4, f2 = 2.4 + (k % 4) * .55, s1 = .2 + .035 * k, s2 = .13 + .03 * k, ph = k * 1.9, off = (k - S / 2) * .105;
+        var arr = new Float32Array(nx), a = (.08 + .02 * ((k * 5) % 4)) * (m ? .7 : 1), f1 = 1 + (k % 3) * .4, f2 = 2.4 + (k % 4) * .55, s1 = .2 + .035 * k, s2 = .13 + .03 * k, ph = k * 1.9, off = (k - S / 2) * .105;
         par = (k - S / 2) * 5 * (mx - .5);
         for (i = 0; i < nx; i++) {
           xx = i * step; u = xx / W;
@@ -53,7 +53,7 @@
         }
         Y.push(arr);
       }
-      function grad(al) { var g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(' + cor + ',0)'); g.addColorStop(c.ini || .45, 'rgba(' + cor + ',0)'); g.addColorStop(.68, 'rgba(' + cor + ',' + al * .8 + ')'); g.addColorStop(1, 'rgba(' + cor2 + ',' + al + ')'); return g; }
+      function grad(al) { var g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(' + cor + ',0)'); g.addColorStop(ini, 'rgba(' + cor + ',0)'); g.addColorStop(.68, 'rgba(' + cor + ',' + al * .8 + ')'); g.addColorStop(1, 'rgba(' + cor2 + ',' + al + ')'); return g; }
       /* seda: faixas preenchidas entre duas curvas vizinhas */
       for (k = 0; k < S; k++) {
         x.beginPath(); for (i = 0; i < nx; i++) { if (i) x.lineTo(i * step, Y[k][i]); else x.moveTo(0, Y[k][0]); }
@@ -76,7 +76,7 @@
       /* faíscas: pontos de luz percorrendo as fibras */
       for (j = 0; j < SP; j++) {
         var sp = sparks[j], fb2 = fibras[sp.f], A2 = Y[fb2.b], B2 = Y[fb2.b + 1];
-        u = ((t * sp.v + sp.o) % 1.15) - .08; if (u < (c.ini || .45) * .9 || u > 1) continue;
+        u = ((t * sp.v + sp.o) % 1.15) - .08; if (u < (ini) * .9 || u > 1) continue;
         i = Math.min(nx - 1, Math.max(0, Math.round(u * W / step))); y = A2[i] + (B2[i] - A2[i]) * fb2.l; xx = i * step;
         var br = Math.sin(Math.PI * Math.min(1, Math.max(0, (u - .4) / .6))), gr2 = x.createRadialGradient(xx, y, 0, xx, y, sp.r * 7);
         gr2.addColorStop(0, 'rgba(255,255,255,' + (.95 * br) + ')'); gr2.addColorStop(.25, 'rgba(' + (c.claro ? '43,179,230' : '127,216,245') + ',' + (.5 * br) + ')'); gr2.addColorStop(1, 'rgba(43,179,230,0)');
@@ -129,7 +129,7 @@
   var cv1 = d.getElementById('vsm-ondas'), palco = d.getElementById('vsm-palco'), capa = d.getElementById('imersao');
   if (cv1 && cv1.getContext) {
     var luzAlvo = capa;
-    Ondas(cv1, { seda: true, claro: palco && palco.getAttribute('data-tema') === 'claro', n: 12, al: 1, lw: 1.6, ini: .52, arcos: true, palco: palco, alvo: capa, luz: true, foco: function (m, W, H) { return m ? { x: W * .62, y: H * .2 } : { x: W * .74, y: H * .56 }; } });
+    Ondas(cv1, { seda: true, claro: palco && palco.getAttribute('data-tema') === 'claro', n: 12, al: 1, lw: 1.6, ini: .52, arcos: true, palco: palco, alvo: capa, luz: true, foco: function (m, W, H) { return m ? { x: W * .5, y: H * .21 } : { x: W * .74, y: H * .56 }; } });
   }
   var cv2 = d.getElementById('vsm-fim-ondas');
   if (cv2 && cv2.getContext) Ondas(cv2, { n: 6, al: .55, lw: 1.3, arcos: false, cor: '255,255,255', foco: function (m, W, H) { return { x: W * .8, y: H * .55 }; } });
