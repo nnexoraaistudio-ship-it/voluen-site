@@ -25,7 +25,12 @@
    "site.js",
    "indice.js"
   ],
-  "og_titulo": "Sobre a Voluen | Empresa de tecnologia de Imperatriz"
+  "og_titulo": "Sobre a Voluen | Empresa de tecnologia de Imperatriz",
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-pesquisa"
  },
  {
   "arquivo": "404.html",
@@ -36,7 +41,12 @@
   "descricao": "A página que você procura não existe ou mudou de endereço.",
   "scripts": [
    "site.js"
-  ]
+  ],
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-pesquisa"
  },
  {
   "arquivo": "solucoes/index.html",
@@ -44,7 +54,12 @@
   "corpo": "solucoes.html",
   "titulo": "Soluções para cidades e software | Voluen",
   "descricao": "Soluções de tecnologia da Voluen para cidades e organizações, com o estágio de cada uma. Hoje, o Voluen Alerta é um protótipo em validação.",
-  "og_titulo": "Soluções para cidades e software | Voluen"
+  "og_titulo": "Soluções para cidades e software | Voluen",
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-engenharia"
  },
  {
   "arquivo": "solucoes/voluen-alerta/index.html",
@@ -52,7 +67,12 @@
   "corpo": "alerta.html",
   "titulo": "Voluen Alerta | Mapa de alagamentos em Imperatriz",
   "descricao": "Voluen Alerta: protótipo em validação para registrar alagamentos e problemas de drenagem em Imperatriz e acompanhar tudo em mapa e relatórios.",
-  "og_titulo": "Voluen Alerta | Mapa de alagamentos em Imperatriz"
+  "og_titulo": "Voluen Alerta | Mapa de alagamentos em Imperatriz",
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-inovacao"
  },
  {
   "arquivo": "como-pensamos/index.html",
@@ -60,7 +80,12 @@
   "corpo": "como.html",
   "titulo": "Como pensamos | Metodologia de software da Voluen",
   "descricao": "Como a Voluen desenvolve software e soluções de tecnologia: abordagem em oito etapas, em validação, partindo de problemas reais.",
-  "og_titulo": "Como pensamos | Metodologia de software da Voluen"
+  "og_titulo": "Como pensamos | Metodologia de software da Voluen",
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-conhecimento"
  },
  {
   "arquivo": "seguranca/index.html",
@@ -68,7 +93,12 @@
   "corpo": "seguranca.html",
   "titulo": "Segurança e LGPD | Voluen",
   "descricao": "Compromissos da Voluen com segurança da informação, proteção de dados e LGPD, com transparência sobre o que ainda não afirmamos.",
-  "og_titulo": "Segurança e LGPD | Voluen"
+  "og_titulo": "Segurança e LGPD | Voluen",
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-engenharia"
  },
  {
   "arquivo": "privacidade/index.html",
@@ -76,7 +106,12 @@
   "corpo": "privacidade.html",
   "titulo": "Política de Privacidade | Voluen",
   "descricao": "Como a Voluen trata os dados do formulário de contato do site: finalidade, base legal, compartilhamento e direitos do titular (LGPD).",
-  "og_titulo": "Política de Privacidade | Voluen"
+  "og_titulo": "Política de Privacidade | Voluen",
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-conhecimento"
  },
  {
   "arquivo": "contato/index.html",
@@ -89,6 +124,11 @@
    "form.js",
    "contato.js"
   ],
-  "og_titulo": "Contato | Voluen, tecnologia em Imperatriz"
+  "og_titulo": "Contato | Voluen, tecnologia em Imperatriz",
+  "css": [
+   "v4.css",
+   "v4-inner.css"
+  ],
+  "body": "v4-inner v4-s-inovacao"
  }
 ]
