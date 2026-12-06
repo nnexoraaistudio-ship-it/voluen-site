@@ -97,95 +97,187 @@
       else if (sv) { cx = W * .5; cy = H * .5; u = min(W * .5, H * .86); }
       else { cx = W * .66; cy = H * .5; u = min(W * .5, H * .82); }
     }
-    /* ---- Cenas: linhas fluidas em três planos de profundidade (mesma linguagem do encerramento) ---- */
+    /* ---- Cenas: uma mesma família de fibras de luz que se transforma de um conceito no outro,
+       com uma camada própria de significado em cada capítulo ---- */
     var rn = rng(5), ph = [], kk = [], ss = [];
     for (var q0 = 0; q0 < 40; q0++) { ph.push(rn() * TAU); kk.push(4 + rn() * 7); ss.push(.4 + rn() * .8); }
-    function planos(t, w, pp, o) {
-      /* plano distante: linhas pequenas e suaves; plano próximo: poucas linhas largas, com desfoque discreto */
-      var W = P.W, H = P.H, par = pp * .5;
-      familia(P, t, { n: fraco ? 9 : 14, N: 40, col: '127,216,245', a: .17 * w * o.f, w: .8, y: function (xn, i) { return H * (.1 + .3 * i / 14) + sin(xn * 6 + ph[i] + t * .05 + par) * H * .012; } });
-      familia(P, t, { n: 3, N: 40, col: '160,226,250', a: .2 * w * o.n, w: 3, halo: .55, hw: 4.5, y: function (xn, i) { return H * (.82 + i * .06) + sin(xn * 2.1 + ph[i + 20] - t * .07 - par * 2) * H * .05; } });
+    function hb(a, b) { var x = sin(a * 127.1 + b * 311.7) * 43758.5453; return x - floor(x); }
+    var W, H, PAR = 0, KF = 0, VX = -.5, VY = .02;
+    /* quatro "formas" das fibras: leque de observação, dispersão→ordem, canais de segurança, traçados de projeto */
+    function Lfan(xn, u, i, tt) { var r = (xn - VX) / (1 - VX); return H * VY + (u * 1.15 - .08) * 1.12 * H * r + sin(xn * 5.3 + ph[i] - tt * .09 * ss[i] + PAR * .6) * H * .03 * r; }
+    function Lsab(xn, u, i, tt) {
+      var b0 = H * (.16 + u * .68), yo = b0 + sin(xn * 3.1 + tt * .15 + PAR * .5) * H * .025 * (1 + .35 * u);
+      var yd = b0 + sin(xn * kk[i] + ph[i] + tt * .35 * ss[i]) * H * .07 + sin(xn * kk[i] * 2.3 + ph[i + 7] - tt * .2) * H * .03;
+      return lerp(yd, yo, sm((KF - xn) * 3.2 + .35));
     }
-    function cena1(t, w, s, pp) {
-      var W = P.W, H = P.H, par = pp * .6, vx = -.5, vy = .02;
-      function fan(spread, n) { return function (xn, i, tt) { var u = i / (n - 1) * 1.15 - .08, r = (xn - vx) / (1 - vx); return H * vy + u * spread * H * r + sin(xn * 5.3 + ph[i] - tt * .09 * ss[i] + par) * H * .03 * r; }; }
-      planos(t, w, pp, { f: 1, n: 1 });
-      familia(P, t, { n: fraco ? 14 : 22, col: '127,216,245', a: .3 * w, w: .8, y: fan(1.0, fraco ? 14 : 22) });
-      familia(P, t, { n: 15, col: '235,248,255', a: .5 * w, w: 1.2, halo: .35, hw: 3, fluxo: 2, fv: .06, fa: .6 * w, y: fan(1.12, 15) });
-      familia(P, t, { n: 7, col: '160,226,250', a: .42 * w, w: 2.6, halo: .45, hw: 3.6, fluxo: 1, fv: .045, fa: .55 * w, y: fan(1.3, 7) });
+    function Lsec(xn, u, i, tt) { var b = min(5, floor(u * 6)), fr = u * 6 - b; return H * (.2 + .6 * (b + .5) / 6) + (fr - .5) * H * .034 + sin(xn * 2 + tt * .1 + PAR * .4) * H * .008; }
+    function Lbp(xn, u, i, tt) {
+      var v = xn * 5.5 + (i % 4) * .37 + tt * .012, f = floor(v), fr = v - f;
+      var a = ((f * 7 + i * 3) % 3 + 3) % 3 - 1, b = (((f + 1) * 7 + i * 3) % 3 + 3) % 3 - 1;
+      return H * (.16 + .68 * u) + H * .055 * lerp(a, b, sm(cl((fr - .78) / .22, 0, 1)));
     }
-    function cena2(t, w, s, pp) {
-      var W = P.W, H = P.H, par = pp * .5, f = s * 1.35 - .12;
-      function org(top, span, n, amp, dis) {
-        return function (xn, i, tt) {
-          var u = i / (n - 1), yo = H * (top + u * span) + sin(xn * 3.1 + tt * .15 + par) * H * amp * (1 + .35 * u);
-          var yd = H * (top + u * span) + sin(xn * kk[i] + ph[i] + tt * .35 * ss[i]) * H * dis + sin(xn * kk[i] * 2.3 + ph[i + 7] - tt * .2) * H * dis * .45;
-          return lerp(yd, yo, sm((f - xn) * 3.2 + .35));
-        };
+    var LAY = [Lfan, Lsab, Lsec, Lbp], M = [1, 0, 0, 0], GN = [1, .6, .5, .42];
+    function yb(xn, u, i, tt) { var y = 0, k; for (k = 0; k < 4; k++) if (M[k] > .002) y += M[k] * LAY[k](xn, u, i, tt); return y; }
+    function planos(t, g) {
+      familia(P, t, { n: fraco ? 9 : 14, N: 40, col: '127,216,245', a: .15 * g, w: .8, y: function (xn, i) { return H * (.1 + .3 * i / 14) + sin(xn * 6 + ph[i] + t * .05 + PAR * .3) * H * .012; } });
+      familia(P, t, { n: 3, N: 40, col: '160,226,250', a: .17 * g, w: 3, halo: .55, hw: 4.5, y: function (xn, i) { return H * (.82 + i * .06) + sin(xn * 2.1 + ph[i + 20] - t * .07 - PAR) * H * .05; } });
+    }
+    function fibras(t, g) {
+      var cor = function (i) { return i % 3 === 0 ? '235,248,255' : i % 3 === 1 ? '127,216,245' : '43,179,230'; };
+      var n1 = fraco ? 12 : 18, n2 = 13, n3 = 6;
+      familia(P, t, { n: n1, cor: cor, a: .26 * g, w: .8, y: function (xn, i, tt) { return yb(xn, i / (n1 - 1), i, tt); } });
+      familia(P, t, { n: n2, cor: cor, a: .42 * g, w: 1.25, halo: .3, hw: 3, fluxo: 3, fv: .05, fa: .5 * g, y: function (xn, i, tt) { return yb(xn, i / (n2 - 1), i, tt); } });
+      familia(P, t, { n: n3, cor: cor, a: .34 * g, w: 2.4, halo: .4, hw: 3.4, fluxo: 1, fv: .045, fa: .45 * g, y: function (xn, i, tt) { return yb(xn, i / (n3 - 1), i, tt); } });
+    }
+    function ln(x0, y0, x1, y1) { ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); }
+
+    /* 1 · PESQUISA: observação. Uma varredura de luz atravessa as fibras e detecta sinais discretos */
+    function ov1(t, a) {
+      var pr = P.pr, x = ((t * .05) % 1.5 - .25) * W, g = ctx.createLinearGradient(x - .22 * W, 0, x + .01 * W, 0);
+      ctx.globalCompositeOperation = 'lighter';
+      g.addColorStop(0, 'rgba(160,226,250,0)'); g.addColorStop(.7, 'rgba(160,226,250,.045)'); g.addColorStop(1, 'rgba(235,248,255,.11)');
+      ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(x - .22 * W, 0, .23 * W, H);
+      for (var i = 0; i < 13; i++) {
+        var y = yb(x / W, i / 12, i, t); if (x < 0 || x > W) break;
+        ctx.globalAlpha = a * .5; ctx.drawImage(SP.c, x - 6 * pr, y - 6 * pr, 12 * pr, 12 * pr);
+        ctx.globalAlpha = a * .5; ctx.beginPath(); ln(x + 4 * pr, y, x + 14 * pr, y); ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.lineWidth = pr; ctx.stroke();
       }
-      var cor = function (i, n) { return i % 3 === 0 ? '235,248,255' : i % 3 === 1 ? '127,216,245' : '43,179,230'; };
-      planos(t, w, pp, { f: .8, n: .8 });
-      familia(P, t, { n: fraco ? 12 : 18, cor: cor, a: .2 * w, w: .8, y: org(.14, .7, fraco ? 12 : 18, .02, .05) });
-      familia(P, t, { n: 13, cor: cor, a: .4 * w, w: 1.3, halo: .3, hw: 3, fluxo: 3, fv: .05, fa: .45 * w, y: org(.2, .66, 13, .025, .085) });
-      familia(P, t, { n: 6, cor: cor, a: .34 * w, w: 2.3, halo: .4, hw: 3.4, y: org(.3, .6, 6, .03, .12) });
+      ctx.globalAlpha = 1;
     }
-    var tickN = 56;
-    function cena3(t, w, s, pp) {
-      var W = P.W, H = P.H, ctx = P.ctx, par = pp * .4, m = 7, j, k;
-      planos(t, w, pp, { f: .7, n: .6 });
-      function yj(xn, jj, tt) { var u = jj / (m - 1); return H * (.16 + .72 * Math.pow(u, 1.35)) + sin(xn * 3 + tt * .13 + par) * H * (.022 + .012 * jj); }
-      var ent = function (jj) { return sm(s * 3.4 - (m - 1 - jj) * .28 + .25); };
-      for (j = 0; j < m - 1; j++) { /* lâminas: superfícies entre camadas consecutivas */
-        var e = ent(j), x0 = -.03 * W, x1 = 1.03 * W, N = 40;
-        ctx.beginPath(); for (k = 0; k <= N; k++) { var xn = k / N; ctx.lineTo(x0 + (x1 - x0) * xn, yj(xn, j, t) + (1 - e) * H * .12); }
-        for (k = N; k >= 0; k--) { xn = k / N; ctx.lineTo(x0 + (x1 - x0) * xn, yj(xn, j + 1, t) + (1 - ent(j + 1)) * H * .12); }
-        ctx.closePath(); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(' + (j % 2 ? '26,127,203' : '43,179,230') + ',1)'; ctx.globalAlpha = (.1 + .02 * j) * w * e; ctx.fill();
-      }
-      for (j = 0; j < m; j++) {
-        e = ent(j); var jj = j, ya = function (xn, i, tt) { return yj(xn, jj, tt) + (1 - e) * H * .12; };
-        familia(P, t, { n: 1, col: j === m - 1 ? '235,248,255' : '160,226,250', a: (.45 + .06 * j) * w * e, w: 1 + .35 * j, halo: .3, hw: 3, fluxo: 1, fv: .09, fa: .6 * w * e, fo: -j * .07, y: ya });
-        /* marcas de precisão ao longo da borda */
-        ctx.beginPath(); for (k = 0; k < tickN; k++) { var tx = ((k + .5) / tickN) * W, ty = ya(k / tickN, 0, t); ctx.moveTo(tx, ty); ctx.lineTo(tx, ty + (3 + 2.2 * j) * P.pr); }
-        ctx.strokeStyle = 'rgba(160,226,250,1)'; ctx.globalAlpha = .3 * w * e; ctx.lineWidth = P.pr; ctx.stroke();
-      }
-      /* condutos verticais coordenados */
-      [.6, .76, .9].forEach(function (cx0, ci) {
-        var xn = cx0, yA = yj(xn, 0, t) + (1 - ent(0)) * H * .12, yB = yj(xn, m - 1, t); ctx.beginPath(); ctx.moveTo(xn * W, yA); ctx.lineTo(xn * W, yB);
-        ctx.setLineDash([2 * P.pr, 9 * P.pr]); ctx.lineDashOffset = -t * 14 * P.pr; ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.globalAlpha = .45 * w * ent(m - 1); ctx.lineWidth = 1.3 * P.pr; ctx.stroke(); ctx.setLineDash([]);
-      });
+
+    /* 2 · CONHECIMENTO: informações dispersas cruzam a tela, se alinham e viram uma matriz de dados com padrões identificáveis */
+    var QN = 22 * 9, Q = [], q;
+    for (q = 0; q < QN; q++) Q.push({ x: rn(), y: rn(), sp: .5 + rn(), ph: rn() * TAU, d: rn() });
+    function calor(x, y) {
+      function gs(cx, cy, sx, sy) { return Math.exp(-((x - cx) * (x - cx) / sx + (y - cy) * (y - cy) / sy)); }
+      return cl(.1 + .85 * Math.max(gs(.27, .32, .02, .045), gs(.72, .66, .045, .035) * .9, gs(.5, .5, .015, .03) * .7) + .1 * x * (1 - y), 0, 1);
     }
-    function cena4(t, w, s, pp) {
-      var W = P.W, H = P.H, ctx = P.ctx, par = pp * .5, e = sm(s * 1.5), n = 9, i, k;
-      planos(t, w, pp, { f: .9, n: .9 });
-      var kf = lerp(8, 2.1, e), amp = lerp(.02, .105, e), jit = (1 - e) * .006;
-      function ym(i0) { return function (xn, i, tt) { var u = i0 == null ? i : i0, b = (.16 + .68 * (u / (n - 1))); return H * b + sin(xn * kf + ph[u] + tt * .22 * ss[u] + par) * H * amp * (.7 + .5 * sin(u * 1.3)) + sin(xn * 37 + u * 3 + tt * 3) * H * jit + sin(xn * 2 - tt * .1) * H * .03 * e; }; }
-      /* superfície que surge entre as linhas à medida que a ideia vira solução */
-      ctx.globalCompositeOperation = 'source-over';
-      for (i = 0; i < n - 1; i += 2) { var y1 = ym(i), y2 = ym(i + 1); ctx.beginPath(); for (k = 0; k <= 40; k++) ctx.lineTo(-.03 * W + 1.06 * W * k / 40, y1(k / 40, i, t)); for (k = 40; k >= 0; k--) ctx.lineTo(-.03 * W + 1.06 * W * k / 40, y2(k / 40, i + 1, t)); ctx.closePath(); ctx.fillStyle = 'rgba(' + (i % 4 ? '43,179,230' : '26,127,203') + ',1)'; ctx.globalAlpha = .17 * e * w; ctx.fill(); }
-      var cor = function (i, nn) { return e > .5 && i % 3 === 0 ? '43,179,230' : '200,236,252'; };
-      familia(P, t, { n: n, cor: cor, a: lerp(.3, .55, e) * w, w: lerp(.8, 1.7, e), halo: e * .35, hw: 3, dash: e < .5 ? [4, 7] : null, fluxo: e > .4 ? 2 : 0, fv: .06, fa: .5 * w * e, y: function (xn, i, tt) { return ym(i)(xn, i, tt); } });
-      /* ramificações: a composição evolui para novas direções */
-      var br = sm((s - .4) * 3);
-      if (br > .01) for (i = 0; i < n; i += 2) {
-        var xb = .25 + (i / n) * .35, dir = (i % 4 < 2) ? -1 : 1, main = ym(i); ctx.beginPath(); var began = false;
-        for (k = 0; k <= 50; k++) { var xn = xb + (1.03 - xb) * k / 50; if (xn > 1.03) break; var off = sm((xn - xb) / .4) * H * .1 * br * dir; var xx = -.03 * W + 1.06 * W * xn, yy = main(xn, i, t) + off; if (!began) { ctx.moveTo(xx, yy); began = true; } else ctx.lineTo(xx, yy); }
-        ctx.strokeStyle = 'rgba(160,226,250,1)'; ctx.globalAlpha = .5 * br * w; ctx.lineWidth = 1.2 * P.pr; ctx.globalCompositeOperation = 'lighter'; ctx.stroke();
+    function ov2(t, a, s) {
+      var pr = P.pr, C = mob ? 14 : 22, R = 9, nn = C * R, j, x0, x1, y0, y1;
+      if (mob) { x0 = .1 * W; x1 = .9 * W; y0 = .3 * H; y1 = .72 * H; } else { x0 = .5 * W; x1 = .95 * W; y0 = .22 * H; y1 = .78 * H; }
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      for (j = 0; j < nn; j++) {
+        var c = j % C, r = floor(j / C), nx = (c + .5) / C, ny = (r + .5) / R, qq = Q[j], p = sm(s * 1.7 - qq.d * .7);
+        var fx = ((qq.x * 1.4 + t * .03 * qq.sp) % 1.4 - .2) * W + sin(t * .4 * qq.sp + qq.ph) * W * .02, fy = qq.y * H * .8 + H * .1 + sin(t * .3 * qq.sp + qq.ph) * H * .03;
+        var x = lerp(fx, x0 + nx * (x1 - x0), p), y = lerp(fy, y0 + ny * (y1 - y0), p), len = lerp(16, 2 + 11 * v, p) * pr, v = calor(nx, ny);
+        ctx.globalAlpha = lerp(.5, .14 + .86 * v, p) * a; ctx.lineWidth = lerp(1.1, 2.2, p) * pr;
+        ctx.strokeStyle = v > .6 && p > .8 ? 'rgba(235,248,255,1)' : 'rgba(127,216,245,1)';
+        ctx.beginPath(); ln(x - len, y, x, y); ctx.stroke();
       }
+      var ea = sm((s - .55) * 3) * a;
+      if (ea > .01) { /* eixos da estrutura analítica e um contorno que isola o padrão principal */
+        ctx.globalAlpha = .38 * ea; ctx.lineWidth = pr; ctx.strokeStyle = 'rgba(160,226,250,1)'; ctx.beginPath();
+        ln(x0 - 10 * pr, y0, x0 - 10 * pr, y1); ln(x0, y1 + 12 * pr, x1, y1 + 12 * pr);
+        for (j = 0; j <= C; j += 2) { var tx = x0 + j / C * (x1 - x0); ln(tx, y1 + 12 * pr, tx, y1 + 17 * pr); }
+        for (j = 0; j <= R; j += 2) { var ty = y0 + j / R * (y1 - y0); ln(x0 - 10 * pr, ty, x0 - 16 * pr, ty); }
+        ctx.stroke();
+        var ca = sm((s - .78) * 4) * a; ctx.globalAlpha = .55 * ca; ctx.beginPath();
+        var ccx = x0 + .27 * (x1 - x0), ccy = y0 + .32 * (y1 - y0), k;
+        for (k = 0; k <= 48; k++) { var an = k / 48 * TAU, rr = (1 + .12 * sin(an * 3 + t * .4)); ctx.lineTo(ccx + cos(an) * (x1 - x0) * .13 * rr, ccy + sin(an) * (y1 - y0) * .21 * rr); }
+        ctx.closePath(); ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.setLineDash([5 * pr, 6 * pr]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.globalAlpha = 1;
     }
-    var cenas = [cena1, cena2, cena3, cena4];
+
+    /* 3 · ENGENHARIA: o fluxo atravessa camadas de proteção e vira padrão codificado, depois estrutura ordenada */
+    function ov3(t, a, s) {
+      var pr = P.pr, xs = mob ? [.3, .54, .78] : [.47, .63, .79], pe = [sm(s * 3), sm(s * 3 - .7), sm(s * 3 - 1.4)], b, k, i;
+      var y0 = H * .13, y1 = H * .87, sk = .016 * W, sc = ((t * .08) % 1) * (y1 - y0) + y0;
+      ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < 3; i++) { /* planos translúcidos em perspectiva */
+        var x = xs[i] * W, e = pe[i] * a; if (e < .01) continue;
+        ctx.beginPath(); ctx.moveTo(x + sk, y0); ctx.lineTo(x + sk * .4 + .004 * W, y0); ctx.lineTo(x - sk * .4 + .004 * W, y1); ctx.lineTo(x - sk, y1); ctx.closePath();
+        ctx.globalAlpha = .06 * e; ctx.fillStyle = 'rgba(43,179,230,1)'; ctx.fill();
+        ctx.globalAlpha = .5 * e; ctx.strokeStyle = 'rgba(160,226,250,1)'; ctx.lineWidth = pr; ctx.stroke();
+        ctx.globalAlpha = .16 * e; ctx.beginPath(); for (k = 0; k < 24; k++) { var yy = y0 + (y1 - y0) * k / 24, xo = lerp(sk, -sk, k / 24); ln(x + xo * .7 - .01 * W, yy, x + xo * .7 + .014 * W, yy); } ctx.lineWidth = pr * .8; ctx.stroke();
+        var xo2 = lerp(sk, -sk, (sc - y0) / (y1 - y0)) * .7 + x;
+        ctx.globalAlpha = .55 * e; ctx.beginPath(); ln(xo2 - .014 * W, sc, xo2 + .02 * W, sc); ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.lineWidth = 1.4 * pr; ctx.stroke();
+      }
+      for (b = 0; b < 6; b++) { /* os seis canais: aberto → pulsos → bits → estrutura */
+        var yl = function (xn) { return H * (.2 + .6 * (b + .5) / 6) + sin(xn * 2 + t * .1 + PAR * .4) * H * .008; };
+        var xa = xs[0] * W, xb = xs[1] * W, xc = xs[2] * W;
+        ctx.beginPath(); for (k = 0; k <= 24; k++) { var px = xa + (xb - xa) * k / 24; k ? ctx.lineTo(px, yl(px / W)) : ctx.moveTo(px, yl(px / W)); }
+        ctx.setLineDash([3 * pr, 6 * pr]); ctx.lineDashOffset = -t * 18 * pr; ctx.globalAlpha = .55 * pe[0] * a; ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.lineWidth = 1.4 * pr; ctx.stroke(); ctx.setLineDash([]);
+        var stp = (mob ? 5 : 6) * pr; ctx.beginPath();
+        for (var px2 = xb + 6 * pr; px2 < xc - 6 * pr; px2 += stp) { var bit = hb(floor((px2 - xb) / stp) + floor(t * 3.2 * (1 + b * .08)), b + 1) > .5, hh = (bit ? 7 : 2.5) * pr, yy2 = yl(px2 / W); ln(px2, yy2 - hh, px2, yy2 + hh); }
+        ctx.globalAlpha = .6 * pe[1] * a; ctx.strokeStyle = 'rgba(160,226,250,1)'; ctx.lineWidth = 1.2 * pr; ctx.stroke();
+        ctx.beginPath(); for (k = 0; k <= 30; k++) { var px3 = xc + (W * 1.03 - xc) * k / 30; k ? ctx.lineTo(px3, yl(px3 / W)) : ctx.moveTo(px3, yl(px3 / W)); }
+        ctx.globalAlpha = .62 * pe[2] * a; ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.lineWidth = 1.8 * pr; ctx.stroke();
+        ctx.beginPath(); for (var px4 = xc + .05 * W; px4 < W; px4 += .075 * W) { var y4 = yl(px4 / W); ln(px4, y4 - 5 * pr, px4, y4 + 5 * pr); }
+        ctx.globalAlpha = .45 * pe[2] * a; ctx.lineWidth = pr; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* 4 · INOVAÇÃO: do rascunho ao projeto técnico: um protótipo em camadas que se constrói e se separa em arquitetura */
+    var RR = (function () { var p = [], k, r = .075, hx = .245, hy = .5, cs = [[hx - r, -hy + r, -PI / 2], [hx - r, hy - r, 0], [-hx + r, hy - r, PI / 2], [-hx + r, -hy + r, PI]]; for (var c = 0; c < 4; c++) for (k = 0; k <= 6; k++) { var an = cs[c][2] + k / 6 * PI / 2; p.push([cs[c][0] + cos(an) * r, cs[c][1] + sin(an) * r]); } p.push(p[0]); return p; })();
+    function trecho(pts, fr) {
+      var n = pts.length - 1, m = fr * n, f = floor(m), i; if (fr <= 0) return;
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (i = 1; i <= min(f, n); i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      if (f < n) { var a = pts[f], b = pts[f + 1], tt = m - f; ctx.lineTo(a[0] + (b[0] - a[0]) * tt, a[1] + (b[1] - a[1]) * tt); }
+    }
+    function ov4(t, a, s) {
+      var pr = P.pr, hp = mob ? u * .78 : u * .74, ang = (mob ? -.8 : -.95) + .07 * sin(t * .2), ca = cos(ang), sa = sin(ang), i, k, j;
+      var g = sm(s * 4), sk = 1 - sm((s - .22) * 3), pu = sm((s - .18) * 2.2), ex = sm((s - .42) * 2.2), ct = sm((s - .35) * 2), dm = sm((s - .62) * 3), sp = ex * .3;
+      function pj(px, py, pz) { var x = px * ca + pz * sa, z = -px * sa + pz * ca, f = 1 / (1 + z * .45); return [cx + x * f * hp, cy + py * f * hp]; }
+      function cam(pts, z, jit) { return pts.map(function (q, n) { return pj(q[0] + (jit ? (hb(n, 1.3) - .5) * jit : 0), q[1] + (jit ? (hb(n, 2.9) - .5) * jit : 0), z); }); }
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      /* guias de construção */
+      ctx.globalAlpha = .22 * g * a; ctx.strokeStyle = 'rgba(160,226,250,1)'; ctx.lineWidth = pr; ctx.setLineDash([2 * pr, 7 * pr]); ctx.beginPath();
+      ln(cx - W * .5 * g, cy, cx + W * .5 * g, cy); ln(cx, cy - H * .5 * g, cx, cy + H * .5 * g);
+      var c0 = pj(-.245, -.5, 0), c1 = pj(.245, -.5, 0), c2 = pj(.245, .5, 0), c3 = pj(-.245, .5, 0);
+      [c0, c1, c2, c3].forEach(function (cq) { var dx = cq[0] - cx, dy = cq[1] - cy; ln(cq[0], cq[1], cq[0] + dx * 2.2 * g, cq[1] + dy * 2.2 * g); });
+      ctx.stroke(); ctx.setLineDash([]);
+      /* camadas: vidro, mapa, circuito, base */
+      var z = [-1.5, -.5, .5, 1.5].map(function (m) { return m * sp; });
+      for (i = 0; i < 4; i++) {
+        var la = (i === 0 ? 1 : ct) * a, jt = i === 0 ? sk * .02 : 0;
+        ctx.strokeStyle = i === 0 ? 'rgba(235,248,255,1)' : 'rgba(160,226,250,1)'; ctx.lineWidth = (i === 0 ? 1.6 : 1.2) * pr;
+        ctx.globalAlpha = (.28 + .5 * pu) * (i === 0 ? 1 : ct) * a * (i === 0 ? 1 : .8);
+        ctx.beginPath(); trecho(cam(RR, z[i], jt), i === 0 ? sm(s * 3.2) : 1); ctx.stroke();
+        if (la < .02) continue;
+        ctx.globalAlpha = .5 * la * pu; ctx.lineWidth = pr; ctx.beginPath();
+        if (i === 0) { for (k = 0; k < 3; k++) { var d0 = pj(-.14 + k * .12, -.42, z[0]), d1 = pj(-.09 + k * .12, -.42, z[0]); ln(d0[0], d0[1], d1[0], d1[1]); } var n0 = pj(-.06, -.47, z[0]), n1 = pj(.06, -.47, z[0]); ln(n0[0], n0[1], n1[0], n1[1]); }
+        if (i === 1) { for (k = 0; k < 6; k++) { for (j = 0; j <= 16; j++) { var qx = -.2 + .4 * j / 16, qy = -.3 + k * .1 + sin(qx * 11 + k * 1.4 + t * .3) * .035, qp = pj(qx, qy, z[1]); j ? ctx.lineTo(qp[0], qp[1]) : ctx.moveTo(qp[0], qp[1]); } } }
+        if (i === 2) { for (k = 0; k < 7; k++) { var tx = -.19 + k * .063, ty = -.34 + (k * 5 % 4) * .02, cur = pj(tx, ty, z[2]); ctx.moveTo(cur[0], cur[1]); var seg = [[0, .13 + (k % 3) * .05], [.04 * (k % 2 ? 1 : -1), .05], [0, .17]]; var px5 = tx, py5 = ty; seg.forEach(function (sg) { px5 += sg[0]; py5 += sg[1]; var qq = pj(px5, py5, z[2]); ctx.lineTo(qq[0], qq[1]); }); } }
+        if (i === 3) { for (k = 0; k < 9; k++) { var ya = -.4 + k * .1, qa = pj(-.19, ya, z[3]), qb = pj(.19, ya, z[3]); ln(qa[0], qa[1], qb[0], qb[1]); } }
+        ctx.stroke();
+        if (i === 1) { var pin = pj(.05, -.02, z[1]); ctx.globalAlpha = .75 * la; ctx.drawImage(SP.c, pin[0] - 7 * pr, pin[1] - 7 * pr, 14 * pr, 14 * pr); }
+        if (i === 2) { ctx.globalAlpha = .6 * la; for (k = 0; k < 7; k++) { var pp0 = pj(-.19 + k * .063 + 0, -.34 + (k * 5 % 4) * .02, z[2]); ctx.fillStyle = 'rgba(235,248,255,1)'; ctx.fillRect(pp0[0] - 1.5 * pr, pp0[1] - 1.5 * pr, 3 * pr, 3 * pr); } }
+      }
+      if (ex > .02) { /* conexões entre as camadas */
+        ctx.globalAlpha = .28 * ex * a; ctx.setLineDash([2 * pr, 5 * pr]); ctx.lineWidth = pr; ctx.beginPath();
+        [[-.245, -.5], [.245, -.5], [.245, .5], [-.245, .5]].forEach(function (cq) { var A = pj(cq[0], cq[1], z[0]), B = pj(cq[0], cq[1], z[3]); ln(A[0], A[1], B[0], B[1]); });
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (dm > .02) { /* cotas técnicas */
+        ctx.globalAlpha = .55 * dm * a; ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.lineWidth = pr; ctx.beginPath();
+        var A1 = pj(-.245, .62, z[3]), B1 = pj(.245, .62, z[3]), A2 = pj(.4, -.5, z[0]), B2 = pj(.4, .5, z[0]);
+        ln(A1[0], A1[1], B1[0], B1[1]); ln(A1[0], A1[1] - 5 * pr, A1[0], A1[1] + 5 * pr); ln(B1[0], B1[1] - 5 * pr, B1[0], B1[1] + 5 * pr);
+        ln(A2[0], A2[1], B2[0], B2[1]); ln(A2[0] - 5 * pr, A2[1], A2[0] + 5 * pr, A2[1]); ln(B2[0] - 5 * pr, B2[1], B2[0] + 5 * pr, B2[1]);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
 
     function pesos(pp) {
       var ws = [0, 0, 0, 0], i;
       for (i = 0; i < 4; i++) { var dd = abs(pp - (i + .5)); ws[i] = 1 - sm((dd - .3) / .4); }
       if (pp < .5) ws[0] = 1; if (pp > 3.5) ws[3] = 1; return ws;
     }
+    var OVS = [ov1, ov2, ov3, ov4];
     function quadro(t, pp) {
-      var W = P.W, H = P.H; lay();
+      W = P.W; H = P.H; lay();
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       var bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#031735'); bg.addColorStop(.55, '#05234B'); bg.addColorStop(1, '#0A3F85'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       var ws = pesos(pp);
       var ar = ctx.createRadialGradient(W * .8, H * .95, 0, W * .8, H * .95, max(W, H) * .8); ar.addColorStop(0, 'rgba(43,179,230,.13)'); ar.addColorStop(1, 'rgba(43,179,230,0)'); ctx.fillStyle = ar; ctx.fillRect(0, 0, W, H);
-      for (var i = 0; i < 4; i++) if (ws[i] > .01) { var si = cl((pp - (i - .35)) / .85, 0, 1); cenas[i](t, ws[i], si, pp); }
+      var tot = ws[0] + ws[1] + ws[2] + ws[3], i, g = 0;
+      for (i = 0; i < 4; i++) { M[i] = ws[i] / tot; g += M[i] * GN[i]; }
+      PAR = pp; KF = cl((pp - .85) / .65, 0, 1) * 1.35 - .12;
+      planos(t, .9); fibras(t, g);
+      for (i = 0; i < 4; i++) { var ao = sm((ws[i] - .2) / .5); if (ao > .01) OVS[i](t, ao, cl((pp - (i - .15)) / .65, 0, 1)); }
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       /* véu para legibilidade do texto */
       if (!sv) { var vg = mob ? ctx.createLinearGradient(0, 0, 0, H) : ctx.createLinearGradient(0, 0, W, 0);
