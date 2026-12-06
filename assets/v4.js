@@ -79,32 +79,31 @@
     links.forEach(function (a) { if (a === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
 
-  /* ---------- esculturas 3D (Voluen Structure) e pulso (Voluen Pulse) ---------- */
+  /* ---------- esculturas 3D: sequência pré-renderizada (Blender/Cycles) girada pela rolagem ---------- */
   var todos = [];
-  function canvasVivo(cv, desenha, ciclo) {
-    var ctx = cv.getContext('2d'), vis = false, dpr = Math.min(devicePixelRatio || 1, 1.5);
-    var W = cv.width, H = cv.height;
-    if (dpr > 1) { cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr); }
-    var o = { pinta: function () { desenha(ctx, W, H, performance.now()); } };
-    o.pinta();
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) laco(); }).observe(cv);
+  var N = 24, objs = d.querySelectorAll('.v4-obj');
+  objs.forEach(function (box, i) {
+    var img = box.querySelector('img'), forma = box.getAttribute('data-forma'), quadros = [], carregado = false, vis = false, atual = 0;
+    function quadro(k) { return '/media/esc/' + forma + '-' + (k < 10 ? '0' : '') + k + '.webp'; }
+    function carrega() { if (carregado) return; carregado = true; for (var k = 1; k < N; k++) { var im = new Image(); im.decoding = 'async'; im.src = quadro(k); quadros[k] = im; } }
+    function pinta() {
+      var u = (scrollY / 2600 + i * 0.13 + (off ? 0 : performance.now() / 90000)) % 1, k = Math.floor(u * N) % N;
+      if (k !== atual && (k === 0 || (quadros[k] && quadros[k].complete))) { atual = k; img.src = quadro(k); }
+    }
+    var o = { pinta: pinta }; todos.push(o);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { carrega(); laco(); } }, { rootMargin: '300px' }).observe(box);
     var rodando = false;
-    function laco() { if (rodando) return; rodando = true; (function f() { if (!vis || !vivo()) { rodando = false; return; } o.pinta(); requestAnimationFrame(f); })(); }
-    todos.push(o);
-    return o;
-  }
-  if (window.VoluenCena) {
-    d.querySelectorAll('.v4-obj').forEach(function (cv, i) {
-      var forma = VoluenCena.peca(cv.getAttribute('data-forma'));
-      canvasVivo(cv, function (ctx, W, H, t) {
-        ctx.clearRect(0, 0, W, H);
-        var s = off ? 0 : t / 1000, rolagem = scrollY / 700;
-        var g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * 0.5); g.addColorStop(0, 'rgba(11,77,162,.35)'); g.addColorStop(1, 'rgba(11,77,162,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-        VoluenCena.malha(ctx, forma, W / 2, H / 2, W * 0.27, s * 0.28 + rolagem + i, 0.35 + Math.sin(rolagem * 0.7 + i) * 0.18, 1, forma.partes ? 0.9 : 0);
-      });
-    });
-    var pc = d.getElementById('v4-pulso');
-    if (pc) canvasVivo(pc, function (ctx, W, H, t) { VoluenCena.pulso(ctx, W, H, off ? 0.35 : (t / 5200) % 1); });
+    function laco() { if (rodando) return; rodando = true; (function f() { if (!vis || !vivo()) { rodando = false; return; } pinta(); requestAnimationFrame(f); })(); }
+  });
+  var pc = d.getElementById('v4-pulso');
+  if (pc) {
+    var cx = pc.getContext('2d'), PW = pc.width, vp = false;
+    function pulso(t) { var u = off ? 0.35 : (t / 5200) % 1, M = PW / 2; cx.clearRect(0, 0, PW, PW);
+      for (var i = 0; i < 4; i++) { var p = (u + i / 4) % 1, a = p < 0.16 ? p / 0.16 : 1; cx.strokeStyle = 'rgba(43,179,230,' + (0.55 * (1 - p) * a) + ')'; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(M, M, M * (0.12 + 0.86 * p), 0, TAU); cx.stroke(); }
+      cx.fillStyle = 'rgba(190,235,255,.95)'; cx.beginPath(); cx.arc(M, M, M * 0.035, 0, TAU); cx.fill(); }
+    pulso(0); todos.push({ pinta: function () { pulso(performance.now()); } });
+    var rp = false; function lp() { if (rp) return; rp = true; (function f() { if (!vp || !vivo()) { rp = false; return; } pulso(performance.now()); requestAnimationFrame(f); })(); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vp = es[0].isIntersecting; if (vp) lp(); }).observe(pc);
   }
 
   /* ---------- rolagem ---------- */
