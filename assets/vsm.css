@@ -44,7 +44,7 @@ body.vsm-home nav.aberto{background:#072B5A}
 .vsm-palco.ok canvas{opacity:1}
 .vsm-palco.ok svg{opacity:0;transition:opacity 1.2s}
 .vsm-luz{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,50%),rgba(43,179,230,.16),transparent 62%);pointer-events:none}
-.vsm-veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,43,90,.9) 0,rgba(7,43,90,.62) 40%,rgba(7,43,90,0) 68%),linear-gradient(0deg,rgba(7,43,90,.8) 0,rgba(7,43,90,0) 24%)}
+.vsm-veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,43,90,.9) 0,rgba(7,43,90,.7) 46%,rgba(7,43,90,0) 74%),linear-gradient(0deg,rgba(7,43,90,.8) 0,rgba(7,43,90,0) 24%)}
 .vsm-capa-in{position:relative;padding-top:120px;padding-bottom:120px;width:100%}
 .vsm-sobre{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--vsm-luz);margin-bottom:var(--vsm-e3)}
 .vsm-capa h1{white-space:normal;font-size:clamp(2.5rem,6.2vw,5.6rem);line-height:1.02;letter-spacing:-.025em;max-width:11.5em;color:var(--vsm-branco)}
@@ -204,7 +204,7 @@ body.vsm-home nav.aberto{background:#072B5A}
 .vsm-passos h3{font-size:clamp(1.5rem,3vw,2.3rem);color:var(--vsm-noite);margin-bottom:var(--vsm-e2)}
 .vsm-passos p{max-width:30em;line-height:1.65;font-size:1.04rem}
 .vsm-passos li>*{transition:transform .6s var(--vsm-ease),opacity .6s}
-.vsm-js .vsm-passos li:not(.on)>*{opacity:.55}
+.vsm-js .vsm-passos li:not(.on)>*{opacity:.72}
 .vsm-js .vsm-passos li.on>*{transform:translateX(6px)}
 
 /* capítulo 6: confiança */
@@ -228,7 +228,7 @@ body.vsm-home nav.aberto{background:#072B5A}
 /* revelações e tipografia cinética */
 .vsm-js .vsm-rv{opacity:0;transform:translateY(24px);transition:opacity var(--vsm-t2) var(--vsm-ease),transform var(--vsm-t2) var(--vsm-ease)}
 .vsm-js .vsm-rv.on{opacity:1;transform:none}
-.vsm-js .vsm-palavras .w{opacity:.55;transition:opacity .35s}
+.vsm-js .vsm-palavras .w{opacity:.7;transition:opacity .35s}
 .vsm-js .vsm-palavras .w.on{opacity:1}
 .vsm-js .mw>span{transform:translateY(108%);transition:transform .9s var(--vsm-ease);transition-delay:calc(var(--i,0)*70ms)}
 .vsm-js .on .mw>span,.vsm-js .mw.on>span,.vsm-js .vsm-capa.entrou .mw>span{transform:none}

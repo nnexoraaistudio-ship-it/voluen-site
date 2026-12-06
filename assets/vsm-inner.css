@@ -15,3 +15,4 @@ body.vsm-inner footer{background:#072B5A;border-top:1px solid rgba(127,216,245,.
 body.vsm-inner{--mineral:#F3F6FA;background:#F3F6FA}
 @media(max-width:720px){body.vsm-inner .topo-interno{padding:120px 0 64px}body.vsm-inner .topo-interno::after{width:80%;opacity:.45}}
 @media(prefers-reduced-motion:reduce){body.vsm-inner .topo-interno::after,body.vsm-inner .topo-interno::before{animation:none}}
+body.vsm-inner main a{overflow-wrap:anywhere}

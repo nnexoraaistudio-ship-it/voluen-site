@@ -30,7 +30,7 @@ g_conh = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + ""
 g_eng = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + "".join(f'<rect class="pl a" style="--i:{i}" x="{40+i*0}" y="{44+i*38}" width="120" height="26" rx="2"/>' for i in range(4)) + '<path class="tr" d="M100 20V180"/><path class="fl" pathLength="1" d="M100 20V180"/><circle class="ci" cx="100" cy="100" r="7"/></svg>'
 g_inov = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + "".join(f'<circle class="an" style="--i:{i}" cx="100" cy="100" r="30"/>' for i in range(4)) + '<circle class="tr" cx="100" cy="100" r="30"/><circle class="ci" cx="100" cy="100" r="10"/></svg>'
 
-h1 = '<h1 id="vsm-h1">' + palavras("Tecnologia e inteligência para resolver", 0) + ' <b>' + palavras("problemas reais.", 5) + '</b></h1>'
+h1 = '<h1 id="vsm-h1">Tecnologia e inteligência para resolver <b>problemas reais.</b></h1>'
 
 html = f'''<div class="vsm">
 
