@@ -65,10 +65,19 @@
   /* ---------- metodologia: progresso acompanha a rolagem ---------- */
   var lista = d.getElementById('v4-passos'), pas = lista ? lista.querySelectorAll('li') : [];
   function passos() {
-    if (!lista) return;
-    var r = lista.getBoundingClientRect(), H = innerHeight, p = off ? 1 : Math.max(0, Math.min(1, (H * 0.6 - r.top) / r.height));
-    lista.style.setProperty('--p', p.toFixed(3));
-    pas.forEach(function (li, i) { li.classList.toggle('on', off || p >= (i + 0.15) / pas.length || (i === 0 && r.top < H * 0.7)); });
+    if (!lista || !pas.length) return;
+    var r = lista.getBoundingClientRect(), H = innerHeight;
+    var c = [].map.call(pas, function (li) { return li.offsetTop + 15; });
+    var y0 = c[0], yN = c[c.length - 1];
+    var f = off ? yN : Math.max(y0, Math.min(yN, H * 0.55 - r.top));
+    lista.style.setProperty('--y0', y0 + 'px');
+    lista.style.setProperty('--h', (yN - y0) + 'px');
+    lista.style.setProperty('--f', (f - y0).toFixed(1) + 'px');
+    pas.forEach(function (li, i) {
+      var k = off ? 1 : Math.max(0, Math.min(1, (f - (c[i] - 70)) / 70));
+      li.style.setProperty('--k', k.toFixed(3));
+      li.classList.toggle('on', k >= 1);
+    });
   }
 
   /* ---------- trilho de capítulos ---------- */
