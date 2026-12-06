@@ -53,11 +53,11 @@
     var ctx = cv.getContext('2d'), W = 0, H = 0, pr = 1, mob = false;
     var b1 = d.createElement('canvas'), b2 = d.createElement('canvas'), x1 = b1.getContext('2d'), x2 = b2.getContext('2d');
     var o = { ctx: ctx, W: 0, H: 0, mob: false, pr: 1, esc: 1, ema: 16, n: 0 };
-    /* qualidade adaptativa: se o aparelho não sustenta o quadro, reduz a resolução interna (nunca abaixo de 55%) */
-    o.adapta = function (dtms) { o.ema += (dtms - o.ema) * .08; if (++o.n > 40 && o.ema > 27 && o.esc > .56) { o.esc = max(.56, o.esc * .85); o.n = 0; o.ema = 18; o.dim(); } };
+    /* qualidade adaptativa: se o aparelho não sustenta o quadro, reduz a resolução interna (nunca abaixo de 78%) */
+    o.adapta = function (dtms) { o.ema += (dtms - o.ema) * .08; if (++o.n > 40 && o.ema > 31 && o.esc > .7) { o.esc = max(.7, o.esc * .92); o.n = 0; o.ema = 18; o.dim(); } };
     o.dim = function () {
       var r = cv.parentNode.getBoundingClientRect();
-      pr = min(devicePixelRatio || 1, fraco ? 1 : 2) * o.esc;
+      pr = min(devicePixelRatio || 1, fraco ? 1.75 : 2, Math.sqrt(2300000 / max(1, r.width * r.height))) * o.esc;
       W = max(2, Math.round(r.width * pr)); H = max(2, Math.round(r.height * pr));
       cv.width = W; cv.height = H; b1.width = max(2, W / 5 | 0); b1.height = max(2, H / 5 | 0); b2.width = max(2, W / 16 | 0); b2.height = max(2, H / 16 | 0);
       o.W = W; o.H = H; o.pr = pr; o.mob = r.width < 700;
