@@ -71,18 +71,31 @@ html = f'''<div class="vsm">
   </div>
 </section>
 
-<section id="engenharia" class="vsm-sec vsm-azul" aria-labelledby="vsm-h2-eng">
+<section id="engenharia" class="vsm-sec vsm-azul c3" aria-labelledby="vsm-h2-eng">
   {divisor()}
-  <div class="wrap">
-    <p class="vsm-cap"><span>03</span>Inteligência e engenharia</p>
-    <h2 id="vsm-h2-eng" class="vsm-titulo vsm-rv">Conhecimento transformado em estrutura.</h2>
-    <p class="vsm-lead vsm-rv">Quatro capacidades sustentam tudo o que construímos. Cada uma delas segue o mesmo princípio da marca: um sinal que sai de um ponto e se conecta ao que está ao redor.</p>
-    <ul class="vsm-obras">
-      <li class="vsm-obra vsm-rv"><div class="vsm-glifo">{g_pesq}</div><div><span class="vsm-n">Pesquisa</span><h3>Escutar antes de construir.</h3><p>Estudamos o problema com quem convive com ele, antes de escrever a primeira linha de código.</p></div></li>
-      <li class="vsm-obra vsm-obra-i vsm-rv"><div class="vsm-glifo">{g_conh}</div><div><span class="vsm-n">Conhecimento</span><h3>Relato vira dado.</h3><p>Organizamos o que as pessoas sabem em informação estruturada, que pode ser medida, comparada e acompanhada.</p></div></li>
-      <li class="vsm-obra vsm-rv"><div class="vsm-glifo">{g_eng}</div><div><span class="vsm-n">Engenharia</span><h3>Segurança desde o desenho.</h3><p>Plataformas pensadas com segurança e privacidade desde o início, coletando o mínimo necessário e explicando o uso.</p></div></li>
-      <li class="vsm-obra vsm-obra-i vsm-rv"><div class="vsm-glifo">{g_inov}</div><div><span class="vsm-n">Inovação</span><h3>Protótipo antes de escala.</h3><p>Construímos protótipos funcionais e os validamos com pessoas reais antes de ampliar o que entregamos.</p></div></li>
-    </ul>
+  <div class="c3-trilho" id="c3-trilho">
+    <div class="c3-pin" id="c3-pin">
+      <canvas class="c3-cv" id="c3-cv" aria-hidden="true"></canvas>
+      <div class="wrap c3-ui">
+        <div class="c3-topo">
+          <p class="vsm-cap"><span>03</span>Inteligência e engenharia</p>
+          <h2 id="vsm-h2-eng" class="c3-titulo">Do conhecimento<br>à transformação.</h2>
+          <p class="c3-lead">Quatro capacidades sustentam tudo o que construímos. Cada uma delas segue o mesmo princípio da marca: um sinal que sai de um ponto e se conecta ao que está ao redor.</p>
+        </div>
+        <ol class="c3-lista" aria-label="Capacidades da Voluen">
+          <li class="c3-p" id="c3-p1"><figure class="c3-fig"><img src="/media/cap03/pesquisa.jpg" width="1280" height="720" loading="lazy" alt="Feixe de fibras ópticas de luz convergindo para um ponto de leitura, ilustrando a escuta de sinais."></figure><div><span class="vsm-n">Pesquisa</span><h3>Escutar antes de construir.</h3><p>Estudamos o problema com quem convive com ele, antes de escrever a primeira linha de código.</p></div></li>
+          <li class="c3-p" id="c3-p2"><figure class="c3-fig"><img src="/media/cap03/conhecimento.jpg" width="1280" height="720" loading="lazy" alt="Pontos de luz dispersos que se organizam em uma superfície de dados estruturada."></figure><div><span class="vsm-n">Conhecimento</span><h3>Relato vira dado.</h3><p>Organizamos o que as pessoas sabem em informação estruturada, que pode ser medida, comparada e acompanhada.</p></div></li>
+          <li class="c3-p" id="c3-p3"><figure class="c3-fig"><img src="/media/cap03/engenharia.jpg" width="1280" height="720" loading="lazy" alt="Arquitetura digital em camadas de vidro óptico, com fluxos de informação atravessando portas de acesso controlado."></figure><div><span class="vsm-n">Engenharia</span><h3>Segurança desde o desenho.</h3><p>Plataformas pensadas com segurança e privacidade desde o início, coletando o mínimo necessário e explicando o uso.</p></div></li>
+          <li class="c3-p" id="c3-p4"><figure class="c3-fig"><img src="/media/cap03/inovacao.jpg" width="1280" height="720" loading="lazy" alt="Uma ideia que vira estrutura e depois um protótipo funcional em vidro, com mapa e alertas."></figure><div><span class="vsm-n">Inovação</span><h3>Protótipo antes de escala.</h3><p>Construímos protótipos funcionais e os validamos com pessoas reais antes de ampliar o que entregamos.</p></div></li>
+        </ol>
+        <div class="c3-rail" role="group" aria-label="Navegar pelas capacidades">
+          <a class="c3-r" href="#c3-p1" style="--f:0"><i></i><b>01</b><span>Pesquisa</span></a>
+          <a class="c3-r" href="#c3-p2" style="--f:0"><i></i><b>02</b><span>Conhecimento</span></a>
+          <a class="c3-r" href="#c3-p3" style="--f:0"><i></i><b>03</b><span>Engenharia</span></a>
+          <a class="c3-r" href="#c3-p4" style="--f:0"><i></i><b>04</b><span>Inovação</span></a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -157,14 +170,14 @@ html = f'''<div class="vsm">
   </div>
 </section>
 
-<section id="conexao" class="vsm-sec vsm-grad vsm-fim" aria-labelledby="vsm-h2-fim">
+<section id="conexao" class="vsm-sec c7" aria-labelledby="vsm-h2-fim">
   {divisor()}
-  <canvas class="vsm-fim-ondas" id="vsm-fim-ondas" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <canvas class="c7-cv" id="c7-cv" aria-hidden="true"></canvas>
+  <div class="wrap c7-in">
     <p class="vsm-cap"><span>07</span>Conexão</p>
-    <h2 id="vsm-h2-fim" class="vsm-gigante">O futuro não se espera. <b>Se constrói.</b></h2>
-    <p class="vsm-lead">Se você enfrenta um problema que informação organizada pode ajudar a resolver, vamos conversar. Respondemos pelo e-mail ou pelo formulário.</p>
-    <div class="vsm-acoes"><a class="vsm-b vsm-b1" href="/contato/">Fale conosco</a><a class="vsm-b vsm-b2" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a></div>
+    <h2 id="vsm-h2-fim" class="c7-t"><span class="c7-l1">O futuro não se espera.</span> <b class="c7-l2">Se constrói.</b></h2>
+    <p class="c7-lead">Se você enfrenta um problema que informação organizada pode ajudar a resolver, vamos conversar. Respondemos pelo e-mail ou pelo formulário.</p>
+    <div class="c7-acoes"><a class="c7-b c7-b1" href="/contato/"><span>Fale conosco</span><i aria-hidden="true"></i></a><a class="c7-b c7-b2" href="mailto:contato@voluen.com.br"><span>contato@voluen.com.br</span><i aria-hidden="true"></i></a></div>
   </div>
 </section>
 <div class="vsm-trilho" role="navigation" aria-label="Capítulos da página inicial"><ol>
