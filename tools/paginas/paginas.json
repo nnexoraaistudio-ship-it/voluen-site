@@ -8,8 +8,13 @@
   "descricao": "Voluen é uma empresa de tecnologia de Imperatriz (MA). Desenvolvemos software e soluções inteligentes para cidades, como o protótipo Voluen Alerta.",
   "scripts": [
    "site.js",
-   "topo.js"
-  ]
+   "cena.js",
+   "v4.js"
+  ],
+  "css": [
+   "v4.css"
+  ],
+  "body": "v4-home"
  },
  {
   "arquivo": "sobre/index.html",

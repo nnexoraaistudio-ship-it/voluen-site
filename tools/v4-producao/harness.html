@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c></canvas>
+<script src="/home/user/voluen-site/assets/cena.js"></script>
+<script>
+const q=new URLSearchParams(location.search),W=+q.get('w'),H=+q.get('h');
+const c=document.getElementById('c');c.width=W;c.height=H;const x=c.getContext('2d');
+window.frame=(u,o)=>{VoluenCena.abertura(x,W,H,u,o)};
+</script>

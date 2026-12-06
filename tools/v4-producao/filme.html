@@ -1,0 +1,76 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:Outfit;font-weight:700;src:url(file:///home/user/voluen-site/fontes/Outfit_700Bold.woff2)}
+@font-face{font-family:Outfit;font-weight:600;src:url(file:///home/user/voluen-site/fontes/Outfit_600SemiBold.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///home/user/voluen-site/fontes/Inter_400Regular.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///home/user/voluen-site/fontes/Inter_600SemiBold.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#03060F;color:#F3F6FA;font-family:Inter}
+#bg,#pulso{position:absolute;left:0;top:0}
+#dim{position:absolute;inset:0;background:rgba(3,6,15,.55)}
+.sc{position:absolute;inset:0;opacity:0}
+.tit{font:700 92px/1 Outfit;letter-spacing:-.025em;color:#fff}
+.sub{font:600 22px Inter;color:#7FD8F5;letter-spacing:.04em}
+.cap{position:absolute;left:84px;bottom:76px;max-width:520px}
+.cap .n{font:600 14px Inter;letter-spacing:.2em;text-transform:uppercase;color:#7FD8F5;margin-bottom:14px}
+.cap h2{font:700 46px/1.08 Outfit;color:#fff;letter-spacing:-.02em}
+.cap p{font:400 21px/1.5 Inter;margin-top:14px;color:#F3F6FA}
+.fr{position:absolute;overflow:hidden;border:1px solid rgba(127,216,245,.45);background:#fff}
+.fr img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.lin{position:absolute;left:84px;font:700 64px/1.1 Outfit;color:#fff;letter-spacing:-.02em}
+.lin b{color:#2BB3E6}
+#var{position:absolute;top:0;bottom:0;width:260px;background:linear-gradient(90deg,rgba(43,179,230,0),rgba(127,216,245,.55),rgba(43,179,230,0));opacity:0}
+.badge{position:absolute;right:48px;top:40px;font:600 14px Inter;letter-spacing:.06em;color:#fff;border:1px solid rgba(127,216,245,.6);padding:8px 14px;background:rgba(3,6,15,.6)}
+</style>
+<canvas id=bg width=1280 height=720></canvas><div id=dim></div><canvas id=pulso width=720 height=720 style="left:280px"></canvas>
+<div class=sc id=s1 style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px"><div class=tit>Voluen Alerta</div><div class=sub>Protótipo funcional em fase de validação</div></div>
+<div class=sc id=s2>
+ <div class=lin style="top:150px" id=l1>Bueiro entupido.</div><div class=lin style="top:240px" id=l2>Rua alagada.</div><div class=lin style="top:330px" id=l3>Riacho transbordando.</div>
+ <div class=lin style="top:470px;font-size:34px;font-weight:600;max-width:760px;line-height:1.3" id=l4>A informação se perde em conversas e mensagens. <b>O mapa não enxerga.</b></div></div>
+<div class=sc id=s3>
+ <div class=fr id=ph style="left:760px;top:40px;width:340px;height:640px"><img id=phi src="file:///home/user/voluen-site/img/alerta-vitrine-celular.jpg"><img id=phi2 src="file:///mnt/project-files/voluen-demo/testes/celular-registrar.png" style="opacity:0"></div>
+ <div class=cap id=c3><div class=n>Registro de ocorrências</div><h2>Registrar um problema em poucos passos.</h2><p>Cinco passos rápidos, com local e foto. Nenhum dado pessoal é obrigatório.</p></div></div>
+<div class=sc id=s4>
+ <div class=fr id=mp style="left:600px;top:110px;width:640px;height:500px"><img id=mpi src="file:///home/user/voluen-site/img/alerta-vitrine-mapa.jpg"></div>
+ <div class=cap id=c4 style="max-width:440px"><div class=n>Mapa de ocorrências</div><h2 style="font-size:40px">Onde estão os problemas.</h2><p style="font-size:19px">Pontos e mapa de calor, com filtros por tipo de problema e situação.</p></div></div>
+<div class=sc id=s5>
+ <div class=fr id=mp2 style="left:600px;top:110px;width:640px;height:500px"><img id=mpi2 src="file:///home/user/voluen-site/img/alerta-vitrine-mapa.jpg"></div>
+ <div class=cap id=c5 style="max-width:440px"><div class=n>Acompanhamento</div><h2 style="font-size:40px">Cada aviso tem protocolo e situação.</h2><p style="font-size:19px">Do registro ao andamento, o caso pode ser acompanhado, como em “Recebida”.</p></div></div>
+<div class=sc id=s6 style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px"><img src="file:///home/user/voluen-site/logo-branco.svg" width=300><div class=tit style="font-size:54px">Voluen Alerta</div><div class=sub style="font-size:26px;color:#fff">imperatriz.voluen.com.br</div><div class=sub style="font-size:17px">Protótipo em validação · todos os dados mostrados são fictícios</div></div>
+<div id=var></div><div class=badge id=bd style="opacity:0">Ambiente de demonstração · dados fictícios</div>
+<script src="file:///home/user/voluen-site/assets/cena.js"></script>
+<script>
+const $=id=>document.getElementById(id),ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const bg=$('bg').getContext('2d'),pc=$('pulso').getContext('2d');
+const sc=[[0,5.4],[5,12.4],[12,22.4],[22,32.4],[32,40.4],[40,45]].map((r,i)=>({el:$('s'+(i+1)),a:r[0],b:r[1]}));
+function op(t,a,b){const f=0.6;return ease((t-a)/f)*(1-ease((t-(b-f))/f))}
+function cam(img,fw,fh,iw0,ih0,c0,c1,p){const z=mix(c0[2],c1[2],p),cx=mix(c0[0],c1[0],p),cy=mix(c0[1],c1[1],p),iw=fw,ih=fw*ih0/iw0;
+ img.style.width=iw+'px';img.style.height=ih+'px';img.style.transform=`translate(${fw/2-cx*iw*z}px,${fh/2-cy*ih*z}px) scale(${z})`}
+window.render=function(t){
+ VoluenCena.abertura(bg,1280,720,((t/18)+0.3)%1,{cx:t<12?0.5:0.85,cy:0.5,esc:t<5||t>40?1.1:0.7});
+ const dimm=t<5||t>40?0.45:0.78;$('dim').style.background=`rgba(3,6,15,${dimm})`;
+ pc.clearRect(0,0,720,720);$('pulso').style.opacity=(t<5.4?1:t>40?0.8:0)*(t<5.4?op(t,0,5.4):1);
+ if(t<5.4||t>40){VoluenCena.pulso(pc,720,720,(t/4)%1)}
+ sc.forEach(s=>{s.el.style.opacity=op(t,s.a,s.b)});
+ // S1 entrada
+ const p1=ease((t-0.2)/1.4);$('s1').firstChild.style.transform=`translateY(${(1-p1)*24}px)`;
+ // S2 linhas
+ [['l1',5.9],['l2',7.1],['l3',8.3],['l4',10]].forEach(([id,at])=>{const e=ease((t-at)/0.7);$(id).style.opacity=e;$(id).style.transform=`translateY(${(1-e)*20}px)`});
+ // S3: celular início -> registrar
+ const q=(t-12)/10.4;cam($('phi'),340,640,780,1688,[0.5,0.2,1],[0.5,0.55,1.35],ease(q*1.7));
+ const sw=ease((t-17.4)/0.9);$('phi').style.opacity=1-sw;$('phi2').style.opacity=sw;
+ cam($('phi2'),340,640,390,844,[0.5,0.3,1.0],[0.5,0.55,1.35],ease((t-17.4)/5));
+ $('c3').style.opacity=ease((t-12.9)/0.8);
+ // S4: mapa, aproxima o mapa de calor
+ cam($('mpi'),640,500,1915,1197,[0.5,0.5,1],[0.34,0.62,2.3],ease((t-22)/8));
+ $('c4').style.opacity=ease((t-23)/0.8);
+ // S5: painel da direita
+ cam($('mpi2'),640,500,1915,1197,[0.34,0.62,2.3],[0.79,0.7,2.7],ease((t-32)/4.5));
+ $('c5').style.opacity=ease((t-33)/0.8);
+ // varredura de luz nas trocas
+ let v=0,x=-300;[5,12,22,32,40].forEach(c=>{const d=(t-(c-0.5))/1.0;if(d>0&&d<1){v=Math.sin(d*Math.PI);x=mix(-260,1280,d)}});
+ $('var').style.opacity=v*0.6;$('var').style.left=x+'px';
+ $('bd').style.opacity=(t>12&&t<40)?ease((t-12.6)/0.6)*(1-ease((t-39.4)/0.6)):0;
+};
+document.fonts.ready.then(()=>window.pronto=true);
+</script>
