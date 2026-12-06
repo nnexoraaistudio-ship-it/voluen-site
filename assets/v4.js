@@ -67,7 +67,7 @@
   function passos() {
     if (!lista || !pas.length) return;
     var r = lista.getBoundingClientRect(), H = innerHeight;
-    var c = [].map.call(pas, function (li) { return li.offsetTop + 15; });
+    var c = [].map.call(pas, function (li) { return li.offsetTop + 17; });
     var y0 = c[0], yN = c[c.length - 1];
     var f = off ? yN : Math.max(y0, Math.min(yN, H * 0.55 - r.top));
     lista.style.setProperty('--y0', y0 + 'px');

@@ -128,12 +128,12 @@ body.v4-home nav.aberto{background:rgba(5,8,16,.97)}
 .v4-met{background:radial-gradient(ellipse at 90% 30%,rgba(11,77,162,.3),transparent 55%),var(--v4-vazio)}
 .v4-met-g{display:grid;gap:var(--v4-e5)}
 @media(min-width:900px){.v4-met-g{grid-template-columns:5fr 6fr;gap:var(--v4-e6)}.v4-met-fixo{position:sticky;top:120px;align-self:start}}
-.v4-passos{list-style:none;margin:0;padding:0 0 0 36px;position:relative;--y0:15px;--h:0px;--f:0px}
-.v4-passos::before,.v4-passos::after{content:"";position:absolute;left:6px;top:var(--y0);width:2px;height:var(--h);background:var(--v4-estrutura)}
+.v4-passos{list-style:none;margin:0;padding:0 0 0 36px;position:relative;--y0:17px;--h:0px;--f:0px}
+.v4-passos::before,.v4-passos::after{content:"";position:absolute;left:8px;top:var(--y0);width:2px;height:var(--h);background:var(--v4-estrutura)}
 .v4-passos::after{height:var(--f);background:linear-gradient(var(--v4-luz),var(--v4-ciano));box-shadow:0 0 14px rgba(43,179,230,.7)}
 .v4-passos li{position:relative;min-height:30vh;padding-bottom:var(--v4-e4)}
 .v4-passos li{--k:0}
-.v4-passos li::before{content:"";position:absolute;left:-36px;top:8px;width:14px;height:14px;z-index:1;border:2px solid var(--v4-estrutura);background:linear-gradient(to top,var(--v4-ciano) calc(var(--k)*100%),var(--v4-vazio) calc(var(--k)*100%));border-radius:var(--v4-raio);transition:border-color .3s,box-shadow .4s}
+.v4-passos li::before{content:"";position:absolute;left:-36px;top:8px;width:18px;height:18px;box-sizing:border-box;z-index:1;border:2px solid var(--v4-estrutura);background:linear-gradient(to top,var(--v4-ciano) calc(var(--k)*100%),var(--v4-vazio) calc(var(--k)*100%));border-radius:var(--v4-raio);transition:border-color .3s,box-shadow .4s}
 .v4-passos li.on::before{border-color:var(--v4-ciano);box-shadow:0 0 16px rgba(43,179,230,.8)}
 .v4-pn{display:block;font:700 14px Outfit,Inter,sans-serif;letter-spacing:.1em;color:var(--v4-luz);margin-bottom:10px}
 .v4-passos h3{font-size:clamp(1.5rem,3vw,2.3rem);color:var(--v4-branco);margin-bottom:var(--v4-e2)}
