@@ -17,7 +17,76 @@
     var n = lento ? Math.max(3, c.n - 2) : c.n, L = [], i;
     for (i = 0; i < n; i++) L.push({ a: .03 + .028 * ((i * 37) % 7) / 7, f1: 1.1 + (i % 3) * .45, f2: 2.6 + (i % 4) * .6, s1: .22 + .04 * i, s2: .15 + .035 * i, ph: i * 1.7, y: (i - (n - 1) / 2) * .05, w: 1 + ((i * 13) % 5) / 3.4, al: .4 + .45 * ((i * 7) % 5) / 5 });
     function dim() { var r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, lento ? 1 : 1.5); W = Math.max(1, r.width); H = Math.max(1, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function sinais(t, F, m) {
+      var a, p;
+      {
+        var fx = F.x + (mx - .5) * 16, fy = F.y + (my - .5) * 10, R = Math.hypot(W, H) * .62, na = lento ? 5 : 7;
+        x.lineCap = 'round';
+        for (a = 0; a < na; a++) {
+          p = ((t * .05 + a / na) % 1); var al = Math.sin(Math.PI * Math.min(1, p * 1.05)) * .8 * (1 - p * .3);
+          x.beginPath(); x.arc(fx, fy, 24 + p * R, -70 * RAD, -20 * RAD); x.strokeStyle = 'rgba(43,179,230,' + al * .25 + ')'; x.lineWidth = 8 + 20 * (1 - p) * (m ? .7 : 1); x.stroke(); x.strokeStyle = 'rgba(127,216,245,' + al + ')'; x.lineWidth = 2 + 7 * (1 - p) * (m ? .7 : 1); x.stroke();
+        }
+        var pul = 1 + .12 * Math.sin(t * 2.2), gr = x.createRadialGradient(fx, fy, 0, fx, fy, 110 * pul);
+        var fl = x.createLinearGradient(fx - W * .32, 0, fx + W * .32, 0); fl.addColorStop(0, 'rgba(127,216,245,0)'); fl.addColorStop(.5, 'rgba(190,235,255,.55)'); fl.addColorStop(1, 'rgba(127,216,245,0)'); x.fillStyle = fl; x.fillRect(fx - W * .32, fy - 1.2, W * .64, 2.4);
+        gr.addColorStop(0, 'rgba(190,235,255,.85)'); gr.addColorStop(.3, 'rgba(43,179,230,.35)'); gr.addColorStop(1, 'rgba(43,179,230,0)');
+        x.fillStyle = gr; x.beginPath(); x.arc(fx, fy, 110 * pul, 0, TAU); x.fill();
+        x.fillStyle = '#2BB3E6'; x.beginPath(); x.arc(fx, fy, 8, 0, TAU); x.fill();
+        x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(fx, fy, 3, 0, TAU); x.fill();
+      }
+    }
+    /* abertura: camadas de seda luminosa, feixe de fibras convergindo no ponto de sinal e faíscas de luz */
+    var S = 6, FIB = lento ? 24 : 64, SP = lento ? 10 : 26, fibras = [], sparks = [], j;
+    for (j = 0; j < FIB; j++) fibras.push({ b: j % S, l: ((j * 0.6180339) % 1), w: .5 + ((j * 7) % 4) * .22, al: .2 + ((j * 11) % 6) * .07, ph: j * 2.3 });
+    for (j = 0; j < SP; j++) sparks.push({ f: (j * 5) % FIB, v: .03 + ((j * 13) % 7) * .008, o: (j * .137) % 1, r: 1.1 + ((j * 3) % 4) * .5 });
+    function pintaSeda(ms) {
+      var t = ms / 1000, m = W < 721, F = c.foco(m, W, H), step = lento ? 12 : 8, nx = Math.ceil(W / step) + 2, k, i, xx, u, Y = [], y, par;
+      x.clearRect(0, 0, W, H);
+      x.globalCompositeOperation = c.claro ? 'source-over' : 'lighter';
+      var mxp = mx * W, myp = my * H, cor = c.claro ? '11,77,162' : '127,216,245', cor2 = c.claro ? '43,179,230' : '255,255,255';
+      for (k = 0; k <= S; k++) {
+        var arr = new Float32Array(nx), a = .08 + .02 * ((k * 5) % 4), f1 = 1 + (k % 3) * .4, f2 = 2.4 + (k % 4) * .55, s1 = .2 + .035 * k, s2 = .13 + .03 * k, ph = k * 1.9, off = (k - S / 2) * .105;
+        par = (k - S / 2) * 5 * (mx - .5);
+        for (i = 0; i < nx; i++) {
+          xx = i * step; u = xx / W;
+          var pinch = .22 + .78 * Math.min(1, Math.abs(u - F.x / W) * 1.7), gx = Math.exp(-Math.pow((xx - mxp) / 210, 2) / 2);
+          arr[i] = F.y + H * off * (.35 + .65 * pinch) + H * a * pinch * (Math.sin(u * TAU * f1 * .5 + t * s1 + ph) + .6 * Math.sin(u * TAU * f2 * .5 - t * s2)) + gx * (myp - F.y) * .1 + par;
+        }
+        Y.push(arr);
+      }
+      function grad(al) { var g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(' + cor + ',0)'); g.addColorStop(c.ini || .45, 'rgba(' + cor + ',0)'); g.addColorStop(.68, 'rgba(' + cor + ',' + al * .8 + ')'); g.addColorStop(1, 'rgba(' + cor2 + ',' + al + ')'); return g; }
+      /* seda: faixas preenchidas entre duas curvas vizinhas */
+      for (k = 0; k < S; k++) {
+        x.beginPath(); for (i = 0; i < nx; i++) { if (i) x.lineTo(i * step, Y[k][i]); else x.moveTo(0, Y[k][0]); }
+        for (i = nx - 1; i >= 0; i--) x.lineTo(i * step, Y[k + 1][i]);
+        x.closePath(); x.fillStyle = grad(.2 + .06 * (k % 3)); x.fill();
+      }
+      /* fibras: feixe fino que converge no ponto de sinal */
+      x.lineWidth = 1;
+      for (j = 0; j < FIB; j++) {
+        var fb = fibras[j], A = Y[fb.b], B = Y[fb.b + 1], tw = H * .006;
+        x.beginPath();
+        for (i = 0; i < nx; i++) { xx = i * step; u = xx / W; y = A[i] + (B[i] - A[i]) * fb.l + Math.sin(u * TAU * 2.6 + t * .35 + fb.ph) * tw * (.3 + Math.abs(u - F.x / W) * 2); if (i) x.lineTo(xx, y); else x.moveTo(xx, y); }
+        x.strokeStyle = grad(fb.al); x.lineWidth = fb.w; x.stroke();
+      }
+      /* contornos mais fortes nas bordas das camadas */
+      for (k = 0; k <= S; k += 2) {
+        x.beginPath(); for (i = 0; i < nx; i++) { if (i) x.lineTo(i * step, Y[k][i]); else x.moveTo(0, Y[k][0]); }
+        x.strokeStyle = grad(.9); x.lineWidth = 2; x.stroke();
+      }
+      /* faíscas: pontos de luz percorrendo as fibras */
+      for (j = 0; j < SP; j++) {
+        var sp = sparks[j], fb2 = fibras[sp.f], A2 = Y[fb2.b], B2 = Y[fb2.b + 1];
+        u = ((t * sp.v + sp.o) % 1.15) - .08; if (u < (c.ini || .45) * .9 || u > 1) continue;
+        i = Math.min(nx - 1, Math.max(0, Math.round(u * W / step))); y = A2[i] + (B2[i] - A2[i]) * fb2.l; xx = i * step;
+        var br = Math.sin(Math.PI * Math.min(1, Math.max(0, (u - .4) / .6))), gr2 = x.createRadialGradient(xx, y, 0, xx, y, sp.r * 7);
+        gr2.addColorStop(0, 'rgba(255,255,255,' + (.95 * br) + ')'); gr2.addColorStop(.25, 'rgba(' + (c.claro ? '43,179,230' : '127,216,245') + ',' + (.5 * br) + ')'); gr2.addColorStop(1, 'rgba(43,179,230,0)');
+        x.fillStyle = gr2; x.beginPath(); x.arc(xx, y, sp.r * 7, 0, TAU); x.fill();
+      }
+      if (c.arcos) sinais(t, F, m);
+      x.globalCompositeOperation = 'source-over';
+    }
     function pinta(ms) {
+      if (c.seda) return pintaSeda(ms);
       var t = ms / 1000, m = W < 721, F = c.foco(m, W, H), step = lento ? 12 : 7, k, p, u, xx, yy, pts, a;
       x.clearRect(0, 0, W, H);
       x.globalCompositeOperation = c.claro ? 'source-over' : 'lighter';
@@ -39,19 +108,7 @@
         var u0 = ((t * .055 * (1 + k * .12) + l.ph / 7) % 1.35) - .18, i0 = Math.max(Math.floor((c.ini || .38) * 1.15 * pts.length / 2), Math.floor(u0 * pts.length / 2)), i1 = Math.min(pts.length / 2 - 1, i0 + Math.floor(pts.length / 2 * .1));
         if (i1 > i0) { x.beginPath(); for (p = i0; p <= i1; p++) { if (p === i0) x.moveTo(pts[p * 2], pts[p * 2 + 1]); else x.lineTo(pts[p * 2], pts[p * 2 + 1]); } x.strokeStyle = c.claro ? 'rgba(43,179,230,.9)' : 'rgba(255,255,255,.85)'; x.lineWidth = l.w * c.lw * 1.9; x.stroke(); }
       }
-      if (c.arcos) {
-        var fx = F.x + (mx - .5) * 16, fy = F.y + (my - .5) * 10, R = Math.hypot(W, H) * .62, na = lento ? 5 : 7;
-        x.lineCap = 'round';
-        for (a = 0; a < na; a++) {
-          p = ((t * .05 + a / na) % 1); var al = Math.sin(Math.PI * Math.min(1, p * 1.05)) * .8 * (1 - p * .3);
-          x.beginPath(); x.arc(fx, fy, 24 + p * R, -70 * RAD, -20 * RAD); x.strokeStyle = 'rgba(43,179,230,' + al + ')'; x.lineWidth = 2 + 8 * (1 - p) * (m ? .7 : 1); x.stroke();
-        }
-        var pul = 1 + .12 * Math.sin(t * 2.2), gr = x.createRadialGradient(fx, fy, 0, fx, fy, 70 * pul);
-        gr.addColorStop(0, 'rgba(127,216,245,.55)'); gr.addColorStop(1, 'rgba(43,179,230,0)');
-        x.fillStyle = gr; x.beginPath(); x.arc(fx, fy, 70 * pul, 0, TAU); x.fill();
-        x.fillStyle = '#2BB3E6'; x.beginPath(); x.arc(fx, fy, 8, 0, TAU); x.fill();
-        x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(fx, fy, 3, 0, TAU); x.fill();
-      }
+      if (c.arcos) sinais(t, F, m);
       x.globalCompositeOperation = 'source-over';
     }
     function quadro(ms) {
@@ -72,7 +129,7 @@
   var cv1 = d.getElementById('vsm-ondas'), palco = d.getElementById('vsm-palco'), capa = d.getElementById('imersao');
   if (cv1 && cv1.getContext) {
     var luzAlvo = capa;
-    Ondas(cv1, { claro: palco && palco.getAttribute('data-tema') === 'claro', n: 12, al: 1, lw: 1.6, ini: .52, arcos: true, palco: palco, alvo: capa, luz: true, foco: function (m, W, H) { return m ? { x: W * .62, y: H * .2 } : { x: W * .74, y: H * .56 }; } });
+    Ondas(cv1, { seda: true, claro: palco && palco.getAttribute('data-tema') === 'claro', n: 12, al: 1, lw: 1.6, ini: .52, arcos: true, palco: palco, alvo: capa, luz: true, foco: function (m, W, H) { return m ? { x: W * .62, y: H * .2 } : { x: W * .74, y: H * .56 }; } });
   }
   var cv2 = d.getElementById('vsm-fim-ondas');
   if (cv2 && cv2.getContext) Ondas(cv2, { n: 6, al: .55, lw: 1.3, arcos: false, cor: '255,255,255', foco: function (m, W, H) { return { x: W * .8, y: H * .55 }; } });
