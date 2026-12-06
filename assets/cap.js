@@ -106,8 +106,8 @@
           var idx = side ? lerp(NS - 1, NS * xp, q) : lerp(0, NS * xp, q); idx = cl(idx, 0, NS - 1.001);
           var i0 = idx | 0, fr = idx - i0, bx2 = lerp(fp[(k * NS + i0) * 2], fp[(k * NS + i0 + 1) * 2], fr), by2 = lerp(fp[(k * NS + i0) * 2 + 1], fp[(k * NS + i0 + 1) * 2 + 1], fr);
           var el = sm(q * 6) * (1 - sm((q - .92) * 12));
-          P.brilho('w', bx2, by2, (7 + foco * 7) * P.pr * (u / 700 + .5), (.9 * foco + .3) * el * w);
-          P.brilho('c', bx2, by2, (22 + (1 - foco) * 30) * P.pr * (u / 700 + .5), .3 * el * w);
+          P.brilho('w', bx2, by2, (6 + foco * 6) * P.pr * (u / 700 + .5), (.55 * foco + .18) * el * w);
+          P.brilho('c', bx2, by2, (22 + (1 - foco) * 30) * P.pr * (u / 700 + .5), .16 * el * w);
         }
       }
       /* plano de leitura: linha fina com marcas onde cada fibra cruza */
@@ -116,7 +116,7 @@
       ctx.fillStyle = gg; ctx.fillRect(X - P.pr * .6, cy - hh, P.pr * 1.2, hh * 2);
       for (k = 0; k < NF; k += 3) { var ii = (NS * xp) | 0, yy = fp[(k * NS + ii) * 2 + 1], pulso = .5 + .5 * sin(t * 2 + k); P.brilho('w', X, yy, 4 * P.pr * (u / 700 + .5), (.35 + .55 * pulso) * w * s); }
       /* núcleo e raio horizontal */
-      P.brilho('c', X, cy, u * .42, .3 * w); P.brilho('w', X, cy, u * .11, .6 * w * s);
+      P.brilho('c', X, cy, u * .4, .17 * w); P.brilho('w', X, cy, u * .09, .34 * w * s);
       var hg = ctx.createLinearGradient(X - u * .9, 0, X + u * .9, 0); hg.addColorStop(0, 'rgba(43,179,230,0)'); hg.addColorStop(.5, 'rgba(160,226,250,.9)'); hg.addColorStop(1, 'rgba(43,179,230,0)');
       ctx.globalAlpha = .5 * w * s; ctx.fillStyle = hg; ctx.fillRect(X - u * .9, cy - P.pr * .8, u * 1.8, P.pr * 1.6);
       /* arco de sinal da marca: um único pulso por ciclo, interpretando o que foi captado */
@@ -166,8 +166,8 @@
       for (rr = 0; rr < R2; rr++) for (cc = 0; cc < C2; cc++) {
         i = (rr * C2 + cc) * 3; g = G[rr * C2 + cc]; var og = cl(gp[i + 2] / (1 / (1 + ((rr / (R2 - 1)) - .5) * .55)), 0, 1);
         var near = rr / (R2 - 1), xx = cc / (C2 - 1), band = Math.exp(-((xx - varre) * (xx - varre)) / .006), key = (g.d > .7 ? 'w' : g.d > .35 ? 'c' : 'b');
-        var rad = (2.6 + near * 3.4 + (og > .9 ? band * 7 : 0)) * P.pr * (u / 700 + .5);
-        P.brilho(og > .9 ? (band > .3 ? 'w' : key) : key, gp[i], gp[i + 1], rad * (og < .5 ? 1.4 : 1.1), w * (og < .5 ? .5 : .55 + .45 * band) * (.55 + .45 * near));
+        var rad = (2.6 + near * 3.4 + (og > .9 ? band * 2.5 : 0)) * P.pr * (u / 700 + .5);
+        P.brilho(og > .9 ? (band > .3 ? 'w' : key) : key, gp[i], gp[i + 1], rad * (og < .5 ? 1.4 : 1.1), w * .6 * (og < .5 ? .5 : .55 + .2 * band) * (.55 + .45 * near));
       }
       /* plano de análise: faixa luminosa passando pela superfície */
       var bxm = cx + (varre - .5) * u * 1.7 * .95; ctx.globalAlpha = .1 * w * s;
@@ -215,7 +215,7 @@
         var lg = ctx.createLinearGradient(p1[0], p1[1], p2[0], p2[1]); lg.addColorStop(0, 'rgba(43,179,230,0)'); lg.addColorStop(.4, 'rgba(127,216,245,.55)'); lg.addColorStop(1, 'rgba(235,248,255,.05)');
         ctx.strokeStyle = lg; ctx.globalAlpha = w * .85; ctx.lineWidth = 2 * P.pr; ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
         ctx.globalAlpha = w * .05; ctx.lineWidth = 18 * P.pr * (u / 700 + .4); ctx.stroke();
-        var q = (t * .22 + j * .31) % 1; P.brilho('w', lerp(p1[0], p2[0], q), lerp(p1[1], p2[1], q), 11 * P.pr * (u / 700 + .5), w * .9 * sin(q * PI));
+        var q = (t * .22 + j * .31) % 1; P.brilho('w', lerp(p1[0], p2[0], q), lerp(p1[1], p2[1], q), 9 * P.pr * (u / 700 + .5), w * .55 * sin(q * PI));
       }
       for (k = 0; k < NL; k++) {
         var L = camadas[k], Y = (k - 2) * sep, ent = sm(s * 3.2 - (NL - 1 - k) * .22 + .3), Yd = Y + (1 - ent) * .5, alpha = w * (.35 + .65 * ent);
@@ -241,7 +241,7 @@
           var tr = L.tr[i], seg = tr.length - 1, qq = ((t * (.07 + (i % 5) * .02) + i * .137 + L.ph) % 1) * seg, sidx = qq | 0, fr = qq - sidx;
           if (sidx >= seg) continue;
           var A = tr[sidx], B = tr[sidx + 1], pq2 = proj3(lerp(A[0], B[0], fr) * SX, Yd, lerp(A[1], B[1], fr) * SZ, a, b);
-          P.brilho('w', pq2[0], pq2[1], 7 * P.pr * (u / 700 + .5), alpha * .85); P.brilho('c', pq2[0], pq2[1], 18 * P.pr * (u / 700 + .5), alpha * .3);
+          P.brilho('w', pq2[0], pq2[1], 6 * P.pr * (u / 700 + .5), alpha * .5); P.brilho('c', pq2[0], pq2[1], 16 * P.pr * (u / 700 + .5), alpha * .16);
         }
         /* componentes */
         for (i = 0; i < L.chips.length; i++) {
@@ -255,7 +255,7 @@
           for (i = 0; i < 28; i++) pts.push(proj3((cpx + cos(i / 28 * TAU) * rg * 1.2) * SX, Yd + .005, (cpz + sin(i / 28 * TAU) * rg) * SZ, a, b));
           ctx.beginPath(); pts.forEach(function (v, n) { if (n) ctx.lineTo(v[0], v[1]); else ctx.moveTo(v[0], v[1]); }); ctx.closePath();
           ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.lineWidth = 1.6 * P.pr; ctx.globalAlpha = alpha * .9; ctx.stroke();
-          pt = proj3(cpx * SX, Yd, cpz * SZ, a, b); P.brilho('w', pt[0], pt[1], 12 * P.pr * (u / 700 + .5), alpha * (.3 + .2 * sin(t * 2 + j + k)));
+          pt = proj3(cpx * SX, Yd, cpz * SZ, a, b); P.brilho('w', pt[0], pt[1], 10 * P.pr * (u / 700 + .5), alpha * (.18 + .12 * sin(t * 2 + j + k)));
         }
         /* camada superior: varredura de proteção */
         if (k === NL - 1) {
@@ -325,7 +325,7 @@
           ctx.strokeStyle = 'rgba(160,226,250,1)'; ctx.globalAlpha = fa * (.28 + (i % 3 === 0 ? .25 : 0)); ctx.stroke(); }
         /* alertas com sinal da marca */
         [[-.22, .02], [.12, -.1], [.28, .14]].forEach(function (al, ai) {
-          var pq3 = X(al[0], al[1]); P.brilho('w', pq3[0], pq3[1], 9 * P.pr * (u / 700 + .5), fa); P.brilho('c', pq3[0], pq3[1], 34 * P.pr * (u / 700 + .5), fa * .7);
+          var pq3 = X(al[0], al[1]); P.brilho('w', pq3[0], pq3[1], 8 * P.pr * (u / 700 + .5), fa * .6); P.brilho('c', pq3[0], pq3[1], 28 * P.pr * (u / 700 + .5), fa * .3);
           var cc2 = (t * .4 + ai * .33) % 1; ctx.beginPath(); ctx.arc(pq3[0], pq3[1], u * (.02 + cc2 * .08), -70 * PI / 180, -20 * PI / 180); ctx.strokeStyle = 'rgba(235,248,255,1)'; ctx.globalAlpha = fa * (1 - cc2); ctx.lineWidth = 1.6 * P.pr; ctx.stroke();
         });
         /* indicadores laterais */
@@ -352,7 +352,7 @@
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       var bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#031735'); bg.addColorStop(.55, '#05234B'); bg.addColorStop(1, '#0A3F85'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       var ws = pesos(pp);
-      var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, u * .95); glow.addColorStop(0, 'rgba(43,179,230,.13)'); glow.addColorStop(1, 'rgba(43,179,230,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, u * .95); glow.addColorStop(0, 'rgba(43,179,230,.08)'); glow.addColorStop(1, 'rgba(43,179,230,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
       for (var i = 0; i < 4; i++) if (ws[i] > .01) { var si = cl((pp - (i - .35)) / .85, 0, 1); cenas[i](t, ws[i], si); }
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       /* véu para legibilidade do texto */
