@@ -13,15 +13,11 @@ def arco(cx, cy, r):
 def palavras(txt, i0=0):
     return " ".join(f'<span class="mw" style="--i:{i0+i}"><span>{w}</span></span>' for i, w in enumerate(txt.split()))
 
-ONDA = "M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"
-LINHA = "M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"
-def divisor():
-    a = f'<svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="{ONDA}"/><path class="f" transform="translate(1440 0)" d="{ONDA}"/><path class="l" d="{LINHA}"/></svg>'
-    b = f'<svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="l2" transform="translate(-360 -12)" d="{LINHA}"/></svg>'
-    return '<div class="vsm-ond" aria-hidden="true">' + a + b + '</div>'
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ondas import DEFS_ONDA, divisor  # geometria compartilhada das transições
 
 sinal_lado = '<svg class="vsm-sinal" id="vsm-sinal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + "".join(f'<path d="{arco(30,170,r)}" pathLength="1" style="--a:0"/>' for r in (34, 66, 98, 130, 162)) + '<circle cx="30" cy="170" r="8"/></svg>'
-sinal_alerta = '<svg class="vsm-al-sinal" viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + "".join(f'<path style="--i:{i}" d="{arco(40,160,r)}"/>' for i, r in enumerate((30, 58, 86, 114, 142))) + '<circle cx="40" cy="160" r="8"/></svg>'
 
 g_pesq = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" style="--ox:50px;--oy:150px">' + "".join(f'<path class="ar" style="--i:{i};--ox:50px;--oy:150px" d="{arco(50,150,r)}"/>' for i, r in enumerate((34, 62, 90, 118, 146))) + '<circle class="ci" cx="50" cy="150" r="8"/></svg>'
 nos = [(40, 60), (100, 36), (160, 70), (60, 130), (130, 124), (166, 160)]
@@ -33,13 +29,13 @@ g_inov = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">' + ""
 h1 = '<h1 id="vsm-h1">Tecnologia e inteligência para resolver <b>problemas reais.</b></h1>'
 
 html = f'''<div class="vsm">
+{DEFS_ONDA}
 
 <section id="imersao" class="vsm-capa" aria-labelledby="vsm-h1">
   <div class="vsm-palco" id="vsm-palco" aria-hidden="true">
-    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="none" stroke-linecap="round"><path stroke="#7FD8F5" stroke-opacity=".35" stroke-width="1.5" d="M0 560C300 480 520 640 760 540S1160 440 1440 520"/><path stroke="#7FD8F5" stroke-opacity=".25" stroke-width="1.5" d="M0 610C320 540 560 690 800 590S1180 510 1440 570"/><path stroke="#2BB3E6" stroke-opacity=".5" stroke-width="2" d="M0 520C280 440 500 600 740 500S1140 400 1440 470"/>{"".join(f'<path stroke="#2BB3E6" stroke-opacity="{.55-i*.09:.2f}" stroke-width="{7-i}" d="{arco(980,580,r)}"/>' for i, r in enumerate((150, 250, 350, 450, 550)))}</g><circle cx="980" cy="580" r="10" fill="#2BB3E6"/></svg>
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#7FD8F5" stroke-opacity="0.10" stroke-width="1.0" d="M-40 274 L20 263 L80 260 L140 265 L200 274 L260 282 L320 286 L380 285 L440 280 L500 276 L560 275 L620 281 L680 293 L740 308 L800 323 L860 335 L920 343 L980 347 L1040 347 L1100 344 L1160 337 L1220 325 L1280 309 L1340 290 L1400 274 L1460 263"/><path stroke="#7FD8F5" stroke-opacity="0.14" stroke-width="1.1" d="M-40 307 L20 297 L80 296 L140 302 L200 312 L260 321 L320 327 L380 327 L440 324 L500 321 L560 321 L620 326 L680 337 L740 351 L800 364 L860 374 L920 380 L980 382 L1040 381 L1100 376 L1160 368 L1220 356 L1280 340 L1340 323 L1400 307 L1460 297"/><path stroke="#7FD8F5" stroke-opacity="0.17" stroke-width="1.2" d="M-40 341 L20 333 L80 333 L140 340 L200 351 L260 362 L320 369 L380 370 L440 368 L500 365 L560 365 L620 371 L680 380 L740 392 L800 403 L860 412 L920 416 L980 416 L1040 414 L1100 408 L1160 400 L1220 387 L1280 372 L1340 355 L1400 341 L1460 333"/><path stroke="#7FD8F5" stroke-opacity="0.21" stroke-width="1.4" d="M-40 377 L20 370 L80 371 L140 379 L200 391 L260 403 L320 410 L380 413 L440 412 L500 409 L560 410 L620 414 L680 423 L740 433 L800 442 L860 448 L920 451 L980 450 L1040 446 L1100 440 L1160 431 L1220 419 L1280 405 L1340 389 L1400 377 L1460 370"/><path stroke="#7FD8F5" stroke-opacity="0.24" stroke-width="1.5" d="M-40 414 L20 408 L80 411 L140 420 L200 432 L260 444 L320 453 L380 456 L440 455 L500 453 L560 453 L620 457 L680 464 L740 472 L800 479 L860 484 L920 485 L980 483 L1040 478 L1100 472 L1160 463 L1220 451 L1280 438 L1340 424 L1400 414 L1460 408"/><path stroke="#7FD8F5" stroke-opacity="0.28" stroke-width="1.6" d="M-40 451 L20 448 L80 451 L140 461 L200 474 L260 486 L320 495 L380 499 L440 498 L500 496 L560 495 L620 498 L680 503 L740 510 L800 516 L860 519 L920 518 L980 515 L1040 510 L1100 504 L1160 495 L1220 485 L1280 473 L1340 461 L1400 451 L1460 448"/><path stroke="#7FD8F5" stroke-opacity="0.31" stroke-width="1.7" d="M-40 490 L20 488 L80 493 L140 503 L200 516 L260 528 L320 537 L380 541 L440 540 L500 538 L560 537 L620 538 L680 542 L740 547 L800 551 L860 553 L920 551 L980 548 L1040 542 L1100 536 L1160 528 L1220 519 L1280 508 L1340 498 L1400 490 L1460 488"/><path stroke="#7FD8F5" stroke-opacity="0.35" stroke-width="1.8" d="M-40 530 L20 529 L80 535 L140 545 L200 558 L260 570 L320 579 L380 582 L440 581 L500 579 L560 577 L620 577 L680 580 L740 583 L800 586 L860 587 L920 584 L980 580 L1040 575 L1100 569 L1160 562 L1220 554 L1280 545 L1340 536 L1400 530 L1460 529"/><path stroke="#7FD8F5" stroke-opacity="0.38" stroke-width="2.0" d="M-40 571 L20 571 L80 577 L140 588 L200 600 L260 612 L320 620 L380 623 L440 622 L500 618 L560 616 L620 615 L680 617 L740 619 L800 621 L860 620 L920 618 L980 613 L1040 608 L1100 603 L1160 597 L1220 590 L1280 582 L1340 575 L1400 571 L1460 571"/></g></svg>
     <canvas id="vsm-ondas"></canvas>
   </div>
-  <div class="vsm-luz" aria-hidden="true"></div>
   <div class="vsm-veu" aria-hidden="true"></div>
   <div class="wrap vsm-capa-in">
     <p class="vsm-sobre">Empresa brasileira de tecnologia · Imperatriz, Maranhão</p>
@@ -83,10 +79,10 @@ html = f'''<div class="vsm">
           <p class="c3-lead">Quatro capacidades sustentam tudo o que construímos. Cada uma delas segue o mesmo princípio da marca: um sinal que sai de um ponto e se conecta ao que está ao redor.</p>
         </div>
         <ol class="c3-lista" aria-label="Capacidades da Voluen">
-          <li class="c3-p" id="c3-p1"><figure class="c3-fig"><img src="/media/cap03/pesquisa.jpg" width="1280" height="720" loading="lazy" alt="Feixe de fibras ópticas de luz convergindo para um ponto de leitura, ilustrando a escuta de sinais."></figure><div><span class="vsm-n">Pesquisa</span><h3>Escutar antes de construir.</h3><p>Estudamos o problema com quem convive com ele, antes de escrever a primeira linha de código.</p></div></li>
-          <li class="c3-p" id="c3-p2"><figure class="c3-fig"><img src="/media/cap03/conhecimento.jpg" width="1280" height="720" loading="lazy" alt="Pontos de luz dispersos que se organizam em uma superfície de dados estruturada."></figure><div><span class="vsm-n">Conhecimento</span><h3>Relato vira dado.</h3><p>Organizamos o que as pessoas sabem em informação estruturada, que pode ser medida, comparada e acompanhada.</p></div></li>
-          <li class="c3-p" id="c3-p3"><figure class="c3-fig"><img src="/media/cap03/engenharia.jpg" width="1280" height="720" loading="lazy" alt="Arquitetura digital em camadas de vidro óptico, com fluxos de informação atravessando portas de acesso controlado."></figure><div><span class="vsm-n">Engenharia</span><h3>Segurança desde o desenho.</h3><p>Plataformas pensadas com segurança e privacidade desde o início, coletando o mínimo necessário e explicando o uso.</p></div></li>
-          <li class="c3-p" id="c3-p4"><figure class="c3-fig"><img src="/media/cap03/inovacao.jpg" width="1280" height="720" loading="lazy" alt="Uma ideia que vira estrutura e depois um protótipo funcional em vidro, com mapa e alertas."></figure><div><span class="vsm-n">Inovação</span><h3>Protótipo antes de escala.</h3><p>Construímos protótipos funcionais e os validamos com pessoas reais antes de ampliar o que entregamos.</p></div></li>
+          <li class="c3-p" id="c3-p1"><figure class="c3-fig"><img src="/media/cap03/pesquisa.jpg" width="1600" height="900" loading="lazy" alt="Linhas de luz em perspectiva atravessando diferentes planos de profundidade, ilustrando observação e captação de informações."></figure><div><span class="vsm-n">Pesquisa</span><h3>Escutar antes de construir.</h3><p>Estudamos o problema com quem convive com ele, antes de escrever a primeira linha de código.</p></div></li>
+          <li class="c3-p" id="c3-p2"><figure class="c3-fig"><img src="/media/cap03/conhecimento.jpg" width="1600" height="900" loading="lazy" alt="Linhas desordenadas que se organizam progressivamente em camadas paralelas, ilustrando informação ganhando estrutura."></figure><div><span class="vsm-n">Conhecimento</span><h3>Relato vira dado.</h3><p>Organizamos o que as pessoas sabem em informação estruturada, que pode ser medida, comparada e acompanhada.</p></div></li>
+          <li class="c3-p" id="c3-p3"><figure class="c3-fig"><img src="/media/cap03/engenharia.jpg" width="1600" height="900" loading="lazy" alt="Camadas horizontais precisas, com marcas regulares e fluxos de luz coordenados, ilustrando uma arquitetura digital em camadas."></figure><div><span class="vsm-n">Engenharia</span><h3>Segurança desde o desenho.</h3><p>Plataformas pensadas com segurança e privacidade desde o início, coletando o mínimo necessário e explicando o uso.</p></div></li>
+          <li class="c3-p" id="c3-p4"><figure class="c3-fig"><img src="/media/cap03/inovacao.jpg" width="1600" height="900" loading="lazy" alt="Linhas esboçadas que se transformam em superfícies fluidas com ramificações, ilustrando a evolução de uma ideia em solução."></figure><div><span class="vsm-n">Inovação</span><h3>Protótipo antes de escala.</h3><p>Construímos protótipos funcionais e os validamos com pessoas reais antes de ampliar o que entregamos.</p></div></li>
         </ol>
         <div class="c3-rail" role="group" aria-label="Navegar pelas capacidades">
           <a class="c3-r" href="#c3-p1" style="--f:0"><i></i><b>01</b><span>Pesquisa</span></a>
@@ -111,7 +107,6 @@ html = f'''<div class="vsm">
         <p class="vsm-nota">Ainda estamos validando a solução. Não temos contratos nem resultados a divulgar.</p>
         <div class="vsm-acoes"><a class="vsm-b vsm-b1" href="/solucoes/voluen-alerta/">Ver a solução</a><a class="vsm-b vsm-b2" href="https://imperatriz.voluen.com.br/">Abrir o protótipo</a></div>
       </div>
-      {sinal_alerta}
     </div>
     <figure class="vsm-filme" id="vsm-filme">
       <div class="vsm-moldura" id="vsm-moldura"><div class="vsm-tela-v">

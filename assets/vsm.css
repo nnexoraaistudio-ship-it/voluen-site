@@ -62,12 +62,14 @@ body.vsm-home nav.aberto{background:#072B5A}
 
 /* ondas de transição entre capítulos (cor do capítulo seguinte) */
 .vsm-sec{position:relative}
-.vsm-ond{position:absolute;left:0;top:-79px;width:100%;height:80px;overflow:hidden;pointer-events:none;z-index:2}
-.vsm-ond svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:vsm-ondas 46s linear infinite}
-.vsm-ond svg+svg{animation-duration:30s;animation-direction:reverse}
-.vsm-ond path.l2{fill:none;stroke:var(--vsm-ciano);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.4}
-.vsm-ond path.f{fill:var(--vsm-fundo)}
-.vsm-ond path.l{fill:none;stroke:var(--vsm-ciano);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.8}
+.vsm-ond{position:absolute;left:0;top:-109px;width:100%;height:110px;overflow:hidden;pointer-events:none;z-index:2}
+.vsm-ond svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:vsm-ondas 70s linear infinite;will-change:transform}
+.vsm-ond .f{fill:var(--vsm-fundo)}
+.vsm-ond .l,.vsm-ond .l2,.vsm-ond .l3{fill:none;stroke:var(--vsm-ciano);vector-effect:non-scaling-stroke}
+.vsm-ond .l{stroke-width:1.5;opacity:.85}
+.vsm-ond .l2{stroke-width:1;opacity:.4}
+.vsm-ond .l3{stroke-width:1;opacity:.22}
+.vsm-defs{position:absolute;width:0;height:0;overflow:hidden}
 @keyframes vsm-ondas{to{transform:translateX(-50%)}}
 
 /* trilho de capítulos */
@@ -145,14 +147,10 @@ body.vsm-home nav.aberto{background:#072B5A}
 .vsm-obra p{max-width:26em;line-height:1.65;font-size:1.04rem}
 
 /* capítulo 4: tecnologia aplicada */
-.vsm-al-topo{display:grid;gap:var(--vsm-e4);align-items:center}
-@media(min-width:900px){.vsm-al-topo{grid-template-columns:3fr 1fr}}
-.vsm-al-sinal{width:100%;max-width:260px;justify-self:end;overflow:visible}
-.vsm-al-sinal path{fill:none;stroke:var(--vsm-luz);stroke-width:6;stroke-linecap:round;animation:vsm-pulso 4.6s var(--vsm-ease) infinite;animation-delay:calc(var(--i)*.55s);transform-origin:40px 160px}
-.vsm-al-sinal circle{fill:var(--vsm-ciano)}
+.vsm-al-topo{display:block}
 .vsm-selo{display:inline-block;margin-top:var(--vsm-e2);padding:6px 12px;border:1px solid var(--vsm-ciano);color:var(--vsm-branco);font-weight:600;font-size:13px;letter-spacing:.04em;border-radius:var(--vsm-raio)}
 .vsm-nota{margin-top:var(--vsm-e2);font-weight:600;color:var(--vsm-branco);max-width:36em}
-.vsm-filme{margin:var(--vsm-e5) 0 0;position:relative}
+.vsm-filme{margin:var(--vsm-e4) 0 0;position:relative}
 .vsm-filme::before{content:"";position:absolute;left:-6%;right:-6%;top:-14%;bottom:-14%;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(11,77,162,.85),transparent 72%);pointer-events:none}
 .vsm-moldura{position:relative;padding:1px;border-radius:var(--vsm-raio);background:var(--vsm-grad);box-shadow:0 30px 80px rgba(2,14,36,.55)}
 .vsm-tela-v{position:relative;background:#072B5A;border-radius:1px;overflow:hidden}
@@ -246,7 +244,7 @@ body.vsm-home nav.aberto{background:#072B5A}
   .vsm-acoes .vsm-b{flex:1 1 100%;justify-content:center}
   .vsm-escuro,.vsm-azul,.vsm-gelo,.vsm-branco,.vsm-grad{padding:var(--vsm-e5) 0}
   .vsm-passos li{min-height:0}
-  .vsm-ond{top:-49px;height:50px}
+  .vsm-ond{top:-69px;height:70px}
   .vsm-grande-play{width:64px;height:64px;margin:-32px 0 0 -32px}
   .vsm-grande-play::before{border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
 }
