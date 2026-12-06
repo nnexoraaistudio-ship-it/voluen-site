@@ -29,11 +29,11 @@
 <link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/site.css?v=9134ba2d" />
 <link rel="stylesheet" href="/assets/identidade.css?v=147156b7" />
-<link rel="stylesheet" href="/assets/v4.css?v=6a1c4f25" />
+<link rel="stylesheet" href="/assets/vsm.css?v=a374fa86" />
 <script src="/assets/guard.js?v=26f22cc0"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Voluen", "url": "https://voluen.com.br/", "logo": "https://voluen.com.br/logo-cor.svg", "slogan": "Tecnologia e inteligência para resolver problemas reais.", "description": "Empresa de tecnologia de Imperatriz (MA) que desenvolve software e soluções inteligentes para cidades e organizações.", "foundingLocation": {"@type": "Place", "name": "Imperatriz, Maranhão, Brasil"}, "email": "contato@voluen.com.br", "sameAs": ["https://www.instagram.com/voluen.ofc", "https://www.linkedin.com/company/voluen-solu%C3%A7oes/", "https://www.youtube.com/channel/UCa5PRmnaFDjdW0UJkDZf11Q"]}</script>
 </head>
-<body class="v4-home">
+<body class="vsm-home">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <nav id="nav" aria-label="Principal"><div class="wrap">
   <a href="/" aria-label="Voluen, página inicial"><img src="/logo-branco.svg" alt="voluen" width="110" height="28" /></a>
@@ -42,79 +42,83 @@
 </div>
 <ul class="menu-m" id="menu-m" hidden><li><a href="/sobre/">Sobre</a></li><li><a href="/solucoes/">Soluções</a></li><li><a href="/como-pensamos/">Como pensamos</a></li><li><a href="/seguranca/">Segurança</a></li><li><a href="/contato/">Fale conosco</a></li></ul></nav>
 <main id="conteudo">
-<div class="v4">
+<div class="vsm">
 
-
-<section id="imersao" class="v4-capa" aria-labelledby="v4-h1">
-  <div class="v4-palco" id="v4-palco" data-mp4-d="/media/abertura-desktop.mp4" data-webm-d="/media/abertura-desktop.webm" data-mp4-m="/media/abertura-mobile.mp4" data-webm-m="/media/abertura-mobile.webm">
-    <picture><source media="(max-width:720px)" srcset="/media/abertura-mobile-poster.jpg" /><img src="/media/abertura-desktop-poster.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async" /></picture>
+<section id="imersao" class="vsm-capa" aria-labelledby="vsm-h1">
+  <div class="vsm-palco" id="vsm-palco" aria-hidden="true">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="none" stroke-linecap="round"><path stroke="#7FD8F5" stroke-opacity=".35" stroke-width="1.5" d="M0 560C300 480 520 640 760 540S1160 440 1440 520"/><path stroke="#7FD8F5" stroke-opacity=".25" stroke-width="1.5" d="M0 610C320 540 560 690 800 590S1180 510 1440 570"/><path stroke="#2BB3E6" stroke-opacity=".5" stroke-width="2" d="M0 520C280 440 500 600 740 500S1140 400 1440 470"/><path stroke="#2BB3E6" stroke-opacity="0.55" stroke-width="7" d="M1031.3 439.0A150 150 0 0 1 1121.0 528.7"/><path stroke="#2BB3E6" stroke-opacity="0.46" stroke-width="6" d="M1065.5 345.1A250 250 0 0 1 1214.9 494.5"/><path stroke="#2BB3E6" stroke-opacity="0.37" stroke-width="5" d="M1099.7 251.1A350 350 0 0 1 1308.9 460.3"/><path stroke="#2BB3E6" stroke-opacity="0.28" stroke-width="4" d="M1133.9 157.1A450 450 0 0 1 1402.9 426.1"/><path stroke="#2BB3E6" stroke-opacity="0.19" stroke-width="3" d="M1168.1 63.2A550 550 0 0 1 1496.8 391.9"/></g><circle cx="980" cy="580" r="10" fill="#2BB3E6"/></svg>
+    <canvas id="vsm-ondas"></canvas>
   </div>
-  <div class="v4-veu" aria-hidden="true"></div>
-  <div class="wrap v4-capa-in">
-    <p class="v4-sobre">Empresa brasileira de tecnologia · Imperatriz, Maranhão</p>
-    <h1 id="v4-h1">Tecnologia e inteligência para resolver <b>problemas reais.</b></h1>
-    <p class="v4-sub">Desenvolvemos soluções tecnológicas a partir da compreensão de problemas reais, transformando conhecimento em resultados para pessoas, organizações e cidades.</p>
-    <div class="v4-acoes"><a class="v4-b v4-b1" href="/sobre/">Conheça a Voluen</a><a class="v4-b v4-b2" href="#alerta">Ver o Voluen Alerta</a></div>
+  <div class="vsm-luz" aria-hidden="true"></div>
+  <div class="vsm-veu" aria-hidden="true"></div>
+  <div class="wrap vsm-capa-in">
+    <p class="vsm-sobre">Empresa brasileira de tecnologia · Imperatriz, Maranhão</p>
+    <h1 id="vsm-h1"><span class="mw" style="--i:0"><span>Tecnologia</span></span> <span class="mw" style="--i:1"><span>e</span></span> <span class="mw" style="--i:2"><span>inteligência</span></span> <span class="mw" style="--i:3"><span>para</span></span> <span class="mw" style="--i:4"><span>resolver</span></span> <b><span class="mw" style="--i:5"><span>problemas</span></span> <span class="mw" style="--i:6"><span>reais.</span></span></b></h1>
+    <p class="vsm-sub">Desenvolvemos soluções tecnológicas a partir da compreensão de problemas reais, transformando conhecimento em resultados para pessoas, organizações e cidades.</p>
+    <div class="vsm-acoes"><a class="vsm-b vsm-b1" href="/sobre/">Conheça a Voluen</a><a class="vsm-b vsm-b2" href="#alerta">Ver o Voluen Alerta</a></div>
   </div>
-  <button type="button" class="v4-mov" id="v4-mov" aria-pressed="false"><span class="v4-mov-i" aria-hidden="true"></span><span class="v4-mov-t">Pausar movimento</span></button>
-  <a class="v4-desce" href="#proposito" aria-label="Ir para o capítulo 2, Propósito"><span></span></a>
+  <button type="button" class="vsm-mov" id="vsm-mov" aria-pressed="false"><span class="vsm-mov-i" aria-hidden="true"></span><span class="vsm-mov-t">Pausar movimento</span></button>
+  <a class="vsm-desce" href="#proposito" aria-label="Ir para o capítulo 2, Propósito"><span></span></a>
 </section>
 
-<svg class="v4-fio" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 C 200 10, 380 110, 600 60 S 1000 10, 1200 60" pathLength="1"/></svg>
-
-<section id="proposito" class="v4-claro" aria-labelledby="v4-h2-prop">
-  <div class="wrap v4-g">
-    <p class="v4-cap"><span>02</span>Propósito</p>
-    <div class="v4-col">
-      <h2 id="v4-h2-prop" class="v4-grande v4-palavras">Primeiro entendemos o problema. Depois construímos a tecnologia.</h2>
-      <div class="v4-duas">
+<section id="proposito" class="vsm-sec vsm-gelo" aria-labelledby="vsm-h2-prop">
+  <div class="vsm-ond" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="f" transform="translate(1440 0)" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="l" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="l2" transform="translate(-360 -12)" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg></div>
+  <div class="wrap vsm-g">
+    <div class="vsm-lado"><p class="vsm-cap"><span>02</span>Propósito</p><svg class="vsm-sinal" id="vsm-sinal" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M41.6 138.1A34 34 0 0 1 61.9 158.4" pathLength="1" style="--a:0"/><path d="M52.6 108.0A66 66 0 0 1 92.0 147.4" pathLength="1" style="--a:0"/><path d="M63.5 77.9A98 98 0 0 1 122.1 136.5" pathLength="1" style="--a:0"/><path d="M74.5 47.8A130 130 0 0 1 152.2 125.5" pathLength="1" style="--a:0"/><path d="M85.4 17.8A162 162 0 0 1 182.2 114.6" pathLength="1" style="--a:0"/><circle cx="30" cy="170" r="8"/></svg></div>
+    <div class="vsm-col">
+      <h2 id="vsm-h2-prop" class="vsm-grande vsm-palavras">Primeiro entendemos o problema. Depois construímos a tecnologia.</h2>
+      <div class="vsm-duas">
         <p>Em muitos casos, o que falta a uma cidade ou a uma organização não é tecnologia: é informação organizada. Quem vive o problema sabe onde ele acontece. Quem precisa decidir raramente recebe isso de forma estruturada, confiável e a tempo.</p>
         <p>A Voluen existe para fechar esse intervalo. Estudamos o problema com quem convive com ele, transformamos o que aprendemos em dados e só então desenhamos a plataforma. Tecnologia é o meio, não o ponto de partida.</p>
       </div>
-      <a class="v4-seta" href="/sobre/">Conheça nossa história e nossos princípios</a>
-      <ol class="v4-lista" aria-label="Problemas que buscamos resolver">
-        <li class="v4-rv"><span>01</span><h3>Relatos que não viram dados</h3><p>Moradores, equipes e instituições percebem os problemas todos os dias, mas o que sabem fica em conversas, mensagens e memória. Sem registro estruturado, não há como medir nem priorizar.</p></li>
-        <li class="v4-rv"><span>02</span><h3>Decisões sem visão do conjunto</h3><p>Um ponto isolado parece pequeno. Visto no mapa, ao longo do tempo, ele mostra um padrão. Falta quem organize essa visão para quem decide.</p></li>
-        <li class="v4-rv"><span>03</span><h3>Processos que não se conectam</h3><p>Quem avisa, quem confere e quem age costumam trabalhar em sistemas e rotinas separados. Conectar essas pontas reduz retrabalho e dá transparência a quem espera uma resposta.</p></li>
+      <a class="vsm-seta" href="/sobre/">Conheça nossa história e nossos princípios</a>
+      <ol class="vsm-lista" aria-label="Problemas que buscamos resolver">
+        <li class="vsm-rv"><span>01</span><h3>Relatos que não viram dados</h3><p>Moradores, equipes e instituições percebem os problemas todos os dias, mas o que sabem fica em conversas, mensagens e memória. Sem registro estruturado, não há como medir nem priorizar.</p></li>
+        <li class="vsm-rv"><span>02</span><h3>Decisões sem visão do conjunto</h3><p>Um ponto isolado parece pequeno. Visto no mapa, ao longo do tempo, ele mostra um padrão. Falta quem organize essa visão para quem decide.</p></li>
+        <li class="vsm-rv"><span>03</span><h3>Processos que não se conectam</h3><p>Quem avisa, quem confere e quem age costumam trabalhar em sistemas e rotinas separados. Conectar essas pontas reduz retrabalho e dá transparência a quem espera uma resposta.</p></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section id="engenharia" class="v4-escuro v4-eng" aria-labelledby="v4-h2-eng">
+<section id="engenharia" class="vsm-sec vsm-azul" aria-labelledby="vsm-h2-eng">
+  <div class="vsm-ond" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="f" transform="translate(1440 0)" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="l" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="l2" transform="translate(-360 -12)" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg></div>
   <div class="wrap">
-    <p class="v4-cap"><span>03</span>Inteligência e engenharia</p>
-    <h2 id="v4-h2-eng" class="v4-titulo v4-rv">Conhecimento transformado em estrutura.</h2>
-    <p class="v4-lead v4-rv">Quatro capacidades sustentam tudo o que construímos. Cada uma delas tem uma forma: estruturas feitas para serem observadas de todos os lados.</p>
-    <ul class="v4-obras">
-      <li class="v4-obra v4-rv"><div class="v4-obj" data-forma="pesquisa"><img src="/media/esc/pesquisa-00.webp" width="480" height="480" alt="" loading="lazy" decoding="async" /></div><div><span class="v4-n">Pesquisa</span><h3>Escutar antes de construir.</h3><p>Estudamos o problema com quem convive com ele, antes de escrever a primeira linha de código.</p></div></li>
-      <li class="v4-obra v4-obra-i v4-rv"><div class="v4-obj" data-forma="conhecimento"><img src="/media/esc/conhecimento-00.webp" width="480" height="480" alt="" loading="lazy" decoding="async" /></div><div><span class="v4-n">Conhecimento</span><h3>Relato vira dado.</h3><p>Organizamos o que as pessoas sabem em informação estruturada, que pode ser medida, comparada e acompanhada.</p></div></li>
-      <li class="v4-obra v4-rv"><div class="v4-obj" data-forma="engenharia"><img src="/media/esc/engenharia-00.webp" width="480" height="480" alt="" loading="lazy" decoding="async" /></div><div><span class="v4-n">Engenharia</span><h3>Segurança desde o desenho.</h3><p>Plataformas pensadas com segurança e privacidade desde o início, coletando o mínimo necessário e explicando o uso.</p></div></li>
-      <li class="v4-obra v4-obra-i v4-rv"><div class="v4-obj" data-forma="inovacao"><img src="/media/esc/inovacao-00.webp" width="480" height="480" alt="" loading="lazy" decoding="async" /></div><div><span class="v4-n">Inovação</span><h3>Protótipo antes de escala.</h3><p>Construímos protótipos funcionais e os validamos com pessoas reais antes de ampliar o que entregamos.</p></div></li>
+    <p class="vsm-cap"><span>03</span>Inteligência e engenharia</p>
+    <h2 id="vsm-h2-eng" class="vsm-titulo vsm-rv">Conhecimento transformado em estrutura.</h2>
+    <p class="vsm-lead vsm-rv">Quatro capacidades sustentam tudo o que construímos. Cada uma delas segue o mesmo princípio da marca: um sinal que sai de um ponto e se conecta ao que está ao redor.</p>
+    <ul class="vsm-obras">
+      <li class="vsm-obra vsm-rv"><div class="vsm-glifo"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" style="--ox:50px;--oy:150px"><path class="ar" style="--i:0;--ox:50px;--oy:150px" d="M61.6 118.1A34 34 0 0 1 81.9 138.4"/><path class="ar" style="--i:1;--ox:50px;--oy:150px" d="M71.2 91.7A62 62 0 0 1 108.3 128.8"/><path class="ar" style="--i:2;--ox:50px;--oy:150px" d="M80.8 65.4A90 90 0 0 1 134.6 119.2"/><path class="ar" style="--i:3;--ox:50px;--oy:150px" d="M90.4 39.1A118 118 0 0 1 160.9 109.6"/><path class="ar" style="--i:4;--ox:50px;--oy:150px" d="M99.9 12.8A146 146 0 0 1 187.2 100.1"/><circle class="ci" cx="50" cy="150" r="8"/></svg></div><div><span class="vsm-n">Pesquisa</span><h3>Escutar antes de construir.</h3><p>Estudamos o problema com quem convive com ele, antes de escrever a primeira linha de código.</p></div></li>
+      <li class="vsm-obra vsm-obra-i vsm-rv"><div class="vsm-glifo"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><line class="tr" x1="40" y1="60" x2="100" y2="36"/><line class="tr" x1="100" y1="36" x2="160" y2="70"/><line class="tr" x1="40" y1="60" x2="60" y2="130"/><line class="tr" x1="100" y1="36" x2="130" y2="124"/><line class="tr" x1="160" y1="70" x2="130" y2="124"/><line class="tr" x1="60" y1="130" x2="130" y2="124"/><line class="tr" x1="130" y1="124" x2="166" y2="160"/><line class="tr" x1="160" y1="70" x2="166" y2="160"/><path class="fl" pathLength="1" style="animation-delay:0.00s" d="M40 60L100 36"/><path class="fl" pathLength="1" style="animation-delay:-0.45s" d="M100 36L160 70"/><path class="fl" pathLength="1" style="animation-delay:-0.90s" d="M40 60L60 130"/><path class="fl" pathLength="1" style="animation-delay:-1.35s" d="M100 36L130 124"/><path class="fl" pathLength="1" style="animation-delay:-1.80s" d="M160 70L130 124"/><path class="fl" pathLength="1" style="animation-delay:-2.25s" d="M60 130L130 124"/><path class="fl" pathLength="1" style="animation-delay:-2.70s" d="M130 124L166 160"/><path class="fl" pathLength="1" style="animation-delay:-3.15s" d="M160 70L166 160"/><circle class="no" cx="40" cy="60" r="5"/><circle class="no" cx="100" cy="36" r="5"/><circle class="no" cx="160" cy="70" r="5"/><circle class="no" cx="60" cy="130" r="5"/><circle class="no" cx="130" cy="124" r="5"/><circle class="no" cx="166" cy="160" r="5"/><circle class="ci" cx="130" cy="124" r="8"/></svg></div><div><span class="vsm-n">Conhecimento</span><h3>Relato vira dado.</h3><p>Organizamos o que as pessoas sabem em informação estruturada, que pode ser medida, comparada e acompanhada.</p></div></li>
+      <li class="vsm-obra vsm-rv"><div class="vsm-glifo"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect class="pl a" style="--i:0" x="40" y="44" width="120" height="26" rx="2"/><rect class="pl a" style="--i:1" x="40" y="82" width="120" height="26" rx="2"/><rect class="pl a" style="--i:2" x="40" y="120" width="120" height="26" rx="2"/><rect class="pl a" style="--i:3" x="40" y="158" width="120" height="26" rx="2"/><path class="tr" d="M100 20V180"/><path class="fl" pathLength="1" d="M100 20V180"/><circle class="ci" cx="100" cy="100" r="7"/></svg></div><div><span class="vsm-n">Engenharia</span><h3>Segurança desde o desenho.</h3><p>Plataformas pensadas com segurança e privacidade desde o início, coletando o mínimo necessário e explicando o uso.</p></div></li>
+      <li class="vsm-obra vsm-obra-i vsm-rv"><div class="vsm-glifo"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="an" style="--i:0" cx="100" cy="100" r="30"/><circle class="an" style="--i:1" cx="100" cy="100" r="30"/><circle class="an" style="--i:2" cx="100" cy="100" r="30"/><circle class="an" style="--i:3" cx="100" cy="100" r="30"/><circle class="tr" cx="100" cy="100" r="30"/><circle class="ci" cx="100" cy="100" r="10"/></svg></div><div><span class="vsm-n">Inovação</span><h3>Protótipo antes de escala.</h3><p>Construímos protótipos funcionais e os validamos com pessoas reais antes de ampliar o que entregamos.</p></div></li>
     </ul>
   </div>
 </section>
 
-<section id="alerta" class="v4-escuro v4-alerta" aria-labelledby="v4-h2-alerta">
+<section id="alerta" class="vsm-sec vsm-escuro vsm-alerta" aria-labelledby="vsm-h2-alerta">
+  <div class="vsm-ond" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="f" transform="translate(1440 0)" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="l" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="l2" transform="translate(-360 -12)" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg></div>
   <div class="wrap">
-    <p class="v4-cap"><span>04</span>Tecnologia aplicada</p>
-    <div class="v4-al-topo">
+    <p class="vsm-cap"><span>04</span>Tecnologia aplicada</p>
+    <div class="vsm-al-topo">
       <div>
-        <h2 id="v4-h2-alerta" class="v4-titulo v4-rv">Voluen Alerta</h2>
-        <p class="v4-selo">Protótipo funcional em fase de validação</p>
-        <p class="v4-lead v4-rv">Plataforma para registrar, conferir e acompanhar problemas de alagamento e drenagem urbana. Começamos por Imperatriz, no Maranhão, porque é onde conhecemos o problema de perto.</p>
-        <p class="v4-nota">Ainda estamos validando a solução. Não temos contratos nem resultados a divulgar.</p>
-        <div class="v4-acoes"><a class="v4-b v4-b1" href="/solucoes/voluen-alerta/">Ver a solução</a><a class="v4-b v4-b2" href="https://imperatriz.voluen.com.br/">Abrir o protótipo</a></div>
+        <h2 id="vsm-h2-alerta" class="vsm-titulo vsm-rv">Voluen Alerta</h2>
+        <p class="vsm-selo">Protótipo funcional em fase de validação</p>
+        <p class="vsm-lead vsm-rv">Plataforma para registrar, conferir e acompanhar problemas de alagamento e drenagem urbana. Começamos por Imperatriz, no Maranhão, porque é onde conhecemos o problema de perto.</p>
+        <p class="vsm-nota">Ainda estamos validando a solução. Não temos contratos nem resultados a divulgar.</p>
+        <div class="vsm-acoes"><a class="vsm-b vsm-b1" href="/solucoes/voluen-alerta/">Ver a solução</a><a class="vsm-b vsm-b2" href="https://imperatriz.voluen.com.br/">Abrir o protótipo</a></div>
       </div>
-      <canvas class="v4-pulso" id="v4-pulso" width="360" height="360" aria-hidden="true"></canvas>
+      <svg class="vsm-al-sinal" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path style="--i:0" d="M50.3 131.8A30 30 0 0 1 68.2 149.7"/><path style="--i:1" d="M59.8 105.5A58 58 0 0 1 94.5 140.2"/><path style="--i:2" d="M69.4 79.2A86 86 0 0 1 120.8 130.6"/><path style="--i:3" d="M79.0 52.9A114 114 0 0 1 147.1 121.0"/><path style="--i:4" d="M88.6 26.6A142 142 0 0 1 173.4 111.4"/><circle cx="40" cy="160" r="8"/></svg>
     </div>
-    <figure class="v4-filme">
-      <video controls preload="none" playsinline poster="/media/alerta-filme-poster.jpg" width="1280" height="720" aria-describedby="v4-filme-txt">
-        <source src="/media/alerta-filme.webm" type="video/webm" /><source src="/media/alerta-filme.mp4" type="video/mp4" />
-        Seu navegador não reproduz vídeo. Leia a descrição abaixo.
-      </video>
+    <figure class="vsm-filme" id="vsm-filme">
+      <div class="vsm-moldura" id="vsm-moldura"><div class="vsm-tela-v">
+        <video controls preload="none" playsinline poster="/media/alerta-filme-poster.jpg" width="1280" height="720" aria-describedby="vsm-filme-txt">
+          <source src="/media/alerta-filme.webm" type="video/webm" /><source src="/media/alerta-filme.mp4" type="video/mp4" />
+          Seu navegador não reproduz vídeo. Leia a descrição abaixo.
+        </video>
+      </div></div>
       <figcaption>Filme de apresentação (30 segundos, com narração em português e legendas na imagem). Usa o ambiente de demonstração do Voluen Alerta, com dados fictícios. O vídeo e o som só começam quando você aperta o play.</figcaption>
-      <details class="v4-det"><summary>Descrição do filme em texto</summary><div id="v4-filme-txt">
+      <details class="vsm-det"><summary>Descrição do filme em texto</summary><div id="vsm-filme-txt">
         <p><b>0 a 8 s.</b> Uma cidade sob chuva, à noite. Em seguida, a paisagem vira uma rede digital de pontos e conexões. Texto na tela: "Sua cidade enfrenta desafios todos os dias. Mas e se a tecnologia pudesse ajudar a compreendê-los melhor?"</p>
         <p><b>8 a 10 s.</b> Revelação do celular com a tela inicial do Voluen Alerta, protótipo em fase de validação.</p>
         <p><b>10 a 16 s.</b> Registro de uma ocorrência no celular: pode ser anônimo, leva menos de 2 minutos e cada aviso ganha um protocolo.</p>
@@ -122,54 +126,58 @@
         <p><b>20 a 30 s.</b> Encerramento com a identidade visual, o slogan "Tecnologia e inteligência para resolver problemas reais.", o endereço imperatriz.voluen.com.br e o aviso "Protótipo em validação, dados demonstrativos".</p>
       </div></details>
     </figure>
-    <div class="v4-dev">
-      <figure class="v4-tela"><div class="v4-barra" aria-hidden="true"><i></i><i></i><i></i><span>imperatriz.voluen.com.br</span></div><img src="/img/alerta-vitrine-mapa.jpg" width="1915" height="1197" loading="lazy" decoding="async" alt="Tela do Voluen Alerta com o mapa de calor das ocorrências e filtros por tipo de problema" /></figure>
-      <figure class="v4-fone"><img src="/img/alerta-vitrine-celular.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Tela inicial do Voluen Alerta no celular, com o convite para registrar um problema" /></figure>
+    <div class="vsm-dev" id="vsm-dev">
+      <figure class="vsm-tela"><div class="vsm-barra" aria-hidden="true"><i></i><i></i><i></i><span>imperatriz.voluen.com.br</span></div><img src="/img/alerta-vitrine-mapa.jpg" width="1915" height="1197" loading="lazy" decoding="async" alt="Tela do Voluen Alerta com o mapa de calor das ocorrências e filtros por tipo de problema" /></figure>
+      <figure class="vsm-fone"><img src="/img/alerta-vitrine-celular.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Tela inicial do Voluen Alerta no celular, com o convite para registrar um problema" /></figure>
     </div>
-    <p class="v4-leg">Capturas ilustrativas do app, com dados de exemplo.</p>
+    <p class="vsm-leg">Capturas ilustrativas do app, com dados de exemplo.</p>
   </div>
 </section>
 
-<section id="metodologia" class="v4-escuro v4-met" aria-labelledby="v4-h2-met">
-  <div class="wrap v4-met-g">
-    <div class="v4-met-fixo">
-      <p class="v4-cap"><span>05</span>Metodologia</p>
-      <h2 id="v4-h2-met" class="v4-titulo">Do problema à evolução, em cinco movimentos.</h2>
-      <p class="v4-lead">Abordagem em validação, aplicada ao Voluen Alerta e ajustada a cada aprendizado.</p>
-      <a class="v4-seta" href="/como-pensamos/">Como pensamos, em detalhe</a>
+<section id="metodologia" class="vsm-sec vsm-branco" aria-labelledby="vsm-h2-met">
+  <div class="vsm-ond" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="f" transform="translate(1440 0)" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="l" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="l2" transform="translate(-360 -12)" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg></div>
+  <div class="wrap vsm-met-g">
+    <div class="vsm-met-fixo">
+      <p class="vsm-cap"><span>05</span>Metodologia</p>
+      <h2 id="vsm-h2-met" class="vsm-titulo">Do problema à evolução, em cinco movimentos.</h2>
+      <p class="vsm-lead">Abordagem em validação, aplicada ao Voluen Alerta e ajustada a cada aprendizado.</p>
+      <a class="vsm-seta" href="/como-pensamos/">Como pensamos, em detalhe</a>
     </div>
-    <ol class="v4-passos" id="v4-passos">
-      <li><span class="v4-pn">01</span><h3>Identificação do problema</h3><p>Começamos ouvindo quem vive a situação e delimitando o que realmente precisa ser resolvido.</p></li>
-      <li><span class="v4-pn">02</span><h3>Pesquisa e diagnóstico</h3><p>Levantamos dados, fontes oficiais e soluções existentes para entender o contexto antes de propor qualquer coisa.</p></li>
-      <li><span class="v4-pn">03</span><h3>Validação</h3><p>Testamos a hipótese com protótipos e conversas, antes de investir em escala.</p></li>
-      <li><span class="v4-pn">04</span><h3>Desenvolvimento</h3><p>Construímos em ciclos curtos, com segurança e qualidade verificadas a cada entrega.</p></li>
-      <li><span class="v4-pn">05</span><h3>Evolução</h3><p>Medimos, corrigimos e ampliamos com base no que aprendemos.</p></li>
+    <ol class="vsm-passos" id="vsm-passos">
+      <li><span class="vsm-pn">01</span><h3>Identificação do problema</h3><p>Começamos ouvindo quem vive a situação e delimitando o que realmente precisa ser resolvido.</p></li>
+      <li><span class="vsm-pn">02</span><h3>Pesquisa e diagnóstico</h3><p>Levantamos dados, fontes oficiais e soluções existentes para entender o contexto antes de propor qualquer coisa.</p></li>
+      <li><span class="vsm-pn">03</span><h3>Validação</h3><p>Testamos a hipótese com protótipos e conversas, antes de investir em escala.</p></li>
+      <li><span class="vsm-pn">04</span><h3>Desenvolvimento</h3><p>Construímos em ciclos curtos, com segurança e qualidade verificadas a cada entrega.</p></li>
+      <li><span class="vsm-pn">05</span><h3>Evolução</h3><p>Medimos, corrigimos e ampliamos com base no que aprendemos.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="confianca" class="v4-claro v4-conf" aria-labelledby="v4-h2-conf">
+<section id="confianca" class="vsm-sec vsm-gelo vsm-conf" aria-labelledby="vsm-h2-conf">
+  <div class="vsm-ond" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="f" transform="translate(1440 0)" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="l" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="l2" transform="translate(-360 -12)" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg></div>
   <div class="wrap">
-    <p class="v4-cap"><span>06</span>Confiança institucional</p>
-    <h2 id="v4-h2-conf" class="v4-titulo v4-rv">Dizer o que somos e o que ainda não somos.</h2>
-    <div class="v4-princ">
-      <div class="v4-rv"><h3>Responsabilidade</h3><p>Dizemos em que estágio estamos. Não divulgamos clientes, contratos ou resultados que não existem, e não declaramos certificações.</p></div>
-      <div class="v4-rv"><h3>Segurança</h3><p>Coletamos o mínimo necessário e explicamos o uso. <a href="/seguranca/">Veja como tratamos segurança e privacidade.</a></p></div>
-      <div class="v4-rv"><h3>Qualidade</h3><p>O site segue um padrão interno de qualidade, com verificações automatizadas de acessibilidade, desempenho e segurança antes de cada publicação.</p></div>
-      <div class="v4-rv"><h3>Governança</h3><p>Estamos estruturando as regras de decisão e de responsabilidade da empresa. O que for formalizado será publicado aqui.</p></div>
+    <p class="vsm-cap"><span>06</span>Confiança institucional</p>
+    <h2 id="vsm-h2-conf" class="vsm-titulo vsm-rv">Dizer o que somos e o que ainda não somos.</h2>
+    <div class="vsm-princ">
+      <div class="vsm-rv"><h3>Responsabilidade</h3><p>Dizemos em que estágio estamos. Não divulgamos clientes, contratos ou resultados que não existem, e não declaramos certificações.</p></div>
+      <div class="vsm-rv"><h3>Segurança</h3><p>Coletamos o mínimo necessário e explicamos o uso. <a href="/seguranca/">Veja como tratamos segurança e privacidade.</a></p></div>
+      <div class="vsm-rv"><h3>Qualidade</h3><p>O site segue um padrão interno de qualidade, com verificações automatizadas de acessibilidade, desempenho e segurança antes de cada publicação.</p></div>
+      <div class="vsm-rv"><h3>Governança</h3><p>Estamos estruturando as regras de decisão e de responsabilidade da empresa. O que for formalizado será publicado aqui.</p></div>
     </div>
   </div>
 </section>
 
-<section id="conexao" class="v4-escuro v4-fim" aria-labelledby="v4-h2-fim">
+<section id="conexao" class="vsm-sec vsm-grad vsm-fim" aria-labelledby="vsm-h2-fim">
+  <div class="vsm-ond" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="f" transform="translate(1440 0)" d="M0 80V44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44V80Z"/><path class="l" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg><svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="l2" transform="translate(-360 -12)" d="M0 44C120 6 240 6 360 44S600 82 720 44 840 6 960 44 1200 82 1320 44 1380 20 1440 44 1560 6 1680 6 1800 44 2040 82 2160 44 2280 6 2400 6 2520 44 2760 82 2880 44"/></svg></div>
+  <canvas class="vsm-fim-ondas" id="vsm-fim-ondas" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="v4-cap"><span>07</span>Conexão</p>
-    <h2 id="v4-h2-fim" class="v4-gigante">O futuro não se espera. <b>Se constrói.</b></h2>
-    <p class="v4-lead">Se você enfrenta um problema que informação organizada pode ajudar a resolver, vamos conversar. Respondemos pelo e-mail ou pelo formulário.</p>
-    <div class="v4-acoes"><a class="v4-b v4-b1" href="/contato/">Fale conosco</a><a class="v4-b v4-b2" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a></div>
+    <p class="vsm-cap"><span>07</span>Conexão</p>
+    <h2 id="vsm-h2-fim" class="vsm-gigante">O futuro não se espera. <b>Se constrói.</b></h2>
+    <p class="vsm-lead">Se você enfrenta um problema que informação organizada pode ajudar a resolver, vamos conversar. Respondemos pelo e-mail ou pelo formulário.</p>
+    <div class="vsm-acoes"><a class="vsm-b vsm-b1" href="/contato/">Fale conosco</a><a class="vsm-b vsm-b2" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a></div>
   </div>
 </section>
-<div class="v4-trilho" role="navigation" aria-label="Capítulos da página inicial"><ol>
+<div class="vsm-trilho" role="navigation" aria-label="Capítulos da página inicial"><ol>
 <li><a href="#imersao"><span>01</span>Início</a></li>
 <li><a href="#proposito"><span>02</span>Propósito</a></li>
 <li><a href="#engenharia"><span>03</span>Inteligência e engenharia</a></li>
@@ -189,6 +197,6 @@
   </div>
   <div class="fim">© 2026 Voluen. Todos os direitos reservados.</div>
 </div></footer>
-<script src="/assets/site.js?v=aff2983b" defer></script><script src="/assets/v4.js?v=2c546e88" defer></script>
+<script src="/assets/site.js?v=aff2983b" defer></script><script src="/assets/vsm.js?v=c764df27" defer></script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+7b2d39fff3d04afcf9ee707db4188804f41aa822bde4a4eb3047b8898ff6efef  media/alerta-filme.mp4
+fef6f6778703ad9a93afd1b55a8bc0fd1d5547a9125a87843ff55cfaf2b9fcab  media/alerta-filme.webm
+d18d370fc5e6204d47fb81d8edcd82d7baa23620dd7756dfd5ae89b076873783  media/alerta-filme-poster.jpg
