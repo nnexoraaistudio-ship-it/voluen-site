@@ -102,3 +102,11 @@
 @media(prefers-reduced-motion:reduce){.c7-b,.c7-b i{transition:none}}
 html[data-motion=off] .c7-b,html[data-motion=off] .c7-b i{transition:none}
 html[data-motion=off] .c7 .mw>span,html[data-motion=off] .c7 .vsm-cap,html[data-motion=off] .c7-lead,html[data-motion=off] .c7-acoes{transform:none!important;opacity:1!important;transition:none!important}
+
+/* ---------- botões da home em pílula (mesma linguagem do encerramento) e abertura no celular ---------- */
+.vsm-b{border-radius:var(--c-pill)}
+.vsm .vsm-b2::before{border-radius:inherit}
+@media(max-width:699px){
+  .vsm-capa{min-height:0}
+  .vsm-capa-in{padding-top:104px;padding-bottom:72px}
+}

@@ -129,11 +129,20 @@ def pagina(meta, corpo, scripts):
 </html>
 '''
 
+def _ondas_internas(corpo, body_cls):
+    # páginas internas: a mesma geometria compartilhada da home fecha o cabeçalho escuro sobre o corpo claro
+    if "vsm-inner" not in body_cls or '<div class="topo-interno">' not in corpo:
+        return corpo
+    import sys
+    sys.path.insert(0, str(RAIZ / "tools" / "signature"))
+    from ondas import DEFS_ONDA, divisor
+    return corpo.replace('<div class="topo-interno">', '<div class="topo-interno">' + DEFS_ONDA + divisor(), 1)
+
 def main():
     cfg = json.loads((PAGINAS / "paginas.json").read_text(encoding="utf-8"))
     sitemap = []
     for p in cfg:
-        corpo = (PAGINAS / p["corpo"]).read_text(encoding="utf-8")
+        corpo = _ondas_internas((PAGINAS / p["corpo"]).read_text(encoding="utf-8"), p.get("body", ""))
         html = pagina(p, corpo, p.get("scripts", ["site.js"]))
         destino = RAIZ / p["arquivo"]
         destino.parent.mkdir(parents=True, exist_ok=True)

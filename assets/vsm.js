@@ -126,11 +126,7 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { if (c.palco) c.palco.classList.add('ok'); o.redesenha(); } }, { rootMargin: '80px' }).observe(cv); else { vis = true; o.redesenha(); }
     pinta(2400);
   }
-  var cv1 = d.getElementById('vsm-ondas'), palco = d.getElementById('vsm-palco'), capa = d.getElementById('imersao');
-  if (cv1 && cv1.getContext) {
-    var luzAlvo = capa;
-    Ondas(cv1, { seda: true, claro: palco && palco.getAttribute('data-tema') === 'claro', n: 12, al: 1, lw: 1.6, ini: .52, arcos: true, palco: palco, alvo: capa, luz: true, foco: function (m, W, H) { return m ? { x: W * .5, y: H * .21 } : { x: W * .74, y: H * .56 }; } });
-  }
+  var palco = d.getElementById('vsm-palco'), capa = d.getElementById('imersao'); /* a abertura agora é desenhada por cap.js */
   var cv2 = d.getElementById('vsm-fim-ondas');
   if (cv2 && cv2.getContext) Ondas(cv2, { n: 6, al: .55, lw: 1.3, arcos: false, cor: '255,255,255', foco: function (m, W, H) { return { x: W * .8, y: H * .55 }; } });
 

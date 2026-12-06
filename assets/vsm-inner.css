@@ -1,11 +1,8 @@
 /* Voluen Signature Motion: páginas internas (cabeçalho com ondas e arcos de sinal da marca; corpo claro oficial). Tokens em vsm.css. */
 body.vsm-inner nav,body.vsm-inner nav.sol,body.vsm-inner nav.aberto{background:#072B5A;border-bottom:1px solid rgba(127,216,245,.2)}
 body.vsm-inner nav.aberto{background:#072B5A}
-body.vsm-inner .topo-interno{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 120% at 85% 60%,#0B4DA2 0,rgba(11,77,162,.5) 42%,transparent 72%),linear-gradient(160deg,#072B5A 30%,#0A3F85 100%);padding:150px 0 92px;border-bottom:1px solid rgba(43,179,230,.45)}
-body.vsm-inner .topo-interno::after{content:"";position:absolute;top:0;right:0;bottom:0;width:52%;background:url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460"%3E%3Cpath d="M161 307A120 120 0 0 1 233 379" stroke="%232BB3E6" stroke-opacity="0.60" stroke-width="7" fill="none" stroke-linecap="round"/%3E%3Cpath d="M188 232A200 200 0 0 1 308 352" stroke="%232BB3E6" stroke-opacity="0.50" stroke-width="6" fill="none" stroke-linecap="round"/%3E%3Cpath d="M216 157A280 280 0 0 1 383 324" stroke="%232BB3E6" stroke-opacity="0.40" stroke-width="5" fill="none" stroke-linecap="round"/%3E%3Cpath d="M243 82A360 360 0 0 1 458 297" stroke="%232BB3E6" stroke-opacity="0.30" stroke-width="4" fill="none" stroke-linecap="round"/%3E%3Cpath d="M270 7A440 440 0 0 1 533 270" stroke="%232BB3E6" stroke-opacity="0.20" stroke-width="3" fill="none" stroke-linecap="round"/%3E%3Ccircle cx="120" cy="420" r="8" fill="%232BB3E6"/%3E%3C/svg%3E") no-repeat 100% 100%/auto 120%;opacity:.9;pointer-events:none;animation:vsm-respira 7s ease-in-out infinite alternate}
-body.vsm-inner .topo-interno::before{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none"%3E%3Cpath d="M0 100C150 20 300 20 450 100S750 180 900 100 1050 20 1200 100" fill="none" stroke="%237FD8F5" stroke-opacity=".4" stroke-width="2"/%3E%3Cpath d="M0 130C150 50 300 50 450 130S750 210 900 130 1050 50 1200 130" fill="none" stroke="%232BB3E6" stroke-opacity=".5" stroke-width="2"/%3E%3C/svg%3E") repeat-x 0 50%/1200px 100%;opacity:.8;pointer-events:none;animation:vsm-fita 48s linear infinite}
-@keyframes vsm-respira{from{transform:translateX(0);opacity:.75}to{transform:translateX(-10px);opacity:1}}
-@keyframes vsm-fita{to{background-position:-1200px 50%}}
+body.vsm-inner .topo-interno{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 120% at 85% 60%,#0B4DA2 0,rgba(11,77,162,.5) 42%,transparent 72%),linear-gradient(160deg,#072B5A 30%,#0A3F85 100%);padding:150px 0 120px}
+body.vsm-inner .topo-interno .vsm-ond{--vsm-fundo:#F3F6FA;top:auto;bottom:-1px;z-index:1}
 body.vsm-inner .topo-interno .wrap{position:relative;z-index:2}
 body.vsm-inner .topo-interno h1{font-size:clamp(2rem,4.6vw,3.6rem);max-width:17em;letter-spacing:-.02em}
 body.vsm-inner .topo-interno .sub{max-width:36em}
@@ -13,6 +10,6 @@ body.vsm-inner .escuro{background:#072B5A;color:var(--vsm-gelo)}
 body.vsm-inner .cta{background:var(--vsm-grad);border-top:1px solid rgba(43,179,230,.5)}
 body.vsm-inner footer{background:#072B5A;border-top:1px solid rgba(127,216,245,.2)}
 body.vsm-inner{--mineral:#F3F6FA;background:#F3F6FA}
-@media(max-width:720px){body.vsm-inner .topo-interno{padding:120px 0 64px}body.vsm-inner .topo-interno::after{width:80%;opacity:.45}}
-@media(prefers-reduced-motion:reduce){body.vsm-inner .topo-interno::after,body.vsm-inner .topo-interno::before{animation:none}}
+
+@media(max-width:720px){body.vsm-inner .topo-interno{padding:120px 0 84px}}
 body.vsm-inner main a{overflow-wrap:anywhere}
