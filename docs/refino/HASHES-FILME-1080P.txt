@@ -1,0 +1,4 @@
+# Depois da troca para 1080p (06/12)
+d34e87a72e775549a561be2e2b90f0f45f89cf414593c9a8862d6982c93d9841  media/alerta-filme.mp4
+425c256cad63b9f74c23ecee28ff07e389f7813bff6ec75692a4a950eac0adca  media/alerta-filme.webm
+63f31c3bc897cc1ee26e696f91404f93b76fe2a9742d0a3d9023087dac02f14f  media/alerta-filme-poster.jpg

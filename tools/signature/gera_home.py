@@ -110,7 +110,7 @@ html = f'''<div class="vsm">
     </div>
     <figure class="vsm-filme" id="vsm-filme">
       <div class="vsm-moldura" id="vsm-moldura"><div class="vsm-tela-v">
-        <video controls preload="none" playsinline poster="/media/alerta-filme-poster.jpg" width="1280" height="720" aria-describedby="vsm-filme-txt">
+        <video controls preload="none" playsinline poster="/media/alerta-filme-poster.jpg" width="1920" height="1080" aria-describedby="vsm-filme-txt">
           <source src="/media/alerta-filme.webm" type="video/webm" /><source src="/media/alerta-filme.mp4" type="video/mp4" />
           Seu navegador não reproduz vídeo. Leia a descrição abaixo.
         </video>
