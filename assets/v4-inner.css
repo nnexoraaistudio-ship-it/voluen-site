@@ -1,0 +1,20 @@
+/* Voluen 4.0: direção escura aplicada às páginas internas (cabeçalho cinematográfico e fundos). Usa os tokens de v4.css. */
+body.v4-inner nav,body.v4-inner nav.sol,body.v4-inner nav.aberto{background:rgba(5,8,16,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(127,216,245,.16)}
+body.v4-inner nav.aberto{background:rgba(5,8,16,.97)}
+body.v4-inner .topo-interno{position:relative;overflow:hidden;background:var(--v4-vazio);background-image:none;padding:150px 0 92px;border-bottom:1px solid rgba(43,179,230,.45)}
+body.v4-inner .topo-interno::after{content:"";position:absolute;top:0;right:0;bottom:0;width:46%;background:var(--v4-obra) no-repeat 60% 50%/contain;opacity:.95;pointer-events:none}
+body.v4-inner .topo-interno::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#050810 0,rgba(5,8,16,.92) 48%,rgba(5,8,16,.25) 100%);pointer-events:none}
+body.v4-inner .topo-interno .wrap{position:relative;z-index:2}
+body.v4-inner .topo-interno h1{font-size:clamp(2rem,4.6vw,3.6rem);max-width:17em;letter-spacing:-.02em}
+body.v4-inner .topo-interno .sub{max-width:36em}
+body.v4-inner .escuro{background:var(--v4-vazio);color:var(--v4-gelo)}
+body.v4-inner .cta{background:var(--v4-vazio);background-image:none;border-top:1px solid rgba(43,179,230,.5)}
+body.v4-inner footer{background:var(--v4-vazio);border-top:1px solid rgba(127,216,245,.2)}
+.v4-s-pesquisa{--v4-obra:url(/media/esc/pesquisa-06.webp)}
+.v4-s-conhecimento{--v4-obra:url(/media/esc/conhecimento-06.webp)}
+.v4-s-engenharia{--v4-obra:url(/media/esc/engenharia-06.webp)}
+.v4-s-inovacao{--v4-obra:url(/media/esc/inovacao-06.webp)}
+@media(max-width:720px){body.v4-inner .topo-interno{padding:120px 0 64px}body.v4-inner .topo-interno::after{width:70%;opacity:.5;background-position:100% 50%}body.v4-inner .topo-interno::before{background:linear-gradient(90deg,#050810 0,rgba(5,8,16,.85) 70%,rgba(5,8,16,.5) 100%)}}
+
+/* corpo claro alinhado à paleta oficial (Gelo) */
+body.v4-inner{--mineral:#F3F6FA;background:#F3F6FA}

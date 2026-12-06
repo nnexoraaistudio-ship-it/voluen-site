@@ -14,7 +14,7 @@ OG = SITE + "/og-voluen-v2.jpg"
 DATA = "2026-11-30"
 
 CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
-       "img-src 'self' data:; font-src 'self'; connect-src https://servicodados.ibge.gov.br; "
+       "img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src https://servicodados.ibge.gov.br; "
        "object-src 'none'; base-uri 'none'; form-action https://wa.me; upgrade-insecure-requests")
 
 REDES = [
@@ -80,6 +80,8 @@ def ver(nome):
 def pagina(meta, corpo, scripts):
     url = SITE + meta["url"]
     sc = "".join(f'<script src="/assets/{s}?v={ver(s)}" defer></script>' for s in scripts)
+    extra_css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in meta.get("css", []))
+    body_cls = f' class="{meta["body"]}"' if meta.get("body") else ""
     org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -112,10 +114,10 @@ def pagina(meta, corpo, scripts):
 <link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/site.css?v={ver('site.css')}" />
 <link rel="stylesheet" href="/assets/identidade.css?v={ver('identidade.css')}" />
-<script src="/assets/guard.js?v={ver('guard.js')}"></script>
+{extra_css}<script src="/assets/guard.js?v={ver('guard.js')}"></script>
 {org}
 </head>
-<body>
+<body{body_cls}>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {nav_html(meta["url"])}
 <main id="conteudo">

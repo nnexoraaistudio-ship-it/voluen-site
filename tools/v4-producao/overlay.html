@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:Outfit;font-weight:700;src:url(file:///home/user/voluen-site/fontes/Outfit_700Bold.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///home/user/voluen-site/fontes/Inter_400Regular.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///home/user/voluen-site/fontes/Inter_600SemiBold.woff2)}
+*{box-sizing:border-box;margin:0}html,body{width:1280px;height:720px;overflow:hidden;background:transparent;color:#F3F6FA;font-family:Inter}
+.sc{position:absolute;inset:0;opacity:0}
+.tit{font:700 84px/1 Outfit;letter-spacing:-.025em;color:#fff}.sub{font:600 22px Inter;color:#7FD8F5;letter-spacing:.04em}
+.cap{position:absolute;left:56px;bottom:64px;max-width:360px;padding:20px 24px;background:rgba(3,6,15,.78);border-left:2px solid #2BB3E6}
+.cap .n{font:600 13px Inter;letter-spacing:.2em;text-transform:uppercase;color:#7FD8F5;margin-bottom:12px}
+.cap h2{font:700 36px/1.08 Outfit;color:#fff;letter-spacing:-.02em}.cap p{font:400 19px/1.5 Inter;margin-top:12px}
+.lin{position:absolute;left:84px;font:700 62px/1.1 Outfit;color:#fff;letter-spacing:-.02em}.lin b{color:#2BB3E6}
+.badge{position:absolute;right:40px;top:34px;font:600 13px Inter;letter-spacing:.06em;color:#fff;border:1px solid rgba(127,216,245,.6);padding:8px 14px;background:rgba(3,6,15,.7);opacity:0}
+</style>
+<div class=sc id=s1 style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding-left:84px"><div class=tit>Voluen Alerta</div><div class=sub>Protótipo funcional em fase de validação</div></div>
+<div class=sc id=s2><div class=lin style="top:150px" id=l1>Bueiro entupido.</div><div class=lin style="top:236px" id=l2>Rua alagada.</div><div class=lin style="top:322px" id=l3>Riacho transbordando.</div>
+<div class=lin style="top:450px;font-size:32px;font-weight:600;max-width:720px;line-height:1.3" id=l4>A informação se perde em conversas e mensagens. <b>O mapa não enxerga.</b></div></div>
+<div class=sc id=s3><div class=cap><div class=n>Registro de ocorrências</div><h2>Registrar um problema em poucos passos.</h2><p>Cinco passos rápidos. Nenhum dado pessoal é obrigatório.</p></div></div>
+<div class=sc id=s4><div class=cap><div class=n>Mapa de ocorrências</div><h2>Onde estão os problemas.</h2><p>Pontos e mapa de calor, com filtros por tipo de problema e situação.</p></div></div>
+<div class=sc id=s5><div class=cap><div class=n>Acompanhamento</div><h2>Cada aviso tem protocolo e situação.</h2><p>O caso pode ser acompanhado, como em “Recebida”.</p></div></div>
+<div class=sc id=s6 style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;padding-left:84px"><img src="file:///home/user/voluen-site/logo-branco.svg" width=300><div class=tit style="font-size:54px">Voluen Alerta</div><div class=sub style="font-size:26px;color:#fff">imperatriz.voluen.com.br</div><div class=sub style="font-size:17px">Protótipo em validação · todos os dados mostrados são fictícios</div></div>
+<div class=badge id=bd>Ambiente de demonstração · dados fictícios</div>
+<script>
+const $=id=>document.getElementById(id),ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const T=[[0,5],[5,12],[12,21],[21,31],[31,39],[39,45]];
+const op=(t,a,b)=>ease((t-a)/0.6)*(1-ease((t-(b-0.6))/0.6));
+window.render=t=>{T.forEach((r,i)=>{$('s'+(i+1)).style.opacity=op(t,r[0]+(i&&i<5?0.3:0),r[1])});
+ $('s1').firstChild.style.transform=`translateY(${(1-ease((t-0.2)/1.4))*24}px)`;
+ [['l1',5.9],['l2',7.1],['l3',8.3],['l4',10]].forEach(([id,at])=>{const e=ease((t-at)/0.7);$(id).style.opacity=e;$(id).style.transform=`translateY(${(1-e)*20}px)`});
+ $('bd').style.opacity=(t>12&&t<39)?ease((t-12.6)/0.6)*(1-ease((t-38.4)/0.6)):0};
+document.fonts.ready.then(()=>window.pronto=true);
+</script>
