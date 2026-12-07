@@ -1,0 +1,133 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo · Engenharia — minimalismo cinematográfico (rascunho)</title>
+<style>
+@font-face{font-family:Outfit;font-weight:600;src:url(/fontes/Outfit_600SemiBold.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:700;src:url(/fontes/Outfit_700Bold.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(/fontes/Inter_400Regular.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(/fontes/Inter_600SemiBold.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{background:#031A38;color:#F3F6FA;font-family:Inter,system-ui,sans-serif}
+.cap{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:4vw;padding:12vh 6vw;background:radial-gradient(120% 90% at 78% 40%,#0A3A78 0%,#072B5A 38%,#031A38 100%)}
+.tx .ey{font:600 12px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:#2BB3E6}
+.tx h2{font:700 clamp(34px,4.2vw,64px)/1.04 Outfit;margin:22px 0 14px;letter-spacing:-.01em}
+.tx .sub{font:400 15px/1.6 Inter;color:rgba(243,246,250,.62);max-width:30em;margin-bottom:46px}
+.tx h3{font:600 clamp(22px,2vw,28px)/1.2 Outfit;margin-bottom:12px}
+.tx p.d{font:400 16px/1.65 Inter;color:rgba(243,246,250,.82);max-width:30em}
+.cena{position:relative;aspect-ratio:16/10;width:100%}
+.cena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:820px){.cap{grid-template-columns:1fr;padding:9vh 6vw;gap:32px}.cena{aspect-ratio:1/1.05;order:2}.tx{order:1}.tx .sub{margin-bottom:30px}}
+</style></head><body>
+<section class="cap" id="engenharia">
+ <div class="tx"><span class="ey">03 · Inteligência e engenharia</span>
+  <h2>Do conhecimento à transformação.</h2>
+  <p class="sub">Quatro capacidades sustentam tudo o que construímos. Cada uma segue o mesmo princípio da marca: um sinal que sai de um ponto e se conecta ao que está ao redor.</p>
+  <h3>Segurança desde o desenho.</h3>
+  <p class="d">Plataformas pensadas com segurança e privacidade desde o início, coletando o mínimo necessário e explicando o uso.</p></div>
+ <div class="cena" role="img" aria-label="Uma frase legível é percorrida por um feixe de luz e se transforma em caracteres codificados, protegidos por um painel de vidro fosco. Representação conceitual."><canvas id="cv"></canvas></div>
+</section>
+<script>
+(function(){
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),tl=document.createElement('canvas'),tx=tl.getContext('2d');
+var W,H,pr,CICLO=11.6,MONO='ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace';
+var HEX='0123456789ABCDEF',FRASE=['relato do','morador'],lines,fs,info=null;
+var temFiltro='filter' in cx;
+function cl(v,a,b){return v<a?a:v>b?b:v}
+function ss(v){v=cl(v,0,1);return v*v*(3-2*v)}
+function eio(v){v=cl(v,0,1);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2}
+function rnd(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function fit(){
+ var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+ pr=Math.min(devicePixelRatio||1,2,Math.sqrt(2300000/(W*H)));
+ cv.width=tl.width=Math.round(W*pr);cv.height=tl.height=Math.round(H*pr);
+ var narrow=W<560;
+ lines=narrow?FRASE.slice():[FRASE.join(' ')];
+ fs=narrow?W*.17:W*.078; // tamanho da fonte
+ cx.font=tx.font='700 '+fs+'px Outfit';
+ // posiciona cada caractere
+ var lh=fs*1.12,total=lh*lines.length,y0=H/2-total/2+lh*.78; info=[];
+ var x0=1e9,x1=-1e9,id=0;
+ lines.forEach(function(L,li){
+  var w=cx.measureText(L).width,x=W/2-w/2,y=y0+li*lh;
+  for(var i=0;i<L.length;i++){var ch=L[i],cw=cx.measureText(ch).width;
+   info.push({ch:ch,x:x,w:cw,cx:x+cw/2,y:y,id:id++,sp:ch===' '});x+=cw;}
+  x0=Math.min(x0,W/2-w/2);x1=Math.max(x1,W/2+w/2);
+ });
+ info.x0=x0;info.x1=x1;info.y0=y0-fs*.9;info.y1=y0+(lines.length-1)*lh+fs*.34;
+}
+function glifo(c,t,amt){ // glifo codificado
+ var base=Math.floor(t*(amt<.999?14:.5)+c.id*7.3);
+ return HEX[Math.floor(rnd(base+c.id*31)*16)];
+}
+function quadro(t){
+ var u=((t%CICLO)+CICLO)%CICLO;
+ // fases: 0-2 legível | 2-5.2 feixe | 5.2-6.8 painel | 6.8-9.4 retém | 9.4-11 dissolve
+ var p=ss((u-2)/3.2),bx=info.x0-fs*.5+p*(info.x1-info.x0+fs),volta=0,gA=ss(u/.8)*(1-ss((u-10.5)/.9));
+ var painel=ss((u-5)/1.8);
+ cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+ // camada de texto
+ tx.setTransform(pr,0,0,pr,0,0);tx.clearRect(0,0,W,H);tx.textBaseline='alphabetic';tx.textAlign='left';
+ info.forEach(function(c){
+  if(c.sp)return;
+  var amt=ss((bx-c.cx+fs*.22)/(fs*.44)); if(u<2)amt=0;
+  var zona=amt>.02&&amt<.98;
+  if(amt<.98){
+   tx.font='700 '+fs+'px Outfit';tx.fillStyle='rgba(243,246,250,'+(1-amt)+')';
+   tx.fillText(c.ch,c.x,c.y);
+  }
+  if(amt>.02){
+   var g=glifo(c,t,zona?0:1);
+   tx.font='600 '+(fs*.78)+'px '+MONO;tx.textAlign='center';
+   tx.fillStyle=zona?'rgba(190,240,255,'+amt+')':'rgba(43,179,230,'+(.78*amt)+')';
+   tx.fillText(g,c.cx,c.y-fs*.06);tx.textAlign='left';
+  }
+ });
+ // fundo de luz suave atrás da frase
+ var gl=cx.createRadialGradient(W/2*pr,H/2*pr,0,W/2*pr,H/2*pr,H*.5*pr);
+ gl.addColorStop(0,'rgba(43,179,230,'+(.10+.05*p)+')');gl.addColorStop(1,'rgba(43,179,230,0)');
+ cx.fillStyle=gl;cx.fillRect(0,0,cv.width,cv.height);
+ // texto nítido
+ cx.globalAlpha=gA;cx.drawImage(tl,0,0);cx.globalAlpha=1;
+ // feixe de luz
+ if(u>1.6&&u<9.6){
+  var ba=ss((u-1.6)/.6)*(1-ss((u-5.6)/1.2))*gA;
+  if(ba>.01){var gx=bx*pr,gy0=info.y0-fs*.5,gy1=info.y1+fs*.5;
+   var wv=fs*1.1*pr,hv=(gy1-gy0)*.75*pr;cx.save();cx.translate(gx,(gy0+gy1)/2*pr);cx.scale(1,hv/wv);
+   var lg=cx.createRadialGradient(0,0,0,0,0,wv);lg.addColorStop(0,'rgba(190,240,255,'+(.30*ba)+')');lg.addColorStop(1,'rgba(43,179,230,0)');
+   cx.fillStyle=lg;cx.fillRect(-wv,-wv,wv*2,wv*2);cx.restore();
+   var cg=cx.createLinearGradient(0,gy0*pr,0,gy1*pr);
+   cg.addColorStop(0,'rgba(255,255,255,0)');cg.addColorStop(.5,'rgba(255,255,255,'+.95*ba+')');cg.addColorStop(1,'rgba(255,255,255,0)');
+   cx.fillStyle=cg;cx.fillRect(gx-1*pr,gy0*pr,2*pr,(gy1-gy0)*pr);}
+ }
+ // painel de vidro fosco sobre o texto codificado
+ if(painel>.01){
+  var pad=fs*.8,px=info.x0-pad,pw=info.x1-info.x0+pad*2,py=info.y0-pad*.55+(1-painel)*fs*.35,ph=info.y1-info.y0+pad*1.1,rd=Math.min(fs*.5,ph/2);
+  cx.save();cx.globalAlpha=painel*gA;cx.beginPath();
+  cx.roundRect?cx.roundRect(px*pr,py*pr,pw*pr,ph*pr,rd*pr):cx.rect(px*pr,py*pr,pw*pr,ph*pr);
+  cx.clip();
+  if(temFiltro){cx.filter='blur('+(fs*.075*pr)+'px)';cx.drawImage(tl,0,0);cx.filter='none';}
+  var fg=cx.createLinearGradient(0,py*pr,0,(py+ph)*pr);
+  fg.addColorStop(0,'rgba(120,190,255,.20)');fg.addColorStop(1,'rgba(10,40,90,.34)');
+  cx.fillStyle=fg;cx.fillRect(px*pr,py*pr,pw*pr,ph*pr);
+  // brilho que atravessa o vidro
+  var sw=((u-5)/4.4)%1.5,sx=px+(pw+fs*2)*sw-fs;
+  var sg=cx.createLinearGradient((sx-fs)*pr,0,(sx+fs)*pr,0);
+  sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.10)');sg.addColorStop(1,'rgba(255,255,255,0)');
+  cx.fillStyle=sg;cx.fillRect(px*pr,py*pr,pw*pr,ph*pr);
+  cx.restore();
+  // borda de luz
+  cx.save();cx.globalAlpha=painel*gA;
+  var bg=cx.createLinearGradient(px*pr,py*pr,(px+pw)*pr,(py+ph)*pr);
+  bg.addColorStop(0,'rgba(190,240,255,.75)');bg.addColorStop(.45,'rgba(43,179,230,.16)');bg.addColorStop(1,'rgba(190,240,255,.5)');
+  cx.strokeStyle=bg;cx.lineWidth=1.4*pr;cx.beginPath();
+  cx.roundRect?cx.roundRect(px*pr,py*pr,pw*pr,ph*pr,rd*pr):cx.rect(px*pr,py*pr,pw*pr,ph*pr);cx.stroke();cx.restore();
+ }
+}
+var t0=0,vis=true,reduz=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off';
+var cong=false;window.demoT=function(t){cong=true;quadro(t)};
+function loop(n){if(vis&&!reduz&&!cong)quadro((n-t0)/1000);requestAnimationFrame(loop)}
+function ini(){fit();if(reduz)quadro(7.6);}
+new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+addEventListener('resize',function(){fit();if(reduz)quadro(7.6)});
+document.fonts.load('700 40px Outfit').then(function(){return document.fonts.load('600 20px Outfit')}).then(function(){ini();t0=performance.now();requestAnimationFrame(loop)});
+})();
+</script></body></html>

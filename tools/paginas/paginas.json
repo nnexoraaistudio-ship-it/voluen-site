@@ -9,7 +9,8 @@
   "scripts": [
    "site.js",
    "vsm.js",
-   "cap.js"
+   "cap.js",
+   "cenas.js"
   ],
   "css": [
    "vsm.css",
