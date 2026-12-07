@@ -10,11 +10,12 @@
    "site.js",
    "vsm.js",
    "cap.js",
-   "cenas.js"
+   "cap03.js"
   ],
   "css": [
    "vsm.css",
-   "cap.css"
+   "cap.css",
+   "cap03.css"
   ],
   "body": "vsm-home"
  },
