@@ -21,6 +21,7 @@
 /* ---------- capítulo 07 ---------- */
 .c7.vsm-sec{position:relative;min-height:min(100vh,980px);min-height:min(100svh,980px);display:flex;align-items:center;padding:clamp(96px,13vw,170px) 0 clamp(110px,15vw,190px);background:#072B5A;color:var(--vsm-branco);overflow:hidden}
 .c7-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c7-cv+.c7-grao,.c7-grao{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
 .c7::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(90px,14vw,170px);background:linear-gradient(180deg,rgba(7,43,90,0),#072B5A);pointer-events:none}
 .c7-in{position:relative;z-index:2;width:100%}
 .c7 .vsm-cap{color:var(--vsm-luz)}

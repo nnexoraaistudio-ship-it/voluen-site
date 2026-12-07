@@ -52,29 +52,31 @@
   function Palco(cv, opc) {
     var ctx = cv.getContext('2d'), W = 0, H = 0, pr = 1, mob = false;
     var b1 = d.createElement('canvas'), b2 = d.createElement('canvas'), x1 = b1.getContext('2d'), x2 = b2.getContext('2d');
-    var o = { ctx: ctx, W: 0, H: 0, mob: false, pr: 1, esc: 1, ema: 16, n: 0 };
+    var o = { ctx: ctx, W: 0, H: 0, mob: false, pr: 1, esc: 1, ema: 16, n: 0, orc: 0 };
     /* qualidade adaptativa: se o aparelho não sustenta o quadro, reduz a resolução interna (nunca abaixo de 78%) */
     o.adapta = function (dtms) { o.ema += (dtms - o.ema) * .08; if (++o.n > 40 && o.ema > 31 && o.esc > .7) { o.esc = max(.7, o.esc * .92); o.n = 0; o.ema = 18; o.dim(); } };
     o.dim = function () {
       var r = cv.parentNode.getBoundingClientRect();
-      pr = min(devicePixelRatio || 1, fraco ? 1.75 : 2, Math.sqrt(2300000 / max(1, r.width * r.height))) * o.esc;
+      pr = min(devicePixelRatio || 1, fraco ? 1.75 : 2, Math.sqrt((o.orc || 2300000) / max(1, r.width * r.height))) * o.esc;
       W = max(2, Math.round(r.width * pr)); H = max(2, Math.round(r.height * pr));
       cv.width = W; cv.height = H; b1.width = max(2, W / 5 | 0); b1.height = max(2, H / 5 | 0); b2.width = max(2, W / 16 | 0); b2.height = max(2, H / 16 | 0);
       o.W = W; o.H = H; o.pr = pr; o.mob = r.width < 700;
     };
-    o.bloom = function (a1, a2) {
+    o.bloom = function (a1, a2, reusa) {
+      if (!reusa) {
       x1.imageSmoothingEnabled = x2.imageSmoothingEnabled = true; x1.imageSmoothingQuality = x2.imageSmoothingQuality = 'high';
       x1.clearRect(0, 0, b1.width, b1.height); x1.drawImage(cv, 0, 0, b1.width, b1.height);
       x2.clearRect(0, 0, b2.width, b2.height); x2.drawImage(b1, 0, 0, b2.width, b2.height);
+      }
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.globalAlpha = a1; ctx.drawImage(b1, 0, 0, W, H); ctx.globalAlpha = a2; ctx.drawImage(b2, 0, 0, W, H); ctx.restore();
     };
-    o.fim = function (t, vig) {
+    o.fim = function (t, vig, semGrao) {
       ctx.save();
       var g = ctx.createRadialGradient(W / 2, H / 2, min(W, H) * .35, W / 2, H / 2, max(W, H) * .78);
       g.addColorStop(0, 'rgba(4,22,52,0)'); g.addColorStop(1, 'rgba(4,22,52,' + (vig || .55) + ')'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .07;
-      var ox = (t * 37 % 200) | 0, oy = (t * 53 % 200) | 0; ctx.translate(-ox, -oy); ctx.fillStyle = ctx.createPattern(grao, 'repeat'); ctx.fillRect(0, 0, W + 200, H + 200);
+      if (!semGrao) { ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .07;
+      var ox = (t * 37 % 200) | 0, oy = (t * 53 % 200) | 0; ctx.translate(-ox, -oy); ctx.fillStyle = ctx.createPattern(grao, 'repeat'); ctx.fillRect(0, 0, W + 200, H + 200); }
       ctx.restore();
     };
     o.brilho = function (k, x, y, r, a) { ctx.globalAlpha = a * .5; ctx.drawImage(SP[k], x - r, y - r, r * 2, r * 2); };
@@ -89,7 +91,7 @@
      ===================================================================== */
   var fim = d.getElementById('conexao'), cvf = d.getElementById('c7-cv'), c7 = null;
   if (fim && cvf && cvf.getContext) c7 = (function () {
-    var P = Palco(cvf), ctx = P.ctx, vis = false, raf = 0, vivo = true, ult = 0, t0 = performance.now(), prog = 0, ponteiro = { x: .72, y: .5, ax: .72, ay: .5 };
+    var P = Palco(cvf), ctx = P.ctx, nq = 0, vis = false, raf = 0, vivo = true, ult = 0, t0 = performance.now(), prog = 0, ponteiro = { x: .72, y: .5, ax: .72, ay: .5 };
     var NB = fraco ? 9 : 14, r7 = rng(77), ondas = [], fl = [];
     for (var k = 0; k < NB; k++) ondas.push({ y: .42 + k * .042, a: .05 + k * .008, f: 1.2 + k * .17, ph: r7() * TAU, v: .08 + k * .012 });
     for (k = 0; k < (fraco ? 18 : 34); k++) fl.push({ w: r7() * (NB - 1) | 0, q: r7(), v: .03 + r7() * .06 });
@@ -102,7 +104,7 @@
       var gl = ctx.createRadialGradient(lx, ly, 0, lx, ly, max(W, H) * .6); gl.addColorStop(0, 'rgba(43,179,230,.34)'); gl.addColorStop(.35, 'rgba(26,127,203,.12)'); gl.addColorStop(1, 'rgba(11,77,162,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
       var par = -pg * .06;
       ctx.globalCompositeOperation = 'lighter';
-      var N = fraco ? 70 : 120, pts = [];
+      var N = fraco ? 60 : 90, pts = [];
       for (k = 0; k < NB; k++) {
         var o = ondas[k], ys = []; ctx.beginPath();
         for (i = 0; i <= N; i++) { xn = i / N; var y = y_(o, xn, t, W, H, par); ys.push(y); if (i) ctx.lineTo(xn * W, y); else ctx.moveTo(0, y); }
@@ -123,7 +125,7 @@
       var fb = ctx.createLinearGradient(0, H * .62, 0, H); fb.addColorStop(0, 'rgba(7,43,90,0)'); fb.addColorStop(1, 'rgba(7,43,90,1)'); ctx.fillStyle = fb; ctx.fillRect(0, H * .62, W, H * .38);
       /* véu de legibilidade à esquerda */
       var vg = ctx.createLinearGradient(0, 0, W, 0); vg.addColorStop(0, mob ? 'rgba(6,31,68,.55)' : 'rgba(6,31,68,.78)'); vg.addColorStop(.55, mob ? 'rgba(6,31,68,.4)' : 'rgba(6,31,68,.3)'); vg.addColorStop(1, 'rgba(6,31,68,0)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-      P.bloom(.18, .16); P.fim(t, .45);
+      P.bloom(.18, .16, (nq++ & 1) === 1); P.fim(t, .45, true);
     }
     function pg() { var r = fim.getBoundingClientRect(), H = innerHeight; return cl((H - r.top) / (H + r.height), 0, 1); }
     function laco(now) { raf = 0; if (!vivo || !vis) return; P.adapta(min(60, now - (ult || now - 16))); ult = now; ponteiro.ax += (ponteiro.x - ponteiro.ax) * .05; ponteiro.ay += (ponteiro.y - ponteiro.ay) * .05; quadro((now - t0) / 1000, pg()); raf = requestAnimationFrame(fraco ? function (n) { setTimeout(function () { laco(n); }, 33); } : laco); }
@@ -132,7 +134,7 @@
       ativa: function (v) { vivo = v; if (!v) { if (raf) cancelAnimationFrame(raf); raf = 0; P.dim(); quadro(7, .5); } else o.liga(); },
       quadro: function (t, g) { P.dim(); quadro(t, g == null ? .5 : g); }
     };
-    P.dim();
+    P.orc = 1300000; P.dim();
     if ('ResizeObserver' in window) new ResizeObserver(function () { P.dim(); quadro((performance.now() - t0) / 1000, pg()); }).observe(cvf.parentNode);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { if (!vivo) o.ativa(false); else o.liga(); } }, { rootMargin: '60px' }).observe(fim); else vis = true;
     fim.addEventListener('pointermove', function (e) { var r = fim.getBoundingClientRect(); ponteiro.x = cl((e.clientX - r.left) / r.width, .1, .95); ponteiro.y = cl((e.clientY - r.top) / r.height, .2, .9); }, { passive: true });
@@ -142,49 +144,24 @@
 
 
   /* =====================================================================
-     CAPÍTULO 01: abertura (ondas institucionais em três planos, sem núcleo luminoso)
+     CAPÍTULO 01: abertura. As linhas são um vídeo em loop (sem interação, sem canvas):
+     custo quase zero de CPU. Pausa fora da tela, com movimento reduzido e no botão de movimento.
      ===================================================================== */
-  var capa1 = d.getElementById('imersao'), cv1 = d.getElementById('vsm-ondas'), pal1 = d.getElementById('vsm-palco'), c1 = null;
-  if (capa1 && cv1 && cv1.getContext) c1 = (function () {
-    var P = Palco(cv1), ctx = P.ctx, vis = false, raf = 0, vivo = true, ult = 0, t0 = performance.now(), po = { x: .5, ax: .5 }, r1 = rng(91), ph1 = [], k1 = [];
-    for (var i0 = 0; i0 < 60; i0++) { ph1.push(r1() * TAU); k1.push(.9 + r1() * 1.3); }
-    function onda(base, amp, nn, fase, vel, sp) { sp = sp || .16; return function (xn, i, tt) { var u = i / max(1, nn - 1) - .5; return P.H * (base + u * sp * (1 + .25 * sin(xn * 3 + fase))) + sin(xn * k1[i % 60] * PI + ph1[i % 60] + tt * vel + (po.ax - .5) * fase) * P.H * amp * (1 + .5 * u) + sin(xn * 2.1 * PI - tt * vel * .8 + fase) * P.H * amp * .6; }; }
-    function quadro(t) {
-      var W = P.W, H = P.H, mob = P.mob, i, n;
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-      var bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#04193B'); bg.addColorStop(.5, '#062A59'); bg.addColorStop(1, '#0A3F85'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      /* atmosfera: luz ampla e baixa, sem ponto de emissão */
-      var at = ctx.createRadialGradient(W * .78, H * 1.02, 0, W * .78, H * 1.02, max(W, H) * .9); at.addColorStop(0, 'rgba(43,179,230,.22)'); at.addColorStop(.5, 'rgba(26,127,203,.1)'); at.addColorStop(1, 'rgba(26,127,203,0)'); ctx.fillStyle = at; ctx.fillRect(0, 0, W, H);
-      /* plano distante */
-      n = fraco ? 12 : 20; familia(P, t, { n: n, N: 44, col: '127,216,245', a: .2, w: .7, y: onda(.2, .02, n, 1.3, .06, .26) });
-      /* plano intermediário: seda em faixas + linhas definidas com fluxos longos e suaves */
-      var m = fraco ? 10 : 14, k, j;
-      ctx.globalCompositeOperation = 'source-over';
-      var yA = onda(.47, .05, m, 2.1, .09, .2), yB = onda(.74, .045, 10, 3.3, .07, .17);
-      for (k = 0; k < m - 1; k += 2) { ctx.beginPath(); for (j = 0; j <= 48; j++) ctx.lineTo(-.03 * W + 1.06 * W * j / 48, yA(j / 48, k, t)); for (j = 48; j >= 0; j--) ctx.lineTo(-.03 * W + 1.06 * W * j / 48, yA(j / 48, k + 1, t)); ctx.closePath(); ctx.fillStyle = 'rgba(26,127,203,1)'; ctx.globalAlpha = .2; ctx.fill(); }
-      for (k = 0; k < 9; k += 2) { ctx.beginPath(); for (j = 0; j <= 48; j++) ctx.lineTo(-.03 * W + 1.06 * W * j / 48, yB(j / 48, k, t)); for (j = 48; j >= 0; j--) ctx.lineTo(-.03 * W + 1.06 * W * j / 48, yB(j / 48, k + 1, t)); ctx.closePath(); ctx.fillStyle = 'rgba(43,179,230,1)'; ctx.globalAlpha = .1; ctx.fill(); }
-      familia(P, t, { n: m, col: '200,236,252', a: .5, w: 1.3, halo: .3, hw: 3, fluxo: 2, fv: .04, fa: .55, y: yA });
-      familia(P, t, { n: 10, col: '160,226,250', a: .42, w: 1.1, halo: .3, hw: 3, fluxo: 3, fv: .035, fa: .45, fo: .4, y: yB });
-      /* plano próximo: poucas linhas largas, com desfoque discreto */
-      familia(P, t, { n: 4, N: 44, col: '160,226,250', a: .3, w: 3.2, halo: .5, hw: 4.5, y: onda(.92, .05, 4, 3.4, .07, .1) });
-      familia(P, t, { n: 3, N: 44, col: '160,226,250', a: .18, w: 4, halo: .5, hw: 4.5, y: onda(.08, .045, 3, 4.1, .05, .1) });
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-      var fb = ctx.createLinearGradient(0, H * .78, 0, H); fb.addColorStop(0, 'rgba(7,43,90,0)'); fb.addColorStop(1, 'rgba(7,43,90,.85)'); ctx.fillStyle = fb; ctx.fillRect(0, H * .78, W, H * .22);
-      var vg = ctx.createLinearGradient(0, 0, W, 0); vg.addColorStop(0, mob ? 'rgba(4,25,59,.6)' : 'rgba(4,25,59,.82)'); vg.addColorStop(.55, mob ? 'rgba(4,25,59,.42)' : 'rgba(4,25,59,.28)'); vg.addColorStop(1, 'rgba(4,25,59,0)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-      P.bloom(.16, .14); P.fim(t, .45);
-    }
-    function laco(now) { raf = 0; if (!vivo || !vis) return; P.adapta(min(60, now - (ult || now - 16))); ult = now; po.ax += (po.x - po.ax) * .04; quadro((now - t0) / 1000); raf = requestAnimationFrame(fraco ? function (n) { setTimeout(function () { laco(n); }, 33); } : laco); }
-    var o = {
-      liga: function () { if (vivo && vis && !raf && !d.hidden) raf = requestAnimationFrame(laco); },
-      ativa: function (v) { vivo = v; P.dim(); if (pal1) pal1.classList.add('ok'); if (!v) { if (raf) cancelAnimationFrame(raf); raf = 0; quadro(8); } else o.liga(); },
-      quadro: function (t) { P.dim(); quadro(t); }
-    };
-    P.dim(); if (pal1) pal1.classList.add('ok');
-    if ('ResizeObserver' in window) new ResizeObserver(function () { P.dim(); quadro((performance.now() - t0) / 1000); }).observe(cv1.parentNode);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { if (!vivo) o.ativa(false); else o.liga(); } }, { rootMargin: '60px' }).observe(capa1); else vis = true;
-    capa1.addEventListener('pointermove', function (e) { var r = capa1.getBoundingClientRect(); po.x = cl((e.clientX - r.left) / r.width, 0, 1); }, { passive: true });
-    d.addEventListener('visibilitychange', function () { o.liga(); });
-    return o;
+  var capa1 = d.getElementById('imersao'), vid1 = d.getElementById('vsm-ondas'), pal1 = d.getElementById('vsm-palco'), c1 = null;
+  if (capa1 && vid1 && vid1.play) c1 = (function () {
+    var vis = true, vivo = true, mob = matchMedia('(max-width:700px)').matches;
+    vid1.muted = true; vid1.defaultMuted = true; vid1.setAttribute('playsinline', ''); vid1.loop = true;
+    function carrega() { vid1.src = mob ? vid1.getAttribute('data-m') : vid1.getAttribute('data-d'); toca(); }
+    /* o vídeo só começa na primeira interação ou depois de 4,5 s: o texto aparece primeiro e o quadro de vídeo não vira o LCP */
+    var iniciou = false;
+    function inicia() { if (iniciou) return; iniciou = true; carrega(); }
+    ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (ev) { addEventListener(ev, inicia, { once: true, passive: true }); });
+    setTimeout(inicia, 4500);
+    function toca() { if (!vid1.getAttribute('src') && !vid1.src) return; if (vivo && vis && !d.hidden) { var p = vid1.play(); if (p && p.catch) p.catch(function () {}); } else vid1.pause(); }
+    vid1.addEventListener('loadeddata', function () { if (pal1) pal1.classList.add('ok'); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; toca(); }, { rootMargin: '60px' }).observe(capa1);
+    d.addEventListener('visibilitychange', toca);
+    return { ativa: function (v) { vivo = v; toca(); }, quadro: function () {} };
   })();
 
   /* ---------- botões do encerramento: resposta ao cursor ---------- */
