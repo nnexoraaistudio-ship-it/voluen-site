@@ -172,7 +172,7 @@ const razao = (a, b) => { let x = lum(a), y = lum(b); if (x < y) [x, y] = [y, x]
           if (d.tipo === 'achado') raios[b.k] = b.v;
           else if (d.tipo === 'excecao') { const sel = EXC[d.indice].seletor; excecoesAplicadas[sel] = (excecoesAplicadas[sel] || 0) + 1; }
         }
-        Object.entries(raios).slice(0, 6).forEach(([k, v]) => add('MARCA-03', 'medio', `Canto arredondado efetivo ${v} em ${k} (a identidade pede cantos retos)`, onde, 'padrão interno'));
+        Object.entries(raios).slice(0, 6).forEach(([k, v]) => add('MARCA-03', 'medio', `Canto arredondado efetivo ${v} em ${k} (acima do limite de cantos arredondados da identidade)`, onde, 'padrão interno'));
       }
       // capturas de evidência (sem repetir: home em todas as larguras; demais só em 390 e 1440)
       if (url === '/' || MEDIDAS.includes(w)) {

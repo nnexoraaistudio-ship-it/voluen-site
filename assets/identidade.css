@@ -18,8 +18,8 @@ nav ul a.btn,nav ul a.btn.claro{background:none;border:0;border-radius:0;border-
 nav ul a.btn:hover,nav ul a.btn.claro:hover{background:none;transform:none;box-shadow:none}
 .menu-m{background:#0B4DA2}
 
-/* botões retos */
-.btn{border-radius:2px;min-height:48px;padding:0 26px;font-size:15px;border:1px solid transparent}
+/* botões pílula (aprovado 13/12/2026) */
+.btn{border-radius:24px;min-height:48px;padding:0 26px;font-size:15px;border:1px solid transparent}
 .btn:hover{transform:none;box-shadow:none}
 .btn.claro,header .btn.azul{background:var(--mineral);color:var(--graf)}
 .btn.claro:hover,header .btn.azul:hover{background:#fff;box-shadow:none}
@@ -70,11 +70,11 @@ section{padding:112px 0}
 .alerta-g{grid-column:4/13;display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:start}
 .alerta-g h2{font-size:clamp(34px,4vw,56px)}
 .alerta-g .direcao{grid-column:1/-1}
-.selo{display:inline-flex;align-items:center;gap:10px;border-radius:0;border:1px solid var(--graf);color:var(--graf);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;margin:22px 0 26px}
+.selo{display:inline-flex;align-items:center;gap:10px;border-radius:16px;border:1px solid var(--graf);color:var(--graf);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;margin:22px 0 26px}
 .selo::before{content:"";width:7px;height:7px;border-radius:50%;background:#2BB3E6}
 .selo.claro-selo{border-color:rgba(245,244,240,.6);color:#fff}
 .nota{border-left:2px solid #0B4DA2;color:#072B5A;font-size:14.5px;margin:22px 0 30px;padding-left:14px}
-.moldura{border-radius:0;box-shadow:none;border:1px solid #C3CAD3;background:#fff}
+.moldura{border-radius:16px;box-shadow:none;border:1px solid #C3CAD3;background:#fff}
 .moldura .barra{background:var(--mineral);border-bottom:1px solid var(--lin);padding:10px 14px}
 .moldura .barra i{width:8px;height:8px;background:#B9C1CC}
 .moldura .barra span{color:#072B5A}
@@ -98,12 +98,12 @@ section{padding:112px 0}
 .cta.fim-cta .wrap{text-align:left}
 
 /* formulário e redes */
-.form{border-radius:2px;box-shadow:none;border:1px solid var(--lin);background:#fff}
-.form input,.form select,.form textarea{border-radius:2px;border-color:#B6BDC8}
+.form{border-radius:20px;box-shadow:none;border:1px solid var(--lin);background:#fff}
+.form input,.form select,.form textarea{border-radius:10px;border-color:#B6BDC8}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid #0B4DA2}
 .form label{color:var(--graf)}
-.combo .op{border-radius:2px}
-.redes a{border-radius:2px}
+.combo .op{border-radius:12px}
+.redes a{border-radius:12px}
 
 /* cabeçalho das páginas internas: grafite com anéis orbitais */
 .topo-interno{background:#0B4DA2;background-image:repeating-radial-gradient(circle at 92% 130%,transparent 0 58px,rgba(255,255,255,.12) 58px 59px);padding:132px 0 76px}

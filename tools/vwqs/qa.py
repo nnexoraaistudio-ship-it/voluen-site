@@ -41,7 +41,7 @@ reg("SUP-03", "Cadeia de dependências", "alto", "Integridade dos ativos de marc
 reg("LGPD-01", "LGPD", "critico", "Armazenamento no navegador e rastreadores avaliados por finalidade")
 reg("LGPD-02", "LGPD", "alto", "Política de privacidade existe, está no rodapé e nos formulários")
 reg("MARCA-01", "Marca", "alto", "Fontes só Outfit/Inter; logo e slogan presentes")
-reg("MARCA-02", "Marca", "medio", "Cores dentro da paleta; cantos retos; sem texto em cinza (padrão interno)")
+reg("MARCA-02", "Marca", "medio", "Cores dentro da paleta; cantos arredondados até o limite; sem texto em cinza (padrão interno)")
 reg("MARCA-04", "Marca", "alto", "Exceções de canto arredondado: escopo fechado (seletor exato, raio exato, justificativa, aprovador, data)")
 reg("A11Y-01", "Acessibilidade", "alto", "WCAG 2.2 AA (estático): idioma, H1, alt, rótulos, nomes, ids, foco")
 reg("A11Y-02", "Acessibilidade", "alto", "Contraste dos pares de cor da marca (WCAG AA) e padrão interno 7:1")
@@ -553,7 +553,7 @@ def v_marca(ctx):
                         continue
                     if (sel, r) not in vistos:
                         vistos.add((sel, r))
-                        ctx.add("MARCA-02", "medio", f"Canto arredondado acima de {m['raio_maximo_px']}px ({r}) em `{sel}`; a identidade pede cantos retos", "assets/" + nome, "padrão interno")
+                        ctx.add("MARCA-02", "medio", f"Canto arredondado acima de {m['raio_maximo_px']}px ({r}) em `{sel}`; o máximo da identidade é arredondado até o limite do protocolo", "assets/" + nome, "padrão interno")
         vars_ = dict(re.findall(r"(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b", sem))
         cinzas = set()
         for v in re.findall(r"(?<![\w-])color\s*:\s*(#[0-9a-fA-F]{3,8}|var\(--[\w-]+\))", sem):

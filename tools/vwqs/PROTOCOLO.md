@@ -25,7 +25,7 @@ Vulnerabilidade **crítica e explorável bloqueia imediatamente** qualquer publi
 
 ## 3. Exigência obrigatória x padrão interno (não misturar)
 - **WCAG 2.2 AA (obrigatório):** 1.1.1, 1.3.1, 1.4.3 (4,5:1; 3:1 texto grande), 1.4.10 (reflow), 2.4.2, 2.4.4, 2.4.7, 2.5.8 (alvo 24 px, com exceções de espaçamento e de link em linha), 3.1.1, 3.3.2, 4.1.2. Falha = **alto**.
-- **Padrão interno Voluen (mais rigoroso, NÃO é exigência legal):** contraste 7:1 em texto corrido, alvos de 44 px, link "pular para o conteúdo", respeitar `prefers-reduced-motion`, nada de texto em cinza, cantos retos. Falha = **médio ou baixo**, e o relatório rotula como "padrão interno".
+- **Padrão interno Voluen (mais rigoroso, NÃO é exigência legal):** contraste 7:1 em texto corrido, alvos de 44 px, link "pular para o conteúdo", respeitar `prefers-reduced-motion`, nada de texto em cinza, cantos arredondados até 24 px (evolução aprovada em 13/12/2026; antes: retos, 2 px). Falha = **médio ou baixo**, e o relatório rotula como "padrão interno".
 - Critérios WCAG que dependem de julgamento (2.4.11, 3.2.6, 3.3.7) e teste com leitor de tela **não são automatizados**: ficam em "Limitações".
 
 ## 4. Desempenho: laboratório x usuários reais
