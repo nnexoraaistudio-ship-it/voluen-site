@@ -5,7 +5,7 @@
   "corpo": "inicio.html",
   "titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
   "og_titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
-  "descricao": "Voluen é uma empresa de tecnologia de Imperatriz (MA). Desenvolvemos software e soluções inteligentes para cidades, como o protótipo Voluen Alerta.",
+  "descricao": "Voluen é uma empresa de tecnologia de Imperatriz (MA). Três frentes: Voluen Empresas, Voluen Cidades e Voluen Sob Medida. Produtos: Voluen Agenda e Voluen Alerta.",
   "scripts": [
    "site.js",
    "vsm.js",
@@ -15,7 +15,8 @@
   "css": [
    "vsm.css",
    "cap.css",
-   "cap03.css"
+   "cap03.css",
+   "frentes.css"
   ],
   "body": "vsm-home"
  },
@@ -56,22 +57,65 @@
   "arquivo": "solucoes/index.html",
   "url": "/solucoes/",
   "corpo": "solucoes.html",
-  "titulo": "Soluções para cidades e software | Voluen",
-  "descricao": "Soluções de tecnologia da Voluen para cidades e organizações, com o estágio de cada uma. Hoje, o Voluen Alerta é um protótipo em validação.",
-  "og_titulo": "Soluções para cidades e software | Voluen",
+  "titulo": "Soluções | Voluen Empresas, Cidades e Sob Medida",
+  "descricao": "Três frentes da Voluen: Voluen Empresas (Voluen Agenda), Voluen Cidades (Voluen Alerta) e Voluen Sob Medida, com o estágio de cada solução.",
+  "og_titulo": "Soluções | Voluen Empresas, Cidades e Sob Medida",
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "frentes.css"
   ],
   "body": "vsm-inner"
  },
  {
+  "arquivo": "solucoes/empresas/index.html",
+  "url": "/solucoes/empresas/",
+  "corpo": "empresas.html",
+  "titulo": "Voluen Empresas | Sistemas para o dia a dia do seu negócio",
+  "og_titulo": "Voluen Empresas | Sistemas para o dia a dia do seu negócio",
+  "descricao": "Voluen Empresas: sistemas prontos para o dia a dia do seu negócio, com implantação e suporte próximos. Primeiro produto: Voluen Agenda, para clínicas, em validação.",
+  "css": [
+   "vsm.css",
+   "vsm-inner.css",
+   "sistema.css"
+  ],
+  "body": "vsm-inner sistema"
+ },
+ {
+  "arquivo": "solucoes/cidades/index.html",
+  "url": "/solucoes/cidades/",
+  "corpo": "cidades.html",
+  "titulo": "Voluen Cidades | Tecnologia para a gestão pública",
+  "og_titulo": "Voluen Cidades | Tecnologia para a gestão pública",
+  "descricao": "Voluen Cidades: tecnologia para a gestão pública entender e agir sobre problemas reais. Primeiro produto: Voluen Alerta, protótipo para alagamentos em Imperatriz.",
+  "css": [
+   "vsm.css",
+   "vsm-inner.css",
+   "sistema.css"
+  ],
+  "body": "vsm-inner sistema"
+ },
+ {
+  "arquivo": "solucoes/sob-medida/index.html",
+  "url": "/solucoes/sob-medida/",
+  "corpo": "sob-medida.html",
+  "titulo": "Voluen Sob Medida | Projetos de software do diagnóstico à entrega",
+  "og_titulo": "Voluen Sob Medida | Projetos de software do diagnóstico à entrega",
+  "descricao": "Voluen Sob Medida: quando a sua necessidade não cabe num sistema pronto, a Voluen desenvolve junto com você, do diagnóstico à entrega.",
+  "css": [
+   "vsm.css",
+   "vsm-inner.css",
+   "sistema.css"
+  ],
+  "body": "vsm-inner sistema"
+ },
+ {
   "arquivo": "solucoes/voluen-alerta/index.html",
   "url": "/solucoes/voluen-alerta/",
-  "corpo": "alerta.html",
-  "titulo": "Voluen Alerta | Mapa de alagamentos em Imperatriz",
-  "descricao": "Voluen Alerta: protótipo em validação para registrar alagamentos e problemas de drenagem em Imperatriz e acompanhar tudo em mapa e relatórios.",
-  "og_titulo": "Voluen Alerta | Mapa de alagamentos em Imperatriz",
+  "corpo": "alerta-redirect.html",
+  "titulo": "Voluen Alerta | Agora em Voluen Cidades",
+  "og_titulo": "Voluen Alerta | Agora em Voluen Cidades",
+  "descricao": "O Voluen Alerta agora está na página Voluen Cidades, com todo o conteúdo sobre o sistema de registro de alagamentos em Imperatriz.",
   "css": [
    "vsm.css",
    "vsm-inner.css"
