@@ -50,7 +50,9 @@
       {"host": "https://servicodados.ibge.gov.br", "finalidade": "Lista de municípios no formulário de contato (sem dados pessoais enviados)"}
     ],
     "destinos_de_formulario_autorizados": ["https://wa.me"],
-    "armazenamento_no_navegador_autorizado": [],
+    "armazenamento_no_navegador_autorizado": [
+      {"api": "localStorage", "arquivos": ["entrada.js", "novo-boot.js"], "classificacao": "preferência de interface, estritamente necessária", "finalidade": "Lembrar que a animação de abertura de cada área já foi exibida (chaves voluen:intro:v1:<área>, valor 1). Não identifica a pessoa, não é enviada a terceiros e não é usada para análise ou marketing."}
+    ],
     "rastreadores_proibidos": ["googletagmanager", "google-analytics", "gtag(", "fbq(", "connect.facebook.net", "hotjar", "clarity.ms", "doubleclick", "mixpanel", "segment.com"],
     "cdns_proibidos": ["cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com", "ajax.googleapis.com", "code.jquery.com"],
     "arquivos_proibidos_na_raiz": [".env", ".pem", ".key", ".p12", ".whl", ".sqlite", ".db"]
