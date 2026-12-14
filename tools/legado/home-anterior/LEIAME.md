@@ -1,0 +1,2 @@
+# Início anterior (preservado)
+Arquivos da home publicada antes de 14/12/2026 (capítulo 03 editorial, cenas, abertura de vídeo). Foram movidos de `assets/` para cá, sem apagar, para a home nova não carregar peso morto e o VWQS contar só o que é servido. O corpo da home antiga continua em `tools/paginas/inicio.html`. Para voltar: mover os arquivos de volta para `assets/` e restaurar a entrada `index.html` em `tools/paginas/paginas.json` (veja `git log`).

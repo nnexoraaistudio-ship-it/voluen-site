@@ -77,6 +77,15 @@ def ver(nome):
     return hashlib.md5(arq.read_bytes()).hexdigest()[:8]
 
 
+def _casca(meta, corpo):
+    return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+{nav_html(meta["url"])}
+<main id="conteudo">
+{corpo}
+</main>
+{footer_html()}'''
+
+
 def pagina(meta, corpo, scripts):
     url = SITE + meta["url"]
     if meta.get("intro"):
@@ -84,9 +93,13 @@ def pagina(meta, corpo, scripts):
     sc = "".join(f'<script src="/assets/{s}?v={ver(s)}" defer></script>' for s in scripts)
     csss = list(meta.get("css", [])) + (["entrada.css"] if meta.get("intro") else [])
     extra_css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in csss)
+    boot = f'<script src="/assets/{meta["boot"]}?v={ver(meta["boot"])}"></script>\n' if meta.get("boot") else ""
     body_cls = f' class="{meta["body"]}"' if meta.get("body") else ""
+    body_cls += meta.get("body_extra", "")
     if meta.get("intro"):
         body_cls += f' data-intro="{meta["intro"]}"'
+    base_css = "" if meta.get("bruto") else (f'<link rel="stylesheet" href="/assets/site.css?v={ver("site.css")}" />\n'
+                                           f'<link rel="stylesheet" href="/assets/identidade.css?v={ver("identidade.css")}" />\n')
     org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -117,18 +130,11 @@ def pagina(meta, corpo, scripts):
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/site.css?v={ver('site.css')}" />
-<link rel="stylesheet" href="/assets/identidade.css?v={ver('identidade.css')}" />
-{extra_css}<script src="/assets/guard.js?v={ver('guard.js')}"></script>
+{base_css}{extra_css}{boot}<script src="/assets/guard.js?v={ver('guard.js')}"></script>
 {org}
 </head>
 <body{body_cls}>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
-{nav_html(meta["url"])}
-<main id="conteudo">
-{corpo}
-</main>
-{footer_html()}
+{corpo if meta.get("bruto") else _casca(meta, corpo)}
 {sc}
 </body>
 </html>
