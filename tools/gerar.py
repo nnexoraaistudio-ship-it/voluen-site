@@ -82,6 +82,8 @@ def pagina(meta, corpo, scripts):
     sc = "".join(f'<script src="/assets/{s}?v={ver(s)}" defer></script>' for s in scripts)
     extra_css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in meta.get("css", []))
     body_cls = f' class="{meta["body"]}"' if meta.get("body") else ""
+    if meta.get("intro"):
+        body_cls += f' data-intro="{meta["intro"]}"'
     org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
     return f'''<!doctype html>
 <html lang="pt-BR">
