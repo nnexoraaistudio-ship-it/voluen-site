@@ -8,6 +8,9 @@
     "/seguranca/",
     "/sobre/",
     "/solucoes/",
+    "/solucoes/cidades/",
+    "/solucoes/empresas/",
+    "/solucoes/sob-medida/",
     "/solucoes/voluen-alerta/"
   ],
   "arquivos_obrigatorios": [
