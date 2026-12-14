@@ -4,12 +4,14 @@
     "/404.html",
     "/como-pensamos/",
     "/contato/",
+    "/institucional/",
     "/privacidade/",
     "/seguranca/",
     "/sobre/",
     "/solucoes/",
     "/solucoes/cidades/",
     "/solucoes/empresas/",
+    "/solucoes/sites/",
     "/solucoes/sob-medida/",
     "/solucoes/voluen-alerta/"
   ],
@@ -27,6 +29,7 @@
   "menu": [
     "/como-pensamos/",
     "/contato/",
+    "/institucional/",
     "/privacidade/",
     "/seguranca/",
     "/sobre/",
