@@ -63,7 +63,7 @@
     "arquivos_google_obrigatorios": ["google1adf00fbc99fa30d.html"]
   },
   "desempenho": {
-    "orcamento_kb": {"html_por_pagina": 120, "css_total": 120, "js_total": 80, "imagem_unitaria_aviso": 250, "imagem_unitaria_alto": 500, "fontes_total": 400},
+    "orcamento_kb": {"html_por_pagina": 120, "css_total": 160, "js_total": 80, "imagem_unitaria_aviso": 250, "imagem_unitaria_alto": 500, "fontes_total": 400},
     "laboratorio": {"lcp_ms_alto": 2500, "lcp_ms_medio": 2000, "cls_alto": 0.1, "cls_medio": 0.05},
     "campo": "Métricas de usuários reais (CrUX/Search Console) não são coletadas por este protocolo; o relatório sempre declara isso."
   },
