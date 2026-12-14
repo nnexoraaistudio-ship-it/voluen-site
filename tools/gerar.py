@@ -93,7 +93,7 @@ def pagina(meta, corpo, scripts):
     sc = "".join(f'<script src="/assets/{s}?v={ver(s)}" defer></script>' for s in scripts)
     csss = list(meta.get("css", [])) + (["entrada.css"] if meta.get("intro") else [])
     extra_css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in csss)
-    boot = f'<script src="/assets/{meta["boot"]}?v={ver(meta["boot"])}"></script>\n' if meta.get("boot") else ""
+    boot = f'<script src="/assets/{meta["boot"]}?v={ver(meta["boot"])}" data-area="{meta.get("intro_area", "")}"></script>\n' if meta.get("boot") else ""
     body_cls = f' class="{meta["body"]}"' if meta.get("body") else ""
     body_cls += meta.get("body_extra", "")
     if meta.get("intro"):
