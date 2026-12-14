@@ -216,5 +216,25 @@
   "boot": "novo-boot-sem-intro.js",
   "body": "rt",
   "body_extra": " id=\"topo\" data-int=\"equilibrado\""
+ },
+ {
+  "arquivo": "solucoes/sites/index.html",
+  "url": "/solucoes/sites/",
+  "corpo": "sites-novo.html",
+  "bruto": true,
+  "titulo": "Voluen Sites | Presença digital para marcas",
+  "descricao": "Voluen Sites é a frente da Voluen para sites e páginas que apresentam marcas e conectam empresas aos seus clientes. Nova frente, em estruturação.",
+  "css": [
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
+  ],
+  "scripts": [
+   "vlg.js",
+   "novo.js"
+  ],
+  "boot": "novo-boot-sem-intro.js",
+  "body": "rt",
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
  }
 ]
