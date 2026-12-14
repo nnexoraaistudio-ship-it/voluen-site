@@ -1,4 +1,4 @@
-/* Abertura de ~3 s (logo + nome da página) em todas as páginas; clique ou Esc pula */
+/* Abertura de ~2 s (logo + nome da página) em todas as páginas; clique ou Esc pula */
 (function () {
   var d = document, b = d.body, reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* abertura */
@@ -13,9 +13,9 @@
   function sai() {
     if (fim) return; fim = true;
     o.classList.add('out'); b.style.overflow = '';
-    setTimeout(function () { o.remove(); }, 700);
+    setTimeout(function () { o.remove(); }, 500);
   }
   o.addEventListener('click', sai);
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') sai(); });
-  setTimeout(sai, 3000);
+  setTimeout(sai, 2000);
 })();
