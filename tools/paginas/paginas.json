@@ -21,7 +21,8 @@
   "bruto": true,
   "boot": "novo-boot.js",
   "body": "rt",
-  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "intro_area": "institucional"
  },
  {
   "arquivo": "sobre/index.html",
@@ -138,7 +139,8 @@
    "vsm.css",
    "vsm-inner.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Alerta"
  },
  {
   "arquivo": "como-pensamos/index.html",
@@ -235,6 +237,7 @@
   ],
   "boot": "novo-boot-sem-intro.js",
   "body": "rt",
-  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "intro": "Sites"
  }
 ]

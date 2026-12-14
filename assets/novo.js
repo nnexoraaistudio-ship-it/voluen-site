@@ -45,5 +45,5 @@ function mov(){return !mq.matches&&!document.body.classList.contains('rm')}
 })();
 })();
 
-(function(){if(!document.documentElement.classList.contains('intro'))return;setTimeout(function(){document.documentElement.classList.remove('intro');scrollTo(0,0)},2550)})();
+(function(){if(!document.documentElement.classList.contains('intro'))return;setTimeout(function(){document.documentElement.classList.remove('intro');scrollTo(0,0)},1300)})();
 
