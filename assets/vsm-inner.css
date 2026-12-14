@@ -1,15 +1,1 @@
-/* Voluen Signature Motion: páginas internas (cabeçalho com ondas e arcos de sinal da marca; corpo claro oficial). Tokens em vsm.css. */
-body.vsm-inner nav,body.vsm-inner nav.sol,body.vsm-inner nav.aberto{background:#072B5A;border-bottom:1px solid rgba(127,216,245,.2)}
-body.vsm-inner nav.aberto{background:#072B5A}
-body.vsm-inner .topo-interno{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 120% at 85% 60%,#0B4DA2 0,rgba(11,77,162,.5) 42%,transparent 72%),linear-gradient(160deg,#072B5A 30%,#0A3F85 100%);padding:150px 0 120px}
-body.vsm-inner .topo-interno .vsm-ond{--vsm-fundo:#F3F6FA;top:auto;bottom:-1px;z-index:1}
-body.vsm-inner .topo-interno .wrap{position:relative;z-index:2}
-body.vsm-inner .topo-interno h1{font-size:clamp(2rem,4.6vw,3.6rem);max-width:17em;letter-spacing:-.02em}
-body.vsm-inner .topo-interno .sub{max-width:36em}
-body.vsm-inner .escuro{background:#072B5A;color:var(--vsm-gelo)}
-body.vsm-inner .cta{background:var(--vsm-grad);border-top:1px solid rgba(43,179,230,.5)}
-body.vsm-inner footer{background:#072B5A;border-top:1px solid rgba(127,216,245,.2)}
-body.vsm-inner{--mineral:#F3F6FA;background:#F3F6FA}
-
-@media(max-width:720px){body.vsm-inner .topo-interno{padding:120px 0 84px}}
-body.vsm-inner main a{overflow-wrap:anywhere}
+body.vsm-inner nav,body.vsm-inner nav.sol,body.vsm-inner nav.aberto{background:#072B5A;border-bottom:1px solid rgba(127,216,245,.2)}body.vsm-inner nav.aberto{background:#072B5A}body.vsm-inner .topo-interno{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 120% at 85% 60%,#0B4DA2 0,rgba(11,77,162,.5) 42%,transparent 72%),linear-gradient(160deg,#072B5A 30%,#0A3F85 100%);padding:150px 0 120px}body.vsm-inner .topo-interno .vsm-ond{--vsm-fundo:#F3F6FA;top:auto;bottom:-1px;z-index:1}body.vsm-inner .topo-interno .wrap{position:relative;z-index:2}body.vsm-inner .topo-interno h1{font-size:clamp(2rem,4.6vw,3.6rem);max-width:17em;letter-spacing:-.02em}body.vsm-inner .topo-interno .sub{max-width:36em}body.vsm-inner .escuro{background:#072B5A;color:var(--vsm-gelo)}body.vsm-inner .cta{background:var(--vsm-grad);border-top:1px solid rgba(43,179,230,.5)}body.vsm-inner footer{background:#072B5A;border-top:1px solid rgba(127,216,245,.2)}body.vsm-inner{--mineral:#F3F6FA;background:#F3F6FA}@media(max-width:720px){body.vsm-inner .topo-interno{padding:120px 0 84px}}body.vsm-inner main a{overflow-wrap:anywhere}

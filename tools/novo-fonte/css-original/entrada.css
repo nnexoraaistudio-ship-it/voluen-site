@@ -1,0 +1,13 @@
+/* abertura de 3 s em todas as páginas */
+#intro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#072B5A,#0B4DA2);cursor:pointer;transition:opacity .4s ease,visibility .4s;overflow:hidden}
+#intro.out{opacity:0;visibility:hidden}
+#intro::before{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(43,179,230,.5),transparent 65%);animation:ipulse 2s ease-out both}
+#intro .lg{position:relative;width:min(64vw,360px);height:auto;opacity:0;transform:scale(.94);animation:ilogo .6s .1s cubic-bezier(.22,1,.36,1) forwards}
+#intro .sy{position:relative;margin-top:18px;font:500 15px Inter,sans-serif;letter-spacing:.55em;text-indent:.55em;color:#fff;text-transform:uppercase;opacity:0;transform:translateY(8px);animation:isy .5s .7s cubic-bezier(.22,1,.36,1) forwards}
+#intro .sy i{display:block;height:2px;width:0;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,#2BB3E6,transparent);animation:iline .6s .9s ease-out forwards}
+@keyframes ilogo{to{opacity:1;transform:none}}
+@keyframes isy{to{opacity:1;transform:none}}
+@keyframes iline{to{width:180px}}
+@keyframes ipulse{from{transform:scale(.4);opacity:0}30%{opacity:1}to{transform:scale(1.1);opacity:.6}}
+@media(max-width:560px){#intro .sy{font-size:12px;letter-spacing:.3em;text-indent:.3em;text-align:center;max-width:86vw}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}

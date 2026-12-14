@@ -2,24 +2,26 @@
  {
   "arquivo": "index.html",
   "url": "/",
-  "corpo": "inicio.html",
+  "corpo": "inicio-novo.html",
   "titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
   "og_titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
   "descricao": "Voluen é uma empresa de tecnologia de Imperatriz (MA). Três frentes: Voluen Empresas, Voluen Cidades e Voluen Sob Medida. Produtos: Voluen Agenda e Voluen Alerta.",
   "scripts": [
-   "site.js",
-   "vsm.js",
-   "cap.js",
-   "cap03.js"
+   "vlg-o.js",
+   "vlg.js",
+   "ondas.js",
+   "novo.js",
+   "novo-init.js"
   ],
   "css": [
-   "vsm.css",
-   "cap.css",
-   "cap03.css",
-   "frentes.css"
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-home",
-  "intro": "Tecnologia e inteligência"
+  "bruto": true,
+  "boot": "novo-boot.js",
+  "body": "rt",
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
  },
  {
   "arquivo": "sobre/index.html",
@@ -194,5 +196,25 @@
    "vsm-inner.css"
   ],
   "body": "vsm-inner"
+ },
+ {
+  "arquivo": "institucional/index.html",
+  "url": "/institucional/",
+  "corpo": "institucional-novo.html",
+  "bruto": true,
+  "titulo": "Missão, visão e valores | Voluen",
+  "descricao": "Missão, visão, valores e princípios de desenvolvimento da Voluen, empresa de tecnologia de Imperatriz (MA). Versão provisória.",
+  "css": [
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
+  ],
+  "scripts": [
+   "vlg.js",
+   "novo.js"
+  ],
+  "boot": "novo-boot-sem-intro.js",
+  "body": "rt",
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
  }
 ]

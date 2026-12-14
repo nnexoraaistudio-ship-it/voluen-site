@@ -1,0 +1,25 @@
+
+.toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-10px);z-index:90;padding:12px 18px;border-radius:999px;font:500 13.5px Inter;background:rgba(4,28,61,.86);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--spring);max-width:calc(100vw - 28px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.slats{display:flex;gap:14px}
+.slat{flex:1;min-width:0;display:flex;flex-direction:column;transition:flex .9s var(--spring),transform .6s var(--spring),box-shadow .5s;text-decoration:none;color:var(--noite)}
+.slat:hover,.slat:focus-visible{flex:1.5}
+.slat .n{font:600 13px Inter;letter-spacing:.14em;color:var(--azul)}
+.slat h3{font-size:clamp(22px,2.2vw,30px);margin:10px 0 8px}
+.slat p{font-size:15px;max-width:19em;opacity:.9}.slat .ic{margin-top:auto;max-height:150px}
+.slat .st{display:inline-block;margin-top:14px;font:600 11.5px Inter;letter-spacing:.04em;padding:6px 11px;border-radius:99px;color:var(--azul);align-self:flex-start}
+@media(max-width:860px){.slats{flex-direction:column;height:auto!important}.slat{flex:none!important}.slat .ic{max-height:110px}}
+body{--s1:#0B4DA2;--s2:#2BB3E6}
+
+.toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-10px);z-index:90;padding:12px 18px;border-radius:999px;font:500 13.5px Inter;background:rgba(4,28,61,.86);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--spring);max-width:calc(100vw - 28px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.slats{display:flex;gap:14px}
+.slat{flex:1;min-width:0;display:flex;flex-direction:column;transition:flex .9s var(--spring),transform .6s var(--spring),box-shadow .5s;text-decoration:none;color:var(--noite)}
+.slat:hover,.slat:focus-visible{flex:1.5}
+.slat .n{font:600 13px Inter;letter-spacing:.14em;color:var(--azul)}
+.slat h3{font-size:clamp(22px,2.2vw,30px);margin:10px 0 8px}
+.slat p{font-size:15px;max-width:19em;opacity:.9}.slat .ic{margin-top:auto;max-height:150px}
+.slat .st{display:inline-block;margin-top:14px;font:600 11.5px Inter;letter-spacing:.04em;padding:6px 11px;border-radius:99px;color:var(--azul);align-self:flex-start}
+@media(max-width:860px){.slats{flex-direction:column;height:auto!important}.slat{flex:none!important}.slat .ic{max-height:110px}}
+body{--s1:#0B4DA2;--s2:#2BB3E6}
+.sem-link{opacity:.85}.rod span.sem-link{display:block;margin:6px 0;color:inherit}
