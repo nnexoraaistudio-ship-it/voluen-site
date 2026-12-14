@@ -79,8 +79,11 @@ def ver(nome):
 
 def pagina(meta, corpo, scripts):
     url = SITE + meta["url"]
+    if meta.get("intro"):
+        scripts = list(scripts) + ["entrada.js"]
     sc = "".join(f'<script src="/assets/{s}?v={ver(s)}" defer></script>' for s in scripts)
-    extra_css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in meta.get("css", []))
+    csss = list(meta.get("css", [])) + (["entrada.css"] if meta.get("intro") else [])
+    extra_css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in csss)
     body_cls = f' class="{meta["body"]}"' if meta.get("body") else ""
     if meta.get("intro"):
         body_cls += f' data-intro="{meta["intro"]}"'

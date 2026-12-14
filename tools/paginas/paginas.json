@@ -18,7 +18,8 @@
    "cap03.css",
    "frentes.css"
   ],
-  "body": "vsm-home"
+  "body": "vsm-home",
+  "intro": "Tecnologia e inteligência"
  },
  {
   "arquivo": "sobre/index.html",
@@ -35,7 +36,8 @@
    "vsm.css",
    "vsm-inner.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Sobre"
  },
  {
   "arquivo": "404.html",
@@ -65,7 +67,8 @@
    "vsm-inner.css",
    "frentes.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Soluções"
  },
  {
   "arquivo": "solucoes/empresas/index.html",
@@ -135,7 +138,8 @@
    "vsm.css",
    "vsm-inner.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Voluen Alerta"
  },
  {
   "arquivo": "como-pensamos/index.html",
@@ -148,7 +152,8 @@
    "vsm.css",
    "vsm-inner.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Como pensamos"
  },
  {
   "arquivo": "seguranca/index.html",
@@ -161,7 +166,8 @@
    "vsm.css",
    "vsm-inner.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Segurança"
  },
  {
   "arquivo": "privacidade/index.html",
@@ -174,7 +180,8 @@
    "vsm.css",
    "vsm-inner.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Privacidade"
  },
  {
   "arquivo": "contato/index.html",
@@ -192,6 +199,7 @@
    "vsm.css",
    "vsm-inner.css"
   ],
-  "body": "vsm-inner"
+  "body": "vsm-inner",
+  "intro": "Contato"
  }
 ]
