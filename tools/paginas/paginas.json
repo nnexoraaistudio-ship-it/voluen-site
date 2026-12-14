@@ -79,7 +79,12 @@
    "vsm-inner.css",
    "sistema.css"
   ],
-  "body": "vsm-inner sistema"
+  "body": "vsm-inner sistema",
+  "scripts": [
+   "site.js",
+   "sistema.js"
+  ],
+  "intro": "Empresas"
  },
  {
   "arquivo": "solucoes/cidades/index.html",
@@ -93,7 +98,12 @@
    "vsm-inner.css",
    "sistema.css"
   ],
-  "body": "vsm-inner sistema"
+  "body": "vsm-inner sistema",
+  "scripts": [
+   "site.js",
+   "sistema.js"
+  ],
+  "intro": "Cidades"
  },
  {
   "arquivo": "solucoes/sob-medida/index.html",
@@ -107,7 +117,12 @@
    "vsm-inner.css",
    "sistema.css"
   ],
-  "body": "vsm-inner sistema"
+  "body": "vsm-inner sistema",
+  "scripts": [
+   "site.js",
+   "sistema.js"
+  ],
+  "intro": "Sob Medida"
  },
  {
   "arquivo": "solucoes/voluen-alerta/index.html",
