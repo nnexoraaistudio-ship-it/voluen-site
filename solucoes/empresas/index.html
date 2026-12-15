@@ -27,108 +27,41 @@
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/site.css?v=8d31fbb1" />
-<link rel="stylesheet" href="/assets/identidade.css?v=1eeb5156" />
-<link rel="stylesheet" href="/assets/vsm.css?v=db9e518d" />
-<link rel="stylesheet" href="/assets/vsm-inner.css?v=8a8b4387" />
-<link rel="stylesheet" href="/assets/sistema.css?v=3634412f" />
+<link rel="stylesheet" href="/assets/vlg.css?v=5ee34bc6" />
+<link rel="stylesheet" href="/assets/novo.css?v=95d9a8b7" />
+<link rel="stylesheet" href="/assets/novo-extra.css?v=c645d0b0" />
+<link rel="stylesheet" href="/assets/sites.css?v=6f865224" />
+<link rel="stylesheet" href="/assets/fm.css?v=6dbedd73" />
 <link rel="stylesheet" href="/assets/entrada.css?v=617492e9" />
+<script src="/assets/novo-boot-sem-intro.js?v=5f7c4f4e" data-area=""></script>
 <script src="/assets/guard.js?v=26f22cc0"></script>
 
 </head>
-<body class="vsm-inner sistema" data-intro="Empresas">
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<nav id="nav" aria-label="Principal"><div class="wrap">
-  <a href="/" aria-label="Voluen, página inicial"><img src="/logo-branco.svg" alt="voluen" width="110" height="28" /></a>
-  <ul><li class="opc"><a href="/sobre/">Sobre</a></li><li class="opc"><a href="/solucoes/empresas/" aria-current="page">Voluen Empresas</a></li><li class="opc"><a href="/solucoes/cidades/">Voluen Cidades</a></li><li class="opc"><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></li><li class="opc"><a href="/como-pensamos/">Como pensamos</a></li><li class="opc"><a href="/seguranca/">Segurança</a></li><li><a class="btn claro" href="/contato/">Fale conosco</a></li></ul>
-  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-m" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-</div>
-<ul class="menu-m" id="menu-m" hidden><li><a href="/sobre/">Sobre</a></li><li><a href="/solucoes/empresas/">Voluen Empresas</a></li><li><a href="/solucoes/cidades/">Voluen Cidades</a></li><li><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></li><li><a href="/como-pensamos/">Como pensamos</a></li><li><a href="/seguranca/">Segurança</a></li><li><a href="/contato/">Fale conosco</a></li></ul></nav>
+<body class="rt" id="topo" data-int="equilibrado" data-intro="Empresas">
+
+<a class="sr" href="/#conteudo">Ir para o conteúdo</a>
+<div class="gstrip" role="navigation" aria-label="Ecossistema Voluen"><nav class="gnav" aria-label="Ecossistema Voluen"><a href="/">Voluen</a><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/" aria-current="page">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></nav></div>
+<header class="fnav lg" data-refract><a class="logo" href="/" aria-label="Voluen, início"><img class="br" src="/logo-branco.svg" alt="voluen" width="110" height="28"><img class="cor" src="/logo-cor.svg" alt="" width="110" height="28"></a>
+<div class="secs"><a href="/sobre/">Sobre</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança</a><a href="/contato/">Contato</a></div>
+<a class="btn pri cta" href="/contato/" style="margin-left:6px"><span>Fale conosco</span></a>
+<div class="mob"><button class="chip-fr" type="button" aria-expanded="false" aria-controls="sheet"><span class="nome">Voluen Empresas</span></button><button class="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i></button></div></header>
+<div class="veu" id="veu"></div>
+<div class="sheet lg" id="sheet" role="dialog" aria-label="Frentes da Voluen" aria-hidden="true"><h3>Ecossistema Voluen</h3><a href="/" data-f="Voluen">Voluen<small>Institucional</small></a><a href="/solucoes/cidades/" data-f="Voluen Cidades">Voluen Cidades<small>Cidades e governos</small></a><a href="/solucoes/empresas/" data-f="Voluen Empresas" aria-current="page">Voluen Empresas<small>Sistemas SaaS</small></a><a href="/solucoes/sites/" data-f="Voluen Sites">Voluen Sites<small>Presença digital</small></a><a href="/solucoes/sob-medida/" data-f="Voluen Sob Medida">Voluen Sob Medida<small>Projetos personalizados</small></a><hr><h3>Mais da Voluen</h3><a href="/sobre/">Sobre a Voluen</a><a href="/institucional/">Missão, visão e valores</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança e privacidade</a><a href="/contato/">Contato</a></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <main id="conteudo">
-<div class="sis">
-<div class="s-hero"><div class="g">
- <div>
-  <span class="s-selo">Em validação, ainda sem clientes</span>
-  <span class="kick" style="display:block">Voluen Empresas</span>
-  <h1>Sistemas prontos para o dia a dia <em>do seu negócio.</em></h1>
-  <p class="lead">Sistemas simples de usar, com implantação e suporte próximos de você. O primeiro produto é o Voluen Agenda, para clínicas: o paciente confirma a consulta pelo WhatsApp e a recepção para de ficar ao telefone.</p>
-  <div class="s-cta"><a class="sbtn pri" href="/contato/?perfil=empresa#formulario">Quero ver uma demonstração</a><a class="sbtn" href="#como">Como funciona</a></div>
-  <div class="s-prova"><span>Sem app para o paciente</span><span>Implantação presencial em Imperatriz</span><span>Demonstração com dados fictícios</span></div>
- </div>
- <div class="mock" aria-hidden="true">
-  <div class="ph"><div class="sc"><div class="hd">Clínica Exemplo<small>WhatsApp</small></div><div class="ch">
-   <div class="b c">Olá, Maria! Lembrete: sua consulta com a Dra. Ana é amanhã, às 15h.<br><br>Responda 1 para confirmar<br>Responda 2 para remarcar</div>
-   <div class="b p">1</div><div class="b c">Confirmado! Esperamos você amanhã, às 15h.</div></div></div></div>
-  <div class="ag vidro"><b>Agenda de hoje</b>
-   <div class="row"><span class="dot"></span>08:30 · Maria Souza · Confirmada</div>
-   <div class="row"><span class="dot c"></span>09:00 · João Pereira · A confirmar</div>
-   <div class="row"><span class="dot"></span>10:30 · Quer remarcar</div></div>
- </div>
-</div></div>
-
-<section id="produto"><span class="kick">Primeiro produto</span><h2>Voluen Agenda, para clínicas.</h2>
-<p class="lead">Agenda com confirmação automática de consultas pelo WhatsApp, pensada para clínicas e consultórios pequenos, de 1 a 5 profissionais. Hoje existe uma demonstração funcional com dados fictícios. Ainda não há clínicas usando, e estamos conversando com donos de clínica para validar o que realmente faz diferença.</p></section>
-
-<section id="problema"><span class="kick">O problema</span><h2>Cada falta é um horário que não volta.</h2>
-<p class="lead">Muitas clínicas pequenas ainda confirmam consulta por ligação ou mensagem manual, e só descobrem a falta quando o paciente não aparece.</p>
-<div class="s-cards">
- <div class="s-card vidro"><h3>Horário vazio custa dinheiro</h3><p>O profissional está lá, a sala está pronta, e ninguém chega. Esse horário não se recupera.</p></div>
- <div class="s-card vidro"><h3>A recepção vive no telefone</h3><p>Horas por semana ligando para confirmar, em vez de acolher quem está na clínica.</p></div>
- <div class="s-card vidro"><h3>Ninguém mede o prejuízo</h3><p>Sem número, não dá para saber quanto se perde nem quais dias e horários ficam mais vazios.</p></div>
-</div></section>
-
-<section id="como"><span class="kick">Como funciona</span><h2>Três passos, tudo pelo WhatsApp.</h2>
-<div class="s-steps">
- <div class="s-step vidro"><h3>Marcou, o paciente já sabe</h3><p>Assim que a consulta é marcada pela recepção ou por um link de agendamento, o paciente recebe a confirmação no WhatsApp.</p></div>
- <div class="s-step vidro"><h3>Um dia antes, o lembrete</h3><p>“Responda 1 para confirmar ou 2 para remarcar.” A agenda se atualiza com a resposta.</p></div>
- <div class="s-step vidro"><h3>Remarcou? A vaga não se perde</h3><p>Se o paciente remarca ou cancela, o horário pode ser oferecido a quem está na lista de espera.</p></div>
-</div></section>
-
-<section id="recursos"><span class="kick">O que o sistema faz</span><h2>Agenda, pacientes e acompanhamento do caixa.</h2>
-<p class="lead">Estes recursos existem na demonstração. As mensagens reais pelo WhatsApp dependem da conta oficial e serão ligadas na primeira versão para clientes.</p>
-<div class="s-feat">
- <div><b>Agenda por profissional</b><span>Dia e semana, com marcar, remarcar, cancelar e registrar falta.</span></div>
- <div><b>Confirmação no WhatsApp</b><span>Mensagem ao marcar e lembrete antes da consulta.</span></div>
- <div><b>Agendamento online</b><span>Um link para o Instagram e o WhatsApp: o paciente escolhe um horário livre.</span></div>
- <div><b>Pacientes e histórico</b><span>Consultas, faltas e pagamentos de cada pessoa em um só lugar.</span></div>
- <div><b>Lista de espera</b><span>Cancelou? A vaga pode ser oferecida a quem espera.</span></div>
- <div><b>Financeiro simples</b><span>Controle do que já foi pago, com cobrança por Pix.</span></div>
- <div><b>Dias e feriados</b><span>Você define quando atende. Fechou um dia, os pacientes são avisados.</span></div>
- <div><b>Painel do dono</b><span>Faltas, dinheiro perdido e horários mais vazios, num só lugar.</span></div>
-</div></section>
-
-<section id="demo"><span class="kick">Demonstração</span><h2>Como o sistema se parece.</h2>
-<p class="lead">Capturas da demonstração, com pacientes e valores fictícios.</p>
-<div class="s-prints">
- <figure class="vidro"><img src="/img/agenda/agenda-semana.jpg" width="1800" height="1125" loading="lazy" alt="Tela da agenda semanal do Voluen Agenda, com confirmações e o WhatsApp do paciente ao lado" /><figcaption>Agenda da semana e conversa de confirmação no WhatsApp.</figcaption></figure>
- <figure class="vidro"><img src="/img/agenda/agenda-painel.jpg" width="1800" height="1125" loading="lazy" alt="Painel do dono do Voluen Agenda, com indicadores de faltas e consultas" /><figcaption>Painel do dono, com faltas e indicadores.</figcaption></figure>
-</div></section>
-
-<section id="estagio"><div class="s-estagio vidro"><span class="kick">Estágio atual</span><h2>Em validação.</h2>
-<p class="lead">O Voluen Agenda ainda não está à venda e não tem clientes. Estamos conversando com donos e gestores de clínicas de Imperatriz para entender se o problema das faltas é tão relevante quanto supomos e o que o sistema precisa ter no primeiro dia. Se você tem uma clínica, queremos ouvir você.</p></div></section>
-
-<section id="faq" class="s-faq"><span class="kick">Dúvidas comuns</span><h2>Perguntas frequentes</h2>
-<details><summary>Meu paciente precisa instalar algum aplicativo?</summary><p>Não. Tudo acontece no WhatsApp que ele já usa.</p></details>
-<details><summary>Preciso trocar tudo na minha clínica?</summary><p>Não. Começamos pela agenda e pela confirmação. O restante entra quando fizer sentido.</p></details>
-<details><summary>E se o paciente não responder ao lembrete?</summary><p>A consulta continua como “a confirmar” e a recepção vê isso na agenda, para decidir se liga ou libera o horário.</p></details>
-<details><summary>Qual é o valor?</summary><p>Ainda estamos validando as condições com as primeiras clínicas. Fale com a gente e apresentamos a proposta.</p></details>
-<details><summary>E prontuário e dados de saúde?</summary><p>A primeira versão é só de agenda e contato, sem prontuário. Dados de pacientes são pessoais e tratados conforme a LGPD; veja a nossa <a href="/seguranca/">página de segurança</a>.</p></details>
-</section>
-
-<section><div class="s-fim vidro"><h2>Vamos ver na sua clínica?</h2><p>Uma conversa rápida e uma demonstração mostram se faz sentido para você, sem compromisso.</p>
-<div class="s-cta"><a class="sbtn pri" href="/contato/?perfil=empresa#formulario">Falar com a Voluen</a><a class="sbtn" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a></div></div>
-<div class="s-outros"><a class="vidro" href="/solucoes/cidades/"><b>Voluen Cidades →</b><span>Voluen Alerta, para a gestão pública.</span></a><a class="vidro" href="/solucoes/sob-medida/"><b>Voluen Sob Medida →</b><span>Quando o sistema pronto não basta.</span></a></div></section>
-</div>
-
+<section id="topo-conteudo" class="sx-hero fm-h" data-tom="escuro"><div class="w sx-hg"><div class="sx-hc"><span class="fm-selo rv">Em validação, ainda sem clientes</span><span class="tag rv">Voluen Empresas</span><h1 class="rv d1">Sistemas prontos para o dia a dia <em>do seu negócio.</em></h1><p class="rv d2">Sistemas simples de usar, com implantação e suporte próximos de você. O primeiro produto é o Voluen Agenda, para clínicas: o paciente confirma a consulta pelo WhatsApp e a recepção para de ficar ao telefone.</p><div class="acoes rv d3"><a class="btn pri" href="/contato/?perfil=empresa#formulario"><span>Quero ver uma demonstração</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="#como"><span>Como funciona</span></a></div><div class="fm-pv rv d3"><span>Sem app para o paciente</span><span>Implantação presencial em Imperatriz</span><span>Demonstração com dados fictícios</span></div></div><div class="fm-ph rv d2" aria-hidden="true"><div class="tl"><div class="sc"><div class="hd">Clínica Exemplo<small>WhatsApp</small></div><div class="ch"><div class="b">Olá, Maria! Lembrete: sua consulta com a Dra. Ana é amanhã, às 15h.<br><br>Responda 1 para confirmar<br>Responda 2 para remarcar</div><div class="b p">1</div><div class="b">Confirmado! Esperamos você amanhã, às 15h.</div></div></div></div><div class="ag lg"><b>Agenda de hoje</b><div class="row"><span class="dot"></span>08:30 · Maria Souza · Confirmada</div><div class="row"><span class="dot c"></span>09:00 · João Pereira · A confirmar</div><div class="row"><span class="dot"></span>10:30 · Quer remarcar</div></div></div></div></section>
+<section id="produto" class="sx-s sx-l fm-s" data-tom="claro"><div class="w"><span class="tag rv">Primeiro produto</span><h2 class="t rv d1">Voluen Agenda, para clínicas.</h2><p class="lead rv d2">Agenda com confirmação automática de consultas pelo WhatsApp, pensada para clínicas e consultórios pequenos, de 1 a 5 profissionais. Hoje existe uma demonstração funcional com dados fictícios. Ainda não há clínicas usando, e estamos conversando com donos de clínica para validar o que realmente faz diferença.</p></div></section>
+<section id="problema" class="sx-s sx-d2 fm-s" data-tom="escuro"><div class="w"><span class="tag rv">O problema</span><h2 class="t rv d1">Cada falta é um horário que não volta.</h2><p class="lead rv d2">Muitas clínicas pequenas ainda confirmam consulta por ligação ou mensagem manual, e só descobrem a falta quando o paciente não aparece.</p><div class="fm-g3"><div class="fm-c rv"><h3>Horário vazio custa dinheiro</h3><p>O profissional está lá, a sala está pronta, e ninguém chega. Esse horário não se recupera.</p></div><div class="fm-c rv d1"><h3>A recepção vive no telefone</h3><p>Horas por semana ligando para confirmar, em vez de acolher quem está na clínica.</p></div><div class="fm-c rv d2"><h3>Ninguém mede o prejuízo</h3><p>Sem número, não dá para saber quanto se perde nem quais dias e horários ficam mais vazios.</p></div></div></div></section>
+<section id="como" class="sx-s sx-l fm-s" data-tom="claro"><div class="w"><span class="tag rv">Como funciona</span><h2 class="t rv d1">Três passos, tudo pelo WhatsApp.</h2><div class="fm-g3"><div class="fm-st rv"><b>1</b><h3>Marcou, o paciente já sabe</h3><p>Assim que a consulta é marcada pela recepção ou por um link de agendamento, o paciente recebe a confirmação no WhatsApp.</p></div><div class="fm-st rv d1"><b>2</b><h3>Um dia antes, o lembrete</h3><p>“Responda 1 para confirmar ou 2 para remarcar.” A agenda se atualiza com a resposta.</p></div><div class="fm-st rv d2"><b>3</b><h3>Remarcou? A vaga não se perde</h3><p>Se o paciente remarca ou cancela, o horário pode ser oferecido a quem está na lista de espera.</p></div></div></div></section>
+<section id="recursos" class="sx-s sx-d2 fm-s" data-tom="escuro"><div class="w"><span class="tag rv">O que o sistema faz</span><h2 class="t rv d1">Agenda, pacientes e acompanhamento do caixa.</h2><p class="lead rv d2">Estes recursos existem na demonstração. As mensagens reais pelo WhatsApp dependem da conta oficial e serão ligadas na primeira versão para clientes.</p><div class="fm-ft rv"><div><b>Agenda por profissional</b><span>Dia e semana, com marcar, remarcar, cancelar e registrar falta.</span></div><div><b>Confirmação no WhatsApp</b><span>Mensagem ao marcar e lembrete antes da consulta.</span></div><div><b>Agendamento online</b><span>Um link para o Instagram e o WhatsApp: o paciente escolhe um horário livre.</span></div><div><b>Pacientes e histórico</b><span>Consultas, faltas e pagamentos de cada pessoa em um só lugar.</span></div><div><b>Lista de espera</b><span>Cancelou? A vaga pode ser oferecida a quem espera.</span></div><div><b>Financeiro simples</b><span>Controle do que já foi pago, com cobrança por Pix.</span></div><div><b>Dias e feriados</b><span>Você define quando atende. Fechou um dia, os pacientes são avisados.</span></div><div><b>Painel do dono</b><span>Faltas, dinheiro perdido e horários mais vazios, num só lugar.</span></div></div></div></section>
+<section id="demo" class="sx-s sx-l fm-s" data-tom="claro"><div class="w"><span class="tag rv">Demonstração</span><h2 class="t rv d1">Como o sistema se parece.</h2><p class="lead rv d2">Capturas da demonstração, com pacientes e valores fictícios.</p><div class="fm-pr"><figure class="rv"><img src="/img/agenda/agenda-semana.jpg" width="1800" height="1125" loading="lazy" alt="Tela da agenda semanal do Voluen Agenda, com confirmações e o WhatsApp do paciente ao lado" /><figcaption>Agenda da semana e conversa de confirmação no WhatsApp.</figcaption></figure><figure class="rv d1"><img src="/img/agenda/agenda-painel.jpg" width="1800" height="1125" loading="lazy" alt="Painel do dono do Voluen Agenda, com indicadores de faltas e consultas" /><figcaption>Painel do dono, com faltas e indicadores.</figcaption></figure></div></div></section>
+<section id="estagio" class="sx-s sx-d2 fm-s" data-tom="escuro"><div class="w"><div class="fm-es rv" style="margin-top:0"><span class="tag">Estágio atual</span><h2>Em validação.</h2><p>O Voluen Agenda ainda não está à venda e não tem clientes. Estamos conversando com donos e gestores de clínicas de Imperatriz para entender se o problema das faltas é tão relevante quanto supomos e o que o sistema precisa ter no primeiro dia. Se você tem uma clínica, queremos ouvir você.</p></div></div></section>
+<section id="faq" class="sx-s sx-l fm-s" data-tom="claro"><div class="w"><span class="tag rv">Dúvidas comuns</span><h2 class="t rv d1">Perguntas frequentes</h2><div class="fm-fq rv"><details><summary>Meu paciente precisa instalar algum aplicativo?</summary><p>Não. Tudo acontece no WhatsApp que ele já usa.</p></details><details><summary>Preciso trocar tudo na minha clínica?</summary><p>Não. Começamos pela agenda e pela confirmação. O restante entra quando fizer sentido.</p></details><details><summary>E se o paciente não responder ao lembrete?</summary><p>A consulta continua como “a confirmar” e a recepção vê isso na agenda, para decidir se liga ou libera o horário.</p></details><details><summary>Qual é o valor?</summary><p>Ainda estamos validando as condições com as primeiras clínicas. Fale com a gente e apresentamos a proposta.</p></details><details><summary>E prontuário e dados de saúde?</summary><p>A primeira versão é só de agenda e contato, sem prontuário. Dados de pacientes são pessoais e tratados conforme a LGPD; veja a nossa <a href="/seguranca/">página de segurança</a>.</p></details></div></div></section>
+<section class="sx-s sx-fim fm-fim" data-tom="escuro"><div class="w sx-fw"><i class="sx-o" aria-hidden="true"></i><h2 class="rv">Vamos ver na sua clínica?</h2><p class="rv d1">Uma conversa rápida e uma demonstração mostram se faz sentido para você, sem compromisso.</p><div class="acoes rv d2"><a class="btn pri" href="/contato/?perfil=empresa#formulario"><span>Falar com a Voluen</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="mailto:contato@voluen.com.br"><span>contato@voluen.com.br</span></a></div><div class="fm-ou rv"><a href="/solucoes/cidades/"><b>Voluen Cidades →</b><span>Voluen Alerta, para a gestão pública.</span></a><a href="/solucoes/sob-medida/"><b>Voluen Sob Medida →</b><span>Quando o sistema pronto não basta.</span></a></div></div></section>
 </main>
-<footer><div class="wrap">
-  <div class="cols">
-    <div><img src="/logo-branco.svg" alt="voluen" width="110" height="30" /><p>Tecnologia e inteligência para resolver problemas reais.</p><div class="redes"><a href="https://www.instagram.com/voluen.ofc" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Voluen" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/voluen-solu%C3%A7oes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Voluen" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.78 2.66 4.78 6.12v5.83h-4v-5.17c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.26h-4V9.75z"/></svg></a><a href="https://www.youtube.com/channel/UCa5PRmnaFDjdW0UJkDZf11Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Voluen" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.84C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.46A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.84c1.6.46 7.8.46 7.8.46s6.2 0 7.8-.46a2.6 2.6 0 0 0 1.8-1.84A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></div></div>
-    <div><span class="ft">Voluen</span><a href="/sobre/">Sobre a Voluen</a><a href="/solucoes/">Soluções</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança e privacidade</a><a href="/privacidade/">Política de privacidade</a><a href="/contato/">Contato</a></div>
-    <div><span class="ft">Contato</span><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="https://imperatriz.voluen.com.br/">Voluen Alerta (protótipo)</a><span>Imperatriz, Maranhão</span></div>
-  </div>
-  <div class="fim">© 2026 Voluen. Todos os direitos reservados.</div>
-</div></footer>
-<script src="/assets/site.js?v=aff2983b" defer></script><script src="/assets/sistema.js?v=d6217654" defer></script><script src="/assets/entrada.js?v=8e91ce04" defer></script>
+<footer class="rod"><div class="w"><div><img src="/logo-branco.svg" alt="voluen" width="110" height="28"><p>Tecnologia e inteligência para resolver problemas reais.</p></div><div><h4>Documentos</h4><a href="/sobre/">Sobre a Voluen</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança e privacidade</a><a href="/privacidade/">Política de privacidade</a><a href="/contato/">Contato</a></div><p class="leg2">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p></div></footer>
+
+<script src="/assets/vlg.js?v=a7dfaebb" defer></script><script src="/assets/novo.js?v=45ddb1d3" defer></script><script src="/assets/entrada.js?v=8e91ce04" defer></script>
 </body>
 </html>
