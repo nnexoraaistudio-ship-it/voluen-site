@@ -2,8 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Horizonte Imóveis (demonstração conceitual)</title>
+<link rel="canonical" href="https://voluen.com.br/demos/horizonte-imoveis/">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demonstração conceitual da Voluen Sites: vitrine imobiliária fictícia, com filtros, página de imóvel e agendamento de visita simulado.">
 <link rel="preload" href="img/hero.jpg" as="image">
@@ -80,11 +82,11 @@ footer{background:#06161a;color:#8aa0a4;padding:30px clamp(20px,4vw,56px) 50px;f
 </style>
 </head>
 <body>
-<div class="demo">Demonstração conceitual da Voluen Sites · imóveis, valores e bairros fictícios · <a href="/solucoes/sites/#projetos">voltar</a></div>
+<div class="demo"><img src="/logo-branco.svg" alt="Voluen" height="13" style="height:13px;width:auto;flex:none">Demonstração conceitual da Voluen Sites · imóveis, valores e bairros fictícios · <a href="/solucoes/sites/#projetos">voltar</a></div>
 <header class="nav"><a class="logo" href="#"><i></i>Horizonte Imóveis</a><nav aria-label="Principal"><a href="#imoveis">Imóveis</a><a href="#processo">Como funciona</a><a href="#contato">Contato</a></nav><a class="btn" href="#contato">Falar com um corretor</a></header>
 <main>
 <div class="hero"><div class="t"><span class="eb">Casas, apartamentos e chácaras</span><h1>Encontre o imóvel certo para a sua próxima etapa.</h1><p>Filtre por tipo, quartos e valor, veja as fotos e agende a visita em poucos toques.</p>
-<form class="sb" id="sb" onsubmit="return false"><label>Tipo<select id="ft"><option>Todos</option><option>Casa</option><option>Apartamento</option><option>Chácara</option></select></label><label>Quartos (mínimo)<select id="fq"><option value="0">Qualquer</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Valor máximo<select id="fv"><option value="0">Sem limite</option><option value="800000">até R$ 800 mil</option><option value="1500000">até R$ 1,5 mi</option><option value="2500000">até R$ 2,5 mi</option></select></label><label>Ordenar<select id="fo"><option value="0">Mais recentes</option><option value="1">Menor valor</option><option value="2">Maior valor</option></select></label><a class="btn" href="#imoveis" id="fb">Ver imóveis</a></form></div>
+<form class="sb" id="sb"><label>Tipo<select id="ft"><option>Todos</option><option>Casa</option><option>Apartamento</option><option>Chácara</option></select></label><label>Quartos (mínimo)<select id="fq"><option value="0">Qualquer</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Valor máximo<select id="fv"><option value="0">Sem limite</option><option value="800000">até R$ 800 mil</option><option value="1500000">até R$ 1,5 mi</option><option value="2500000">até R$ 2,5 mi</option></select></label><label>Ordenar<select id="fo"><option value="0">Mais recentes</option><option value="1">Menor valor</option><option value="2">Maior valor</option></select></label><a class="btn" href="#imoveis" id="fb">Ver imóveis</a><p class="nota-priv" style="font-size:.78rem;opacity:.75;margin:12px 0 0">Demonstração: nada é enviado ou guardado. <a href="/privacidade/">Privacidade</a></p></form></div>
 <div class="ph"><img src="img/hero.jpg" width="1600" height="1067" alt="Casa moderna com grandes vidros iluminada no fim do dia" fetchpriority="high"><span>Imóvel fictício · demonstração</span></div></div>
 
 <section id="imoveis"><div class="top rv"><div><h2>Imóveis em destaque</h2><p id="ct">5 imóveis fictícios</p></div></div>
@@ -94,40 +96,10 @@ footer{background:#06161a;color:#8aa0a4;padding:30px clamp(20px,4vw,56px) 50px;f
 <section class="pq" id="processo"><h2 class="rv">Da busca à chave, em quatro passos claros.</h2>
 <div class="rv"><h3>1. Busca</h3><p>Filtros simples e fotos grandes, sem formulários longos.</p></div><div class="rv"><h3>2. Visita</h3><p>Agendamento por dia e horário, confirmado pelo corretor.</p></div><div class="rv"><h3>3. Proposta</h3><p>Condições conversadas com transparência. Etapa de exemplo.</p></div></section>
 
-<section class="ct" id="contato"><h2 class="rv">Quer ajuda para escolher?</h2><p class="rv">Em um site real, o botão abre uma conversa no WhatsApp da imobiliária. Aqui é uma simulação.</p><button class="btn rv" type="button" onclick="this.textContent='Demonstração: nada foi enviado'">Falar com um corretor</button></section>
+<section class="ct" id="contato"><h2 class="rv">Quer ajuda para escolher?</h2><p class="rv">Em um site real, o botão abre uma conversa no WhatsApp da imobiliária. Aqui é uma simulação.</p><button class="btn rv" type="button" data-nada>Falar com um corretor</button></section>
 </main>
-<footer><span>Horizonte Imóveis · marca fictícia criada pela Voluen Sites para demonstração. Sem endereço, telefone, CRECI, CNPJ ou imóveis reais.</span><span>Fotos de banco de imagens livre: <a href="https://unsplash.com/photos/4vioYQ9Nn9Y?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Arthur BAUDRY</a>, <a href="https://unsplash.com/photos/hHz4yrvxwlA?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Avi Werde</a>, <a href="https://unsplash.com/photos/QlrpgvmdOSU?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Salman Saqib</a>, <a href="https://unsplash.com/photos/d2hYqpR0YS0?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Alef Morais</a>, <a href="https://unsplash.com/photos/VZ2z8ozzy10?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Prydumano Design</a>, <a href="https://unsplash.com/photos/KYM5QsbRsxk?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Gerda Kauks</a>, <a href="https://unsplash.com/photos/TmRckxjJoP8?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Carlos Machado</a>, <a href="https://unsplash.com/photos/s8XrxZPPnVI?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">João Pedro Schmitz</a>, via <a href="https://unsplash.com/?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Unsplash</a>. As imagens são ilustrativas e não mostram a marca fictícia.</span><a href="/solucoes/sites/#projetos">Voltar para Voluen Sites</a></footer>
+<footer><span>Horizonte Imóveis · marca fictícia criada pela Voluen Sites para demonstração. Sem endereço, telefone, CRECI, CNPJ ou imóveis reais.</span><span>Fotos de banco de imagens livre: <a href="https://unsplash.com/photos/4vioYQ9Nn9Y?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Arthur BAUDRY</a>, <a href="https://unsplash.com/photos/hHz4yrvxwlA?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Avi Werde</a>, <a href="https://unsplash.com/photos/QlrpgvmdOSU?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Salman Saqib</a>, <a href="https://unsplash.com/photos/d2hYqpR0YS0?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Alef Morais</a>, <a href="https://unsplash.com/photos/VZ2z8ozzy10?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Prydumano Design</a>, <a href="https://unsplash.com/photos/KYM5QsbRsxk?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Gerda Kauks</a>, <a href="https://unsplash.com/photos/TmRckxjJoP8?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Carlos Machado</a>, <a href="https://unsplash.com/photos/s8XrxZPPnVI?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">João Pedro Schmitz</a>, via <a href="https://unsplash.com/?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Unsplash</a>. As imagens são ilustrativas e não mostram a marca fictícia.</span><a href="/solucoes/sites/#projetos">Voltar para Voluen Sites</a><span><a href="/privacidade/">Privacidade</a>: nenhum dado digitado aqui é enviado ou armazenado.</span></footer>
 <div class="md" id="md" role="dialog" aria-modal="true" aria-label="Detalhes do imóvel"><div class="mb" id="mb"></div></div>
-<script>
-(function(){
-var I=[
-{n:"Casa com piscina e varanda",t:"Casa",b:"Residencial Aurora",q:4,a:320,v:1850000,vg:2,img:["piscina","hero"]},
-{n:"Casa térrea com jardim",t:"Casa",b:"Jardim Horizonte",q:3,a:210,v:980000,vg:2,img:["terrea"]},
-{n:"Sobrado em madeira e vidro",t:"Casa",b:"Parque das Acácias",q:4,a:280,v:1420000,vg:3,img:["sobrado"]},
-{n:"Apartamento de 3 quartos",t:"Apartamento",b:"Centro Novo",q:3,a:118,v:720000,vg:2,img:["sala","cozinha"]},
-{n:"Chácara com piscina e pomar",t:"Chácara",b:"Zona rural (fictícia)",q:5,a:4000,v:2300000,vg:6,img:["chacara","aereo"]}];
-var $=function(s){return document.querySelector(s)};
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function brl(v){return 'R$ '+v.toLocaleString('pt-BR')}
-function list(){var t=$('#ft').value,q=+$('#fq').value,v=+$('#fv').value,o=$('#fo').value;
- var r=I.map(function(x,k){x.k=k;return x}).filter(function(x){return(t==='Todos'||x.t===t)&&x.q>=q&&(!v||x.v<=v)});
- if(o==='1')r.sort(function(a,b){return a.v-b.v});if(o==='2')r.sort(function(a,b){return b.v-a.v});
- $('#gl').innerHTML=r.map(function(x){return '<button type="button" class="im rv on" data-k="'+x.k+'"><div class="f"><img src="img/'+x.img[0]+'.jpg" width="1600" height="1067" loading="lazy" alt="'+esc(x.n)+'"><b>'+x.t+'</b><i>fictício</i></div><div class="b"><h3>'+esc(x.n)+'</h3><div class="l">'+esc(x.b)+'</div><ul><li><b>'+x.q+'</b> quartos</li><li><b>'+x.a.toLocaleString("pt-BR")+'</b> m²</li><li><b>'+x.vg+'</b> vagas</li></ul><div class="v">'+brl(x.v)+'<small>valor fictício, ilustrativo</small></div></div></button>'}).join('');
- $('#vz').style.display=r.length?'none':'block';$('#ct').textContent=r.length+(r.length===1?' imóvel fictício':' imóveis fictícios')}
-['#ft','#fq','#fv','#fo'].forEach(function(s){$(s).addEventListener('change',list)});
-function days(){var r=[],d=new Date();while(r.length<6){d.setDate(d.getDate()+1);r.push(d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}))}return r}
-function open(k){var x=I[k];$('#mb').innerHTML='<div class="gal"><button class="xx" type="button" id="xx" aria-label="Fechar">×</button><img id="gm" src="img/'+x.img[0]+'.jpg" width="1600" height="1067" alt="'+esc(x.n)+'"><div class="th">'+x.img.map(function(m,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-i="'+m+'" aria-label="Foto '+(i+1)+'"><img src="img/'+m+'.jpg" width="160" height="107" alt=""></button>'}).join('')+'</div></div><div class="inf"><h3>'+esc(x.n)+'</h3><div class="l">'+esc(x.b)+' · '+x.t+' · imóvel fictício</div><div class="fh"><div><b>'+x.q+'</b>quartos</div><div><b>'+x.a.toLocaleString("pt-BR")+' m²</b>área</div><div><b>'+x.vg+'</b>vagas</div><div><b>'+brl(x.v)+'</b>valor fictício</div></div><form id="vf" onsubmit="return false"><label for="vd" class="sim">Dia da visita</label><select id="vd">'+days().map(function(d){return '<option>'+d+'</option>'}).join('')+'</select><select id="vh" aria-label="Horário"><option>9h</option><option>10h30</option><option>14h</option><option>16h</option></select><input id="vn" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome"><button class="btn" type="submit">Agendar visita</button><div class="out" id="vo" role="status"></div><p class="sim">Agendamento simulado. Nada é enviado.</p></form></div>';
- $('#md').classList.add('on');
- $('#vf').addEventListener('submit',function(){var o=$('#vo');o.textContent='Resumo (simulado): visita a "'+x.n+'" em '+$('#vd').value+', às '+$('#vh').value+', em nome de '+($('#vn').value||'visitante')+'. Nada foi enviado.';o.classList.add('on')})}
-document.addEventListener('click',function(e){var c=e.target.closest('[data-k]'),th=e.target.closest('[data-i]');
- if(c)open(+c.dataset.k);
- if(th){$('#gm').src='img/'+th.dataset.i+'.jpg';document.querySelectorAll('.th button').forEach(function(b){b.setAttribute('aria-pressed',b===th)})}
- if(e.target.id==='xx'||e.target.id==='md')$('#md').classList.remove('on')});
-addEventListener('keydown',function(e){if(e.key==='Escape')$('#md').classList.remove('on')});
-var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
-list();
-})();
-</script>
+<script src="demo.js" defer></script>
 </body>
 </html>

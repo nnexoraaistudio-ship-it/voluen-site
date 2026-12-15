@@ -42,7 +42,7 @@
     ]
   },
   "links": {
-    "hosts_externos_autorizados": ["www.instagram.com", "www.linkedin.com", "www.youtube.com", "wa.me", "imperatriz.voluen.com.br", "alerta.voluen.com.br", "voluen.com.br", "schema.org"]
+    "hosts_externos_autorizados": ["www.instagram.com", "www.linkedin.com", "www.youtube.com", "wa.me", "imperatriz.voluen.com.br", "alerta.voluen.com.br", "voluen.com.br", "schema.org", "unsplash.com"]
   },
   "seguranca": {
     "scripts_externos_autorizados": [],
