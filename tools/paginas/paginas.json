@@ -74,59 +74,74 @@
  {
   "arquivo": "solucoes/empresas/index.html",
   "url": "/solucoes/empresas/",
-  "corpo": "empresas.html",
+  "corpo": "empresas-novo.html",
   "titulo": "Voluen Empresas | Sistemas para o dia a dia do seu negócio",
   "og_titulo": "Voluen Empresas | Sistemas para o dia a dia do seu negócio",
   "descricao": "Voluen Empresas: sistemas prontos para o dia a dia do seu negócio, com implantação e suporte próximos. Primeiro produto: Voluen Agenda, para clínicas, em validação.",
   "css": [
-   "vsm.css",
-   "vsm-inner.css",
-   "sistema.css"
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css",
+   "sites.css",
+   "fm.css"
   ],
-  "body": "vsm-inner sistema",
+  "body": "rt",
   "scripts": [
-   "site.js",
-   "sistema.js"
+   "vlg.js",
+   "novo.js"
   ],
-  "intro": "Empresas"
+  "intro": "Empresas",
+  "bruto": true,
+  "boot": "novo-boot-sem-intro.js",
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
  },
  {
   "arquivo": "solucoes/cidades/index.html",
   "url": "/solucoes/cidades/",
-  "corpo": "cidades.html",
+  "corpo": "cidades-novo.html",
   "titulo": "Voluen Cidades | Tecnologia para a gestão pública",
   "og_titulo": "Voluen Cidades | Tecnologia para a gestão pública",
   "descricao": "Voluen Cidades: tecnologia para a gestão pública entender e agir sobre problemas reais. Primeiro produto: Voluen Alerta, protótipo para alagamentos em Imperatriz.",
   "css": [
-   "vsm.css",
-   "vsm-inner.css",
-   "sistema.css"
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css",
+   "sites.css",
+   "fm.css"
   ],
-  "body": "vsm-inner sistema",
+  "body": "rt",
   "scripts": [
-   "site.js",
-   "sistema.js"
+   "vlg.js",
+   "novo.js"
   ],
-  "intro": "Cidades"
+  "intro": "Cidades",
+  "bruto": true,
+  "boot": "novo-boot-sem-intro.js",
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
  },
  {
   "arquivo": "solucoes/sob-medida/index.html",
   "url": "/solucoes/sob-medida/",
-  "corpo": "sob-medida.html",
+  "corpo": "sob-medida-novo.html",
   "titulo": "Voluen Sob Medida | Projetos de software do diagnóstico à entrega",
   "og_titulo": "Voluen Sob Medida | Projetos de software do diagnóstico à entrega",
   "descricao": "Voluen Sob Medida: quando a sua necessidade não cabe num sistema pronto, a Voluen desenvolve junto com você, do diagnóstico à entrega.",
   "css": [
-   "vsm.css",
-   "vsm-inner.css",
-   "sistema.css"
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css",
+   "sites.css",
+   "fm.css"
   ],
-  "body": "vsm-inner sistema",
+  "body": "rt",
   "scripts": [
-   "site.js",
-   "sistema.js"
+   "vlg.js",
+   "novo.js"
   ],
-  "intro": "Sob Medida"
+  "intro": "Sob Medida",
+  "bruto": true,
+  "boot": "novo-boot-sem-intro.js",
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\""
  },
  {
   "arquivo": "solucoes/voluen-alerta/index.html",
