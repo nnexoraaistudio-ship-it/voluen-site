@@ -1,0 +1,150 @@
+/* Voluen Sites: demos conceituais, estágio responsivo, simulador e método. Sem dependências. */
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('rm');
+var WA='https://wa.me/559981816552';
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---- demonstrações conceituais (marcas fictícias, sem preços, sem clientes reais) ---- */
+var P=[
+{id:'gastro',seg:'Restaurantes e gastronomia',nome:'Brasa do Sertão',desc:'Cardápio digital, reservas e pedidos pelo WhatsApp, com identidade calorosa.',feats:['Cardápio digital','Reservas','WhatsApp'],
+ c:['#3A1A0E','#7A2E12','#F2B66D'],art:'radial-gradient(circle at 28% 38%,var(--c3) 0 13%,transparent 14%),radial-gradient(circle at 64% 58%,rgba(255,255,255,.22) 0 21%,transparent 22%),radial-gradient(120% 90% at 78% 18%,var(--c2),var(--c1))',
+ h:'Sabores do sertão, à mesa.',p:'Carnes, cuscuz e receitas de família em um ambiente acolhedor.',cta:'Reservar mesa',lista:'Cardápio',
+ it:[['Carne de sol','Acompanha macaxeira e vinagrete.'],['Baião de dois','Receita da casa, com queijo coalho.'],['Moqueca de peixe','Leite de coco e pimentões frescos.'],['Cuscuz recheado','Opção para o café ou o jantar.']]},
+{id:'clinica',seg:'Clínicas e consultórios',nome:'Clínica Vida Plena',desc:'Apresenta especialidades, equipe e agendamento, com tom sereno e confiável.',feats:['Agendamento online','Equipe','Formulário de contato'],
+ c:['#0E4D5A','#177C86','#CFF3EE'],art:'radial-gradient(circle at 70% 30%,rgba(255,255,255,.6) 0 9%,transparent 10%),radial-gradient(circle at 30% 70%,var(--c3) 0 18%,transparent 19%),linear-gradient(145deg,var(--c2),var(--c1))',
+ h:'Cuidado com tempo e atenção.',p:'Consultas e acompanhamento em um só lugar, com agendamento simples.',cta:'Agendar consulta',lista:'Especialidades',
+ it:[['Clínica geral','Avaliação e acompanhamento.'],['Nutrição','Planos alimentares individuais.'],['Psicologia','Atendimento acolhedor.'],['Fisioterapia','Reabilitação e prevenção.']]},
+{id:'escritorio',seg:'Escritórios e empresas',nome:'Norte Advisory',desc:'Site institucional sóbrio para escritórios, com áreas de atuação e contato direto.',feats:['Site institucional','Áreas de atuação','Contato'],
+ c:['#0B1F3A','#1E3F6B','#C9D6E8'],art:'linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px) 0 0/22% 100%,radial-gradient(circle at 75% 30%,var(--c3) 0 10%,transparent 11%),linear-gradient(160deg,var(--c2),var(--c1))',
+ h:'Clareza para decisões importantes.',p:'Consultoria e assessoria com atuação próxima e transparente.',cta:'Falar com a equipe',lista:'Áreas de atuação',
+ it:[['Consultoria empresarial','Diagnóstico e planejamento.'],['Assessoria contratual','Apoio na análise de contratos.'],['Gestão e processos','Organização do dia a dia.'],['Capacitação','Treinamento para equipes.']]},
+{id:'loja',seg:'Lojas e comércio eletrônico',nome:'Casa Linha',desc:'Vitrine digital com catálogo, categorias e caminho direto até a compra.',feats:['Catálogo de produtos','Pagamentos online','Categorias'],
+ c:['#2B2B33','#4A3F5E','#F4D9C6'],art:'radial-gradient(circle at 35% 40%,var(--c3) 0 16%,transparent 17%),radial-gradient(circle at 68% 62%,rgba(255,255,255,.28) 0 12%,transparent 13%),linear-gradient(150deg,var(--c2),var(--c1))',
+ h:'Peças que transformam a casa.',p:'Decoração e utilidades selecionadas, com envio para todo o Brasil.',cta:'Ver coleção',lista:'Coleções',
+ it:[['Sala','Mantas, almofadas e luminárias.'],['Cozinha','Utensílios que combinam.'],['Quarto','Texturas para descansar.'],['Presentes','Ideias para todas as ocasiões.']]},
+{id:'imobiliaria',seg:'Imobiliárias',nome:'Horizonte Imóveis',desc:'Vitrine de imóveis com filtros, galeria e contato rápido com o corretor.',feats:['Catálogo de imóveis','Filtros','WhatsApp'],
+ c:['#14343F','#2E6A7A','#E6D8B8'],art:'linear-gradient(180deg,transparent 58%,rgba(0,0,0,.25) 58%),linear-gradient(90deg,var(--c3) 0 16%,transparent 16%) 18% 40%/30% 40% no-repeat,linear-gradient(90deg,rgba(255,255,255,.7) 0 100%) 54% 28%/22% 52% no-repeat,linear-gradient(160deg,var(--c2),var(--c1))',
+ h:'O lugar certo para o seu próximo capítulo.',p:'Casas e apartamentos para morar ou investir, com acompanhamento de perto.',cta:'Ver imóveis',lista:'Imóveis',
+ it:[['Casa com quintal','Espaço para a família crescer.'],['Apartamento central','Perto de tudo.'],['Terreno residencial','Pronto para construir.'],['Sala comercial','Para começar seu negócio.']]},
+{id:'beleza',seg:'Beleza e estética',nome:'Ateliê Lume',desc:'Apresenta serviços, galeria e agendamento com estética delicada e moderna.',feats:['Agendamento online','Galeria','Serviços'],
+ c:['#4B2A3F','#8A4F6E','#F6DDE6'],art:'radial-gradient(circle at 50% 42%,var(--c3) 0 20%,transparent 21%),radial-gradient(circle at 50% 42%,rgba(255,255,255,.3) 0 32%,transparent 33%),linear-gradient(150deg,var(--c2),var(--c1))',
+ h:'Realce o que há de melhor em você.',p:'Tratamentos e cuidados pessoais em um espaço pensado para o seu bem-estar.',cta:'Agendar horário',lista:'Serviços',
+ it:[['Cabelo','Corte, cor e tratamento.'],['Unhas','Cuidado e acabamento.'],['Estética facial','Limpeza e hidratação.'],['Sobrancelhas','Design e finalização.']]},
+{id:'servicos',seg:'Prestadores de serviços',nome:'Prime Reparos',desc:'Página direta para quem presta serviços: o que faz, onde atende e como chamar.',feats:['Landing page','WhatsApp','Área de atendimento'],
+ c:['#10304F','#0B4DA2','#FFD479'],art:'repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px),radial-gradient(circle at 70% 35%,var(--c3) 0 11%,transparent 12%),linear-gradient(150deg,var(--c2),var(--c1))',
+ h:'Resolvemos hoje o que atrapalha você.',p:'Manutenção residencial e comercial com atendimento organizado e rápido.',cta:'Pedir orçamento',lista:'Serviços',
+ it:[['Elétrica','Instalação e reparos.'],['Hidráulica','Vazamentos e manutenção.'],['Pintura','Acabamento caprichado.'],['Pequenas obras','Reformas pontuais.']]}
+];
+function ms(p,live,pg){
+ var nav=['Início',p.lista,'Contato'];
+ var n='<div class="ms-n"><b>'+esc(p.nome)+'</b><span class="ms-l">'+nav.map(function(t,i){return live?'<button type="button" data-pg="'+i+'"'+(i===(pg||0)?' aria-current="true"':'')+'>'+esc(t)+'</button>':'<span class="ms-i"'+(i===0?' aria-current="true"':'')+'>'+esc(t)+'</span>'}).join('')+'</span>'+(live?'<button type="button" class="ms-b" data-pg="2">'+esc(p.cta)+'</button>':'<span class="ms-b">'+esc(p.cta)+'</span>')+'</div>';
+ var home='<div class="ms-pg on" data-i="0"><div class="ms-h"><div><h3>'+esc(p.h)+'</h3><p>'+esc(p.p)+'</p><span class="ms-b">'+esc(p.cta)+'</span></div><div class="ms-a"></div></div><div class="ms-c">'+p.it.slice(0,3).map(function(x){return '<div><div class="ms-t"></div><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p></div>'}).join('')+'</div></div>';
+ var lista='<div class="ms-pg" data-i="1"><div class="ms-lt"><h3>'+esc(p.lista)+'</h3>'+p.it.map(function(x){return '<div><div class="ms-t"></div><div><h5>'+esc(x[0])+'</h5><p>'+esc(x[1])+'</p></div></div>'}).join('')+'</div></div>';
+ var ct='<div class="ms-pg" data-i="2"><div class="ms-ct"><h3>Fale com a gente</h3><p>Demonstração conceitual: este formulário não envia nada.</p><i>Seu nome</i><i>Seu contato</i><i>Como podemos ajudar?</i><button type="button" data-dm="1">'+esc(p.cta)+'</button></div></div>';
+ var el=document.createElement('div');el.className='ms';el.style.cssText='--c1:'+p.c[0]+';--c2:'+p.c[1]+';--c3:'+p.c[2]+';--art:'+p.art;
+ el.innerHTML=n+home+lista+ct+'<div class="ms-ft">'+esc(p.nome)+' · demonstração conceitual da Voluen Sites</div>';
+ if(!live)el.setAttribute('inert','');
+ return el}
+/* escala o mini-site: ele é desenhado na largura real do aparelho e reduzido para caber */
+var ro=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(e){fit(e.target)})}):null;
+function fit(scr){var m=$('.ms',scr);if(!m)return;var w=parseFloat(scr.dataset.v)||1280,k=scr.clientWidth/w;if(!k)return;m.style.setProperty('--w',w+'px');m.style.setProperty('--k',k)}
+function mount(scr,p,v,live){scr.dataset.v=v;scr.textContent='';scr.appendChild(ms(p,live));fit(scr);if(ro)ro.observe(scr)}
+
+/* ---- hero: aparelhos ---- */
+var hd=$('#sxHd');
+if(hd){$$('.sx-d',hd).forEach(function(d,i){var s=document.createElement('div');s.className='sx-scr';d.appendChild(s);mount(s,P[+d.dataset.hp],[1280,390,820][i]||1280,false)});
+ var tk=0;hd.parentNode.addEventListener('pointermove',function(e){if(rm||tk)return;tk=1;requestAnimationFrame(function(){tk=0;var r=hd.getBoundingClientRect();hd.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(2));hd.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(2))})},{passive:true})}
+
+/* ---- portfólio ---- */
+var gr=$('#sxGr'),fl=$('#sxFl'),cur='todos';
+if(gr){
+ gr.innerHTML=P.map(function(p,i){return '<article class="sx-pc" data-s="'+p.id+'"><div class="sx-pv"><div class="sx-scr" data-v="1280" data-i="'+i+'" aria-hidden="true"></div><div class="sx-ph" aria-hidden="true"><div class="sx-scr" data-v="390" data-i="'+i+'"></div></div></div><div class="sx-pi"><small>'+esc(p.seg)+'</small><h3>'+esc(p.nome)+'</h3><p>'+esc(p.desc)+'</p><span class="sx-ft">'+p.feats.map(esc).join(' · ')+'</span><span class="sx-bd">Demonstração conceitual</span><button type="button" class="btn" data-demo="'+i+'"><span>Explorar demonstração</span></button></div></article>'}).join('');
+ $$('.sx-scr',gr).forEach(function(s){mount(s,P[+s.dataset.i],+s.dataset.v,false)});
+ fl.innerHTML='<button type="button" data-f="todos" aria-pressed="true">Todos</button>'+P.map(function(p){return '<button type="button" data-f="'+p.id+'" aria-pressed="false">'+esc(p.seg)+'</button>'}).join('');
+ fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.f;$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});gr.classList.toggle('flt',cur!=='todos');
+  $$('.sx-pc',gr).forEach(function(c){var on=cur==='todos'||c.dataset.s===cur;c.hidden=!on;if(on){c.style.animation='none';void c.offsetWidth;c.style.animation=''}});
+  $$('.sx-scr',gr).forEach(fit)});
+ gr.addEventListener('click',function(e){var b=e.target.closest('[data-demo]');if(!b)return;abre(+b.dataset.demo)})
+}
+
+/* ---- estágio responsivo ---- */
+var dev=$('#sxDev'),scr=$('#sxScr'),stage=$('#sxStage'),pj=$('#sxPj'),cap=$('#sxCap'),url=$('#sxUrl'),mode='desk',pi=0;
+var MODS={desk:{w:980,r:.625,v:1280,n:'Computador'},tab:{w:440,r:1.33,v:820,n:'Tablet'},pho:{w:250,r:2.05,v:390,n:'Smartphone'}};
+function tam(){if(!scr)return;var m=MODS[mode],avail=Math.max(220,stage.clientWidth-(innerWidth<700?32:64)-30),w=Math.min(m.w,avail);scr.style.width=w+'px';scr.style.height=Math.round(w*m.r)+'px';scr.dataset.v=m.v;fit(scr)}
+function mostra(i){pi=i;var p=P[i];scr.textContent='';var m=ms(p,true);scr.appendChild(m);fit(scr);url.textContent=p.nome.toLowerCase().replace(/\s+/g,'-')+'.exemplo (demonstração)';
+ cap.textContent=p.seg+' · '+MODS[mode].n+'. Navegue pelo menu da demonstração. Marca fictícia, conteúdo ilustrativo.';
+ $$('button',pj).forEach(function(b,k){b.setAttribute('aria-pressed',k===i)})}
+if(dev){
+ pj.innerHTML=P.map(function(p,i){return '<button type="button" aria-pressed="false" data-i="'+i+'">'+esc(p.nome)+'</button>'}).join('');
+ pj.addEventListener('click',function(e){var b=e.target.closest('button');if(b)mostra(+b.dataset.i)});
+ $('#sxDv').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;dev.dataset.m=mode;$$('button',this).forEach(function(x){x.setAttribute('aria-pressed',x===b)});tam();cap.textContent=P[pi].seg+' · '+MODS[mode].n+'. O layout se reorganiza para esta tela.'});
+ scr.addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(b){var m=$('.ms',scr);$$('.ms-pg',m).forEach(function(g){g.classList.toggle('on',g.dataset.i===b.dataset.pg)});$$('.ms-n [data-pg]:not(.ms-b)',m).forEach(function(x){x.setAttribute('aria-current',x.dataset.pg===b.dataset.pg)});return}
+  if(e.target.closest("[data-dm]"))cap.textContent='Demonstração conceitual: este botão não envia nada.'});
+ if(ro)ro.observe(scr);tam();mostra(0);addEventListener('resize',function(){clearTimeout(tam._t);tam._t=setTimeout(tam,120)})}
+function abre(i){if(!dev)return;mostra(i);$('#responsivo').scrollIntoView({behavior:rm?'auto':'smooth'})}
+
+/* ---- bento ---- */
+var B=[
+['Sites institucionais','Apresentam a empresa com clareza e passam confiança desde o primeiro acesso.','Site institucional'],
+['Landing pages','Uma página, uma oferta, um próximo passo.','Landing page'],
+['Cardápios digitais','Pratos, categorias e pedido pelo WhatsApp.','Restaurante'],
+['Catálogos digitais','Seus produtos organizados e fáceis de consultar.','Catálogo digital'],
+['Lojas virtuais','Vitrine e compra em um caminho simples.','Loja virtual'],
+['Redesign de sites','Renovamos o que já existe, mantendo o que funciona.','Projeto personalizado'],
+['Sites personalizados','Quando o seu caso pede algo sob medida.','Projeto personalizado'],
+['Manutenção e evolução digital','Ajustes, atualizações e novos recursos depois que o site está no ar.','Projeto personalizado']];
+var bn=$('#sxBn');
+if(bn){bn.innerHTML=B.map(function(b,i){return '<article class="sx-bt rv'+(i%3?' d'+(i%3):'')+'"><i class="sx-v" aria-hidden="true"></i><b>'+('0'+(i+1))+'</b><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p><button type="button" data-tp="'+esc(b[2])+'" data-ob="'+esc(b[0])+'"'+(i===7?' data-ft="Manutenção mensal"':'')+'>Simular este projeto</button></article>'}).join('');
+ bn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.tipo=b.dataset.tp;S.extra=b.dataset.ob;if(b.dataset.ft)S.rec[b.dataset.ft]=1;S.passo=1;draw();$('#simulador').scrollIntoView({behavior:rm?'auto':'smooth'})})}
+
+/* ---- simulador ---- */
+var T=['Site institucional','Landing page','Restaurante','Loja virtual','Catálogo digital','Projeto personalizado'];
+var E=['Página única','Até 5 páginas','Até 10 páginas','Mais de 10 páginas','Ainda não sei'];
+var R=['Integração com WhatsApp','Agendamento online','Painel administrativo','Pagamentos online','Blog','Formulários de contato','Catálogo de produtos','Cardápio digital','Integrações personalizadas','Manutenção mensal'];
+var S={passo:0,tipo:'',estr:'',rec:{},nome:'',seg:'',resp:'',cont:'',obj:'',info:'',extra:'',err:{}};
+var sim=$('#sxSim');
+var TIT=['Qual é o tipo de projeto?','Qual estrutura você imagina?','Quais recursos fazem sentido?','Conte sobre o seu negócio','Revise o seu briefing'];
+var SUB=['Escolha o que mais se aproxima do que você precisa.','Uma estimativa já ajuda. Se estiver em dúvida, marque "Ainda não sei".','Marque quantos quiser. Você pode pular esta etapa.','Usaremos isso para preparar a conversa. Campos com * são obrigatórios.','Confira as respostas. Você pode editar qualquer parte antes de abrir o WhatsApp.'];
+function recs(){return R.filter(function(r){return S.rec[r]})}
+function valida(){var e={},t=function(v){return String(v||'').trim()};
+ if(t(S.nome).length<2)e.nome='Informe o nome da empresa.';
+ if(t(S.resp).length<2)e.resp='Informe o nome do responsável.';
+ var c=t(S.cont),dg=c.replace(/\D/g,'');if(!(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)||(dg.length>=10&&dg.length<=13&&!/[a-z]/i.test(c))))e.cont='Use um e-mail válido ou telefone com DDD.';
+ if(t(S.obj).length<5)e.obj='Descreva em poucas palavras o objetivo do projeto.';
+ S.err=e;return !Object.keys(e).length}
+function msg(){var l=['Olá, Voluen! Quero conversar sobre um projeto de site.','','Tipo de projeto: '+S.tipo+(S.extra?' ('+S.extra+')':''),'Estrutura: '+S.estr,'Recursos: '+(recs().join(', ')||'ainda não defini'),'Empresa: '+S.nome,'Segmento: '+(S.seg||'não informado'),'Responsável: '+S.resp,'Contato: '+S.cont,'Objetivo: '+S.obj];
+ if(S.info.trim())l.push('Informações adicionais: '+S.info.trim());l.push('','(Briefing montado no simulador do site da Voluen.)');return l.join('\n')}
+function opt(arr,sel,k){return '<div class="sx-op" role="group">'+arr.map(function(a,i){return '<button type="button" data-k="'+k+'" data-v="'+esc(a)+'" aria-pressed="'+(k==='rec'?!!S.rec[a]:sel===a)+'">'+esc(a)+'</button>'}).join('')+'</div>'}
+function fld(id,rot,val,extra,tag){var er=S.err[id];var h='<label class="'+(extra||'')+'">'+rot+(tag==='ta'?'<textarea':'<input')+' data-f="'+id+'" '+(tag==='ta'?'':'value="'+esc(val)+'" ')+'aria-invalid="'+!!er+'"'+(er?' aria-describedby="e-'+id+'"':'')+(id==='cont'?' autocomplete="email" inputmode="email"':'')+(id==='nome'?' autocomplete="organization"':'')+(id==='resp'?' autocomplete="name"':'')+(tag==='ta'?'>'+esc(val)+'</textarea>':'>')+(er?'<span class="sx-er" id="e-'+id+'">'+er+'</span>':'')+'</label>';return h}
+function draw(foco){
+ if(!sim)return;var p=S.passo,h='<div class="sx-pg"><span>Passo '+(p+1)+' de 5</span><div class="sx-pb" role="progressbar" aria-label="Progresso do simulador" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+(p+1)+'"><i style="width:'+((p+1)*20)+'%"></i></div></div><div class="sx-stp"><h3 tabindex="-1" id="sxH">'+TIT[p]+'</h3><p>'+SUB[p]+'</p>';
+ if(p===0)h+=opt(T,S.tipo,'tipo');
+ if(p===1)h+=opt(E,S.estr,'estr');
+ if(p===2)h+=opt(R,'','rec');
+ if(p===3)h+='<div class="sx-fd">'+fld('nome','Nome da empresa *',S.nome)+fld('seg','Segmento',S.seg)+fld('resp','Nome do responsável *',S.resp)+fld('cont','Contato (e-mail ou telefone com DDD) *',S.cont)+fld('obj','Objetivo do projeto *',S.obj,'w2','ta')+fld('info','Informações adicionais',S.info,'w2','ta')+'</div>';
+ if(p===4){var L=[['Tipo',S.tipo+(S.extra?' · '+S.extra:''),0],['Estrutura',S.estr,1],['Recursos',recs().join(', ')||'Ainda não defini',2],['Empresa',S.nome+(S.seg?' · '+S.seg:''),3],['Responsável',S.resp,3],['Contato',S.cont,3],['Objetivo',S.obj+(S.info.trim()?'\n'+S.info.trim():''),3]];
+  h+='<dl class="sx-sm">'+L.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1]).replace(/\n/g,'<br>')+'</dd><button type="button" data-ed="'+r[2]+'" aria-label="Editar '+r[0]+'">Editar</button></div>'}).join('')+'</dl>'}
+ h+='</div><div class="sx-nv">'+(p>0?'<button type="button" class="btn vl" data-nav="-1"><span>← Voltar</span></button>':'');
+ if(p<4)h+='<button type="button" class="btn pri" data-nav="1"'+((p===0&&!S.tipo)||(p===1&&!S.estr)?' disabled':'')+'><span>'+(p===3?'Revisar resumo':p===2?(recs().length?'Continuar':'Pular esta etapa'):'Continuar')+'</span></button>';
+ else h+='<a class="btn pri" id="sxWa" href="'+WA+'?text='+encodeURIComponent(msg())+'" target="_blank" rel="noopener"><span>Abrir WhatsApp com a mensagem</span></a><button type="button" class="btn lg sx-gl" data-cp="1"><span>Copiar resumo</span></button><button type="button" class="btn vl" data-rs="1"><span>Recomeçar</span></button>';
+ h+='</div>'+(p===4?'<p class="sx-ok" id="sxOk" role="status">Nada foi enviado ainda. O WhatsApp abre com a mensagem pronta e ela só segue quando você tocar em enviar.</p>':'');
+ sim.innerHTML=h;if(foco!==false){var t=$('#sxH');t&&t.focus({preventScroll:true})}}
+if(sim){
+ sim.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){var k=b.dataset.k,v=b.dataset.v;if(k==='rec'){S.rec[v]=!S.rec[v];b.setAttribute('aria-pressed',!!S.rec[v]);var c=$('[data-nav="1"] span',sim);if(c)c.textContent=recs().length?'Continuar':'Pular esta etapa'}else{S[k]=v;if(k==='tipo')S.extra='';$$('[data-k="'+k+'"]',sim).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('[data-nav="1"]',sim).disabled=false}return}
+  if(b.dataset.nav){var d=+b.dataset.nav;if(d>0&&S.passo===3&&!valida()){draw(false);var er=$('[aria-invalid=true]',sim);er&&er.focus();return}S.passo=Math.max(0,Math.min(4,S.passo+d));draw();return}
+  if(b.dataset.ed){S.passo=+b.dataset.ed;draw();return}
+  if(b.dataset.rs){S.passo=0;S.tipo=S.estr=S.extra='';S.rec={};draw();return}
+  if(b.dataset.cp){var ok=$('#sxOk');(navigator.clipboard?navigator.clipboard.writeText(msg()):Promise.reject()).then(function(){ok.textContent='Resumo copiado. Nada foi enviado.'},function(){ok.textContent='Não foi possível copiar automaticamente. Use o botão do WhatsApp.'})}});
+ sim.addEventListener('input',function(e){var f=e.target.dataset.f;if(f)S[f]=e.target.value});
+ draw(false)}
+
+/* ---- método: linha acompanha a rolagem ---- */
+var tl=$('#sxTl');
+if(tl){var st=$$('.sx-st',tl),tk2=0;
+ function lin(){tk2=0;var r=tl.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.6-r.top)/r.height));tl.style.setProperty('--p',p.toFixed(3));
+  st.forEach(function(s){var q=s.getBoundingClientRect();s.classList.toggle('on',q.top<vh*.72)})}
+ addEventListener('scroll',function(){if(!tk2){tk2=1;requestAnimationFrame(lin)}},{passive:true});addEventListener('resize',lin);lin()}
+})();
