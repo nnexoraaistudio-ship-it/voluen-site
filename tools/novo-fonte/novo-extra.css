@@ -23,3 +23,6 @@ body{--s1:#0B4DA2;--s2:#2BB3E6}
 @media(max-width:860px){.slats{flex-direction:column;height:auto!important}.slat{flex:none!important}.slat .ic{max-height:110px}}
 body{--s1:#0B4DA2;--s2:#2BB3E6}
 .sem-link{opacity:.85}.rod span.sem-link{display:block;margin:6px 0;color:inherit}
+
+#ecossistema .slat .go{margin-top:auto;padding-top:18px}
+#desenvolvemos .met{display:block;margin-top:40px}#desenvolvemos .passos{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,72px)}#desenvolvemos .met .nota{display:block!important;margin-top:28px}@media(max-width:860px){#desenvolvemos .passos{grid-template-columns:1fr}}
