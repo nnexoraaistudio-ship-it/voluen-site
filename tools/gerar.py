@@ -107,6 +107,7 @@ def pagina(meta, corpo, scripts):
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="{CSP + ("; frame-src 'self'" if meta.get("frames") else "")}" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<noscript><style>.rv{{opacity:1!important;transform:none!important;filter:none!important}}html.intro .hero .rv{{opacity:1!important}}</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0B4DA2" />
 <title>{meta["titulo"]}</title>

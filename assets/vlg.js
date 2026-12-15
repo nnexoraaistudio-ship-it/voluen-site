@@ -53,8 +53,18 @@ function aplicaTom(t){if(t===tomAtual)return;tomAtual=t;body.classList.toggle('c
   secs.forEach(function(c){io.observe(c)})}
  ini();addEventListener('resize',function(){clearTimeout(ini._t);ini._t=setTimeout(ini,200)})})();
 
-/* revelação */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(e){io.observe(e)})}else document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+/* revelação: conteúdo nunca depende só da animação.
+   - observa também os .rv criados depois (JS de cada página injeta cartões);
+   - ao parar de rolar, revela tudo o que já ficou para trás (salto de âncora, rolagem rápida);
+   - sem IntersectionObserver, tudo aparece de imediato. */
+(function(){var todos=function(r){return [].slice.call((r||document).querySelectorAll('.rv:not(.in)'))};
+ if(!('IntersectionObserver' in window)){todos().forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -4% 0px'});
+ var vistos=new WeakSet();function obs(r){todos(r).forEach(function(e){if(!vistos.has(e)){vistos.add(e);io.observe(e)}});if(r&&r.classList&&r.classList.contains('rv')&&!r.classList.contains('in')&&!vistos.has(r)){vistos.add(r);io.observe(r)}}
+ obs();
+ if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)obs(n)})})}).observe(document.body,{childList:true,subtree:true});
+ var t;function varre(){todos().forEach(function(e){var q=e.getBoundingClientRect();if(q.bottom<0||q.top<innerHeight*.96&&q.bottom>0){e.classList.add('in');io.unobserve(e)}})}
+ addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(varre,140)},{passive:true});addEventListener('load',function(){setTimeout(varre,600)});addEventListener('hashchange',function(){setTimeout(varre,300)})})();
 
 /* reflexo que segue o cursor: só camada alta, só vidros visíveis (rastreados por IntersectionObserver) */
 var pe=null,pend=false,visLg=new Set();
