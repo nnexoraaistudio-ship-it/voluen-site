@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clínica Vida Plena · Saúde integrada (demonstração conceitual)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração conceitual da Voluen Sites: site de uma clínica multiprofissional fictícia, com agendamento simulado e recursos de acessibilidade.">
+<link rel="preload" href="img/hero.jpg" as="image">
+<style>
+@font-face{font-family:Newsreader;font-weight:400;src:url(../_fontes/newsreader-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-weight:500;src:url(../_fontes/newsreader-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:400;src:url(../_fontes/newsreader-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url(../_fontes/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;src:url(../_fontes/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
+:root{--areia:#F4EEE4;--areia2:#E9E0D0;--salvia:#6F8B7C;--salvia2:#DDE6DF;--terra:#B8673F;--graf:#24302A;--suave:#5C6A62;--fs:17px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;font-size:var(--fs)}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--areia);color:var(--graf);line-height:1.65;-webkit-font-smoothing:antialiased;padding-top:36px}
+h1,h2,h3,h4{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.1}
+a{color:inherit}img{display:block;max-width:100%;height:auto}button{font-family:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.demo{position:fixed;top:0;left:0;right:0;z-index:80;height:36px;background:#101612;color:#e6ece7;font-size:12px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center;font-family:system-ui,sans-serif}
+.demo a{color:#b9d4c5}
+.skip{position:absolute;left:-999px;top:44px;background:var(--graf);color:#fff;padding:10px 16px;z-index:100}.skip:focus{left:10px}
+.nav{position:sticky;top:36px;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px clamp(20px,5vw,64px);background:rgba(244,238,228,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(36,48,42,.12)}
+.logo{font-family:Newsreader,serif;font-size:25px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:50% 50% 50% 4px;background:var(--salvia);display:inline-block}
+.nav nav{display:flex;gap:26px;font-size:.9rem}.nav nav a{text-decoration:none;color:var(--suave)}.nav nav a:hover{color:var(--graf)}
+.tools{display:flex;gap:8px;align-items:center}
+.tx{min-width:44px;min-height:44px;border:1px solid rgba(36,48,42,.35);background:transparent;border-radius:99px;font-size:.9rem;cursor:pointer;color:var(--graf)}
+.tx[aria-pressed=true]{background:var(--graf);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--graf);color:#fff;border:1px solid var(--graf);font-weight:500;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background .25s}
+.btn:hover{background:var(--terra);border-color:var(--terra)}
+.btn.o{background:transparent;color:var(--graf)}.btn.o:hover{background:var(--graf);color:#fff;border-color:var(--graf)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(780px,calc(100svh - 90px))}
+.hero .tx1{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,90px) clamp(20px,5vw,72px)}
+.eb{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:20px;display:block}
+.hero h1{font-size:clamp(42px,5.6vw,80px)}.hero h1 em{color:var(--salvia)}
+.hero p{margin:24px 0 32px;color:var(--suave);max-width:44ch;font-size:1.1rem}
+.ac{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ph{position:relative;overflow:hidden;background:var(--salvia2)}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph .c{position:absolute;left:24px;bottom:24px;background:var(--areia);padding:16px 20px;border-radius:12px;max-width:250px;font-size:.85rem;color:var(--suave)}
+.hero .ph .c b{display:block;font-family:Newsreader,serif;font-size:1.25rem;color:var(--graf);font-weight:400}
+.faixa{display:grid;grid-template-columns:repeat(3,1fr);background:var(--salvia);color:#fff}
+.faixa div{padding:22px clamp(20px,3vw,48px);border-right:1px solid rgba(255,255,255,.25);font-size:.92rem}
+.faixa div:last-child{border:0}.faixa b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:1.3rem}
+section{padding:clamp(64px,8vw,120px) clamp(20px,5vw,64px)}
+.cab{max-width:720px;margin-bottom:clamp(30px,4vw,56px)}.cab h2{font-size:clamp(32px,4.2vw,56px)}.cab p{color:var(--suave);margin-top:16px}
+.esp{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,64px);align-items:start}
+.esp ul{list-style:none;border-top:1px solid rgba(36,48,42,.2)}
+.esp li button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:64px;padding:12px 4px;background:none;border:0;border-bottom:1px solid rgba(36,48,42,.2);font-family:Newsreader,serif;font-size:1.5rem;color:var(--suave);cursor:pointer}
+.esp li button[aria-selected=true]{color:var(--graf)}
+.esp li button[aria-selected=true]::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--terra)}
+.painel{position:sticky;top:110px;background:var(--areia2);border-radius:22px;overflow:hidden}
+.painel img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.painel div{padding:26px 28px 30px}.painel h3{font-size:1.8rem}.painel p{color:var(--suave);margin:10px 0 18px}
+.passos{background:var(--graf);color:var(--areia)}
+.passos .eb{color:#e0a37e}
+.ps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);counter-reset:s}
+.ps div{border-top:1px solid rgba(244,238,228,.28);padding-top:22px;counter-increment:s}
+.ps div::before{content:"0" counter(s);font-family:Newsreader,serif;font-size:2.6rem;color:#e0a37e;line-height:1}
+.ps h3{font-size:1.6rem;margin:10px 0 8px}.ps p{color:#bac4bd;font-size:.95rem}
+.eq .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.eq article{background:var(--areia2);border-radius:18px;padding:26px 22px}
+.eq .mono{width:56px;height:56px;border-radius:50%;background:var(--salvia2);display:grid;place-items:center;font-family:Newsreader,serif;font-size:1.4rem;color:var(--salvia);margin-bottom:16px}
+.eq h3{font-size:1.3rem}.eq p{font-size:.88rem;color:var(--suave);margin-top:6px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,64px)}
+.faq details{border-bottom:1px solid rgba(36,48,42,.22);padding:18px 0}
+.faq summary{cursor:pointer;font-family:Newsreader,serif;font-size:1.35rem;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--terra)}.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--suave);max-width:56ch}
+.ag{background:var(--salvia2);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:start}
+.ag h2{font-size:clamp(32px,4.2vw,56px)}.ag p.l{color:var(--suave);margin-top:16px;max-width:40ch}
+.wz{background:var(--areia);border-radius:22px;padding:clamp(22px,3vw,40px)}
+.wz h3{font-size:1.5rem;margin-bottom:14px}
+.op{display:flex;flex-wrap:wrap;gap:10px}
+.op button{min-height:48px;padding:0 20px;border-radius:99px;border:1.5px solid rgba(36,48,42,.35);background:transparent;font-size:.95rem;cursor:pointer;color:var(--graf)}
+.op button[aria-pressed=true],.op button:hover{background:var(--graf);color:#fff;border-color:var(--graf)}
+.st{display:flex;gap:6px;margin-bottom:22px}.st i{flex:1;height:4px;border-radius:4px;background:rgba(36,48,42,.15)}.st i.on{background:var(--terra)}
+.res{margin-top:20px;padding:16px 18px;background:var(--graf);color:#fff;border-radius:12px;display:none}.res.on{display:block}
+.sim{font-size:.8rem;color:var(--suave);margin-top:16px}
+footer{padding:30px clamp(20px,5vw,64px) 50px;font-size:.78rem;color:var(--suave);display:grid;gap:8px}footer a{color:var(--terra)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.nav nav{display:none}.hero{grid-template-columns:1fr}.hero .ph{aspect-ratio:4/3;order:-1}.faixa,.ps,.esp,.faq,.ag{grid-template-columns:1fr}.faixa div{border-right:0;border-bottom:1px solid rgba(255,255,255,.25)}.eq .g{grid-template-columns:1fr 1fr}.painel{position:static}
+.demo{height:44px;font-size:11px;line-height:1.25}body{padding-top:44px}.nav{top:44px}.nav .tools .btn{display:none}}
+@media(max-width:520px){.eq .g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="demo">Demonstração conceitual da Voluen Sites · marca, equipe e textos fictícios · <a href="/solucoes/sites/#projetos">voltar</a></div>
+<header class="nav"><a class="logo" href="#"><i></i>Vida Plena</a>
+<nav aria-label="Principal"><a href="#especialidades">Especialidades</a><a href="#consulta">Primeira consulta</a><a href="#equipe">Equipe</a><a href="#duvidas">Dúvidas</a></nav>
+<div class="tools"><button class="tx" type="button" id="a1" aria-pressed="false" aria-label="Aumentar tamanho do texto">A+</button><button class="tx" type="button" id="a2" aria-pressed="false" aria-label="Alto contraste">◐</button><a class="btn" href="#agendar">Agendar consulta</a></div></header>
+<main id="conteudo">
+<div class="hero"><div class="tx1"><span class="eb">Clínica multiprofissional · Imperatriz, MA</span>
+<h1>Saúde cuidada <em>por inteiro</em>, no seu ritmo.</h1>
+<p>Clínica geral, nutrição, psicologia e fisioterapia no mesmo endereço, com agenda organizada e uma equipe que conversa entre si sobre o seu caso.</p>
+<div class="ac"><a class="btn" href="#agendar">Agendar consulta</a><a class="btn o" href="#especialidades">Conhecer as especialidades</a></div></div>
+<div class="ph"><img src="img/hero.jpg" width="1600" height="1067" alt="Recepção ampla de clínica com madeira clara e luz natural" fetchpriority="high"><div class="c"><b>Atendimento com hora marcada</b>Texto de exemplo para esta demonstração.</div></div></div>
+<div class="faixa"><div><b>Tudo em um só lugar</b>Especialidades integradas</div><div><b>Hora marcada</b>Agenda online e pelo WhatsApp</div><div><b>Acessível</b>Texto ampliável e alto contraste</div></div>
+
+<section id="especialidades"><div class="cab rv"><span class="eb">Especialidades</span><h2>Escolha por onde começar.</h2><p>Se você não sabe qual especialidade procurar, a primeira consulta de clínica geral ajuda a decidir.</p></div>
+<div class="esp"><ul role="tablist" aria-label="Especialidades" id="el"></ul>
+<div class="painel rv" role="tabpanel" id="ep" aria-live="polite"></div></div></section>
+
+<section class="passos" id="consulta"><span class="eb">Primeira consulta</span><div class="cab rv"><h2>Como funciona, sem surpresas.</h2></div>
+<div class="ps"><div class="rv"><h3>Você agenda</h3><p>Escolhe a especialidade e o horário. A clínica confirma por mensagem.</p></div><div class="rv"><h3>Conversamos</h3><p>A consulta começa pela sua história, sem pressa e sem formulários demorados.</p></div><div class="rv"><h3>Plano de cuidado</h3><p>Você sai sabendo os próximos passos, os retornos e quem acompanha cada etapa.</p></div></div></section>
+
+<section class="eq" id="equipe"><div class="cab rv"><span class="eb">Equipe</span><h2>Quem cuida de você.</h2><p>Perfis de exemplo, sem nomes nem registros profissionais reais. Em um projeto real, entram foto, formação e número de registro de cada profissional, informados pela clínica.</p></div>
+<div class="g rv"><article><div class="mono">CG</div><h3>Clínica geral</h3><p>Avaliação inicial e acompanhamento. Perfil de exemplo.</p></article><article><div class="mono">NU</div><h3>Nutrição</h3><p>Planos alimentares individuais. Perfil de exemplo.</p></article><article><div class="mono">PS</div><h3>Psicologia</h3><p>Atendimento acolhedor. Perfil de exemplo.</p></article><article><div class="mono">FI</div><h3>Fisioterapia</h3><p>Reabilitação e prevenção. Perfil de exemplo.</p></article></div></section>
+
+<section class="ag" id="agendar"><div class="rv"><span class="eb">Agendamento</span><h2>Agende em três passos.</h2><p class="l">Escolha a especialidade, o dia e o horário. Em um site real, a clínica recebe o pedido e confirma. Aqui é uma simulação.</p></div>
+<div class="wz rv"><div class="st" aria-hidden="true"><i class="on"></i><i></i><i></i></div><div id="wz"></div><div class="res" id="wr" role="status"></div><p class="sim">Agendamento simulado. Nenhum dado é enviado ou guardado.</p></div></section>
+
+<section class="faq" id="duvidas"><div class="cab rv" style="margin:0"><span class="eb">Dúvidas</span><h2>O que as pessoas costumam perguntar.</h2></div>
+<div class="rv"><details><summary>Preciso de encaminhamento?</summary><p>Para a primeira consulta, não. Texto de exemplo: a regra real depende de cada clínica.</p></details><details><summary>Atendem por convênio?</summary><p>Informação a ser definida pela clínica. Esta demonstração não cita convênios.</p></details><details><summary>Como remarco uma consulta?</summary><p>Pelo mesmo canal do agendamento, com antecedência combinada pela clínica.</p></details><details><summary>O site é acessível?</summary><p>Sim: texto ampliável, alto contraste, foco visível e botões grandes para toque.</p></details></div></section>
+</main>
+<footer><span>Clínica Vida Plena · marca fictícia criada pela Voluen Sites para demonstração. Sem endereço, telefone, CNPJ, registros profissionais ou depoimentos reais.</span><span>Fotos de banco de imagens livre: <a href="https://unsplash.com/photos/YhJkERWHFnU?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">yann maignan</a>, <a href="https://unsplash.com/photos/HuWm7malJ18?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Petr</a>, <a href="https://unsplash.com/photos/uLWW09LLG04?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Marc Zeman</a>, <a href="https://unsplash.com/photos/hBLf2nvp-Yc?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Toa Heftiba</a>, <a href="https://unsplash.com/photos/KPDbRyFOTnE?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Ella Olsson</a>, via <a href="https://unsplash.com/?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Unsplash</a>. As imagens são ilustrativas e não mostram a marca fictícia.</span><a href="/solucoes/sites/#projetos">Voltar para Voluen Sites</a></footer>
+<script>
+(function(){
+var E=[
+{n:"Clínica geral",d:"Avaliação, exames de rotina e acompanhamento contínuo. É a porta de entrada para as demais especialidades.",img:"img/maos.jpg",a:"Consulta de exemplo, sem diagnósticos ou condutas específicas."},
+{n:"Nutrição",d:"Planos alimentares individuais, orientação para rotina e acompanhamento de metas.",img:"img/nutri.jpg",a:""},
+{n:"Psicologia",d:"Escuta acolhedora e sigilo. Atendimento presencial, com horários reservados.",img:"img/lobby.jpg",a:""},
+{n:"Fisioterapia",d:"Reabilitação, prevenção de lesões e orientação de exercícios.",img:"img/fisio.jpg",a:""}];
+var $=function(s){return document.querySelector(s)};
+function lista(i){$('#el').innerHTML=E.map(function(x,k){return '<li role="presentation"><button role="tab" type="button" aria-selected="'+(k===i)+'" data-e="'+k+'">'+x.n+'</button></li>'}).join('');
+ var x=E[i];$('#ep').innerHTML='<img src="'+x.img+'" width="1600" height="1067" alt="'+x.n+'" loading="lazy"><div><h3>'+x.n+'</h3><p>'+x.d+'</p><button class="btn" type="button" data-ag="'+i+'">Agendar em '+x.n+'</button></div>'}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-e]'),b=e.target.closest('[data-ag]');if(a)lista(+a.dataset.e);if(b){sel.e=+b.dataset.ag;passo=1;wz();location.hash='#agendar'}});
+var sel={},passo=0,d0=new Date();
+function dias(){var r=[],d=new Date();while(r.length<5){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)r.push(new Date(d))}return r}
+function fmt(d){return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}
+function wz(){var h='',st=document.querySelectorAll('.st i');st.forEach(function(i,k){i.classList.toggle('on',k<=passo)});$('#wr').classList.remove('on');
+ if(passo===0){h='<h3>1. Qual especialidade?</h3><div class="op">'+E.map(function(x,k){return '<button type="button" aria-pressed="'+(sel.e===k)+'" data-s="'+k+'">'+x.n+'</button>'}).join('')+'</div>'}
+ if(passo===1){h='<h3>2. Qual dia?</h3><div class="op">'+dias().map(function(d,k){return '<button type="button" data-d="'+k+'" aria-pressed="'+(sel.d===k)+'">'+fmt(d)+'</button>'}).join('')+'</div>'}
+ if(passo===2){h='<h3>3. Qual horário?</h3><div class="op">'+['08h30','09h30','10h30','14h00','15h30','16h30'].map(function(t){return '<button type="button" data-h="'+t+'">'+t+'</button>'}).join('')+'</div>'}
+ $('#wz').innerHTML=h}
+document.addEventListener('click',function(e){var s=e.target.closest('[data-s]'),d=e.target.closest('[data-d]'),h=e.target.closest('[data-h]');
+ if(s){sel.e=+s.dataset.s;passo=1;wz()}
+ if(d){sel.d=+d.dataset.d;passo=2;wz()}
+ if(h){var r=$('#wr');r.textContent='Resumo (simulado): '+E[sel.e].n+', '+fmt(dias()[sel.d])+' às '+h.dataset.h+'. Nada foi enviado.';r.classList.add('on');$('#wz').innerHTML='<h3>Pronto.</h3><div class="op"><button type="button" id="rs">Refazer</button></div>'}
+ if(e.target.id==='rs'){sel={};passo=0;wz()}});
+$('#a1').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);document.documentElement.style.setProperty('--fs',on?'20px':'17px')};
+$('#a2').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);var r=document.documentElement.style;if(on){r.setProperty('--suave','#26302A');r.setProperty('--areia','#FFFFFF');r.setProperty('--areia2','#F0F0F0')}else{r.removeProperty('--suave');r.removeProperty('--areia');r.removeProperty('--areia2')}};
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+lista(0);wz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norte Advisory · Consultoria empresarial (demonstração conceitual)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração conceitual da Voluen Sites: site editorial de uma consultoria empresarial fictícia, com autoavaliação qualitativa simulada.">
+<link rel="preload" href="img/hero.jpg" as="image">
+<style>
+@font-face{font-family:Playfair;font-weight:400;src:url(../_fontes/playfair-display-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Playfair;font-weight:500;src:url(../_fontes/playfair-display-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400;src:url(../_fontes/playfair-display-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(../_fontes/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:500;src:url(../_fontes/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
+:root{--tinta:#0E1116;--tinta2:#171C24;--papel:#F4F1EA;--papel2:#E8E3D8;--cobre:#B07040;--cinza:#6A6F78;--linha:rgba(14,17,22,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Plex,system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.65;-webkit-font-smoothing:antialiased;padding-top:36px}
+h1,h2,h3{font-family:Playfair,Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.05}
+a{color:inherit}img{display:block;max-width:100%;height:auto}button{font-family:inherit}
+:focus-visible{outline:2px solid var(--cobre);outline-offset:3px}
+.demo{position:fixed;top:0;left:0;right:0;z-index:80;height:36px;background:#000;color:#e8e3d8;font:12px/1.25 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center}
+.demo a{color:#d9a074}
+.nav{position:sticky;top:36px;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,72px);background:rgba(244,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.logo{font-family:Playfair,serif;font-size:24px;text-decoration:none;letter-spacing:.01em}.logo b{color:var(--cobre);font-weight:400;font-style:italic}
+.nav nav{display:flex;gap:30px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}.nav nav a{text-decoration:none;color:var(--cinza)}.nav nav a:hover{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;border:1px solid var(--tinta);background:var(--tinta);color:var(--papel);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--cobre);border-color:var(--cobre)}
+.btn.o{background:transparent;color:var(--tinta)}.btn.o:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;min-height:min(820px,calc(100svh - 100px));border-bottom:1px solid var(--linha)}
+.hero .t{padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:flex-end}
+.eb{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cobre);margin-bottom:26px;display:block}
+.hero h1{font-size:clamp(46px,7vw,112px)}.hero h1 em{color:var(--cobre)}
+.hero p{max-width:46ch;margin:28px 0 34px;color:var(--cinza);font-size:1.08rem}
+.hero .ph{position:relative;background:var(--tinta)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
+.hero .ph span{position:absolute;left:20px;bottom:18px;color:#fff;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.layout{display:grid;grid-template-columns:200px 1fr}
+.rail{position:sticky;top:112px;align-self:start;padding:60px 0 0 clamp(20px,3vw,48px);height:calc(100vh - 130px)}
+.rail ol{list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.rail li a{display:block;padding:8px 0;text-decoration:none;color:var(--cinza);border-left:2px solid transparent;padding-left:14px;margin-left:-14px}
+.rail li a.on{color:var(--tinta);border-color:var(--cobre)}
+section{padding:clamp(60px,8vw,120px) clamp(20px,4vw,64px)}
+.layout>div{min-width:0;overflow-x:clip}
+section+section{border-top:1px solid var(--linha)}
+.h2{font-size:clamp(34px,4.6vw,68px);max-width:16ch}
+.int{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:end}
+.int p{font-family:Playfair,serif;font-size:clamp(22px,2.3vw,32px);line-height:1.35;color:var(--tinta)}
+.int p+p{font-family:Plex,sans-serif;font-size:1rem;color:var(--cinza);margin-top:20px}
+.int img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.ar{margin-top:clamp(30px,4vw,56px);list-style:none;border-top:1px solid var(--linha)}
+.ar li{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--linha);align-items:baseline;transition:background .3s,padding .3s}
+.ar li:hover{background:var(--papel2);padding-inline:14px}
+.ar span{font-family:Playfair,serif;font-size:1.6rem;color:var(--cobre)}
+.ar h3{font-size:clamp(24px,2.8vw,38px)}.ar p{color:var(--cinza);font-size:.95rem}
+.band{background:var(--tinta);color:var(--papel);margin-inline:calc(-1*clamp(20px,4vw,64px));padding:clamp(50px,7vw,100px) clamp(20px,4vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(40px,5vw,70px)}
+.band img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;align-self:center}
+.band h3{font-size:clamp(28px,3.4vw,46px)}.band p{color:#b4b8bf;margin-top:16px;max-width:44ch}
+.pers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(30px,4vw,56px)}
+.pers article{border-top:2px solid var(--tinta);padding-top:18px}
+.pers small{color:var(--cobre);letter-spacing:.16em;text-transform:uppercase;font-size:.7rem}
+.pers h3{font-size:1.55rem;margin:10px 0}.pers p{color:var(--cinza);font-size:.92rem}
+.aut{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,80px);margin-top:clamp(30px,4vw,56px)}
+.aut .tx{color:var(--cinza);max-width:42ch}
+.q{background:var(--papel2);padding:clamp(22px,3vw,40px)}
+.q h3{font-size:1.5rem;margin-bottom:18px}
+.q .op{display:grid;gap:10px}
+.q .op button{min-height:50px;padding:0 18px;border:1px solid rgba(14,17,22,.3);background:transparent;text-align:left;font-size:.95rem;cursor:pointer;color:var(--tinta)}
+.q .op button:hover{background:var(--tinta);color:var(--papel)}
+.pb{height:3px;background:rgba(14,17,22,.15);margin-bottom:22px}.pb i{display:block;height:100%;width:0;background:var(--cobre);transition:width .4s}
+.sum{margin-top:6px}.sum ul{margin:14px 0 0 18px;color:var(--cinza)}.sum li{margin-bottom:8px}
+.sim{font-size:.78rem;color:var(--cinza);margin-top:16px}
+.ct{background:var(--tinta);color:var(--papel);margin-inline:calc(-1*clamp(20px,4vw,64px));padding-inline:clamp(20px,4vw,64px)}
+.ct h2{font-size:clamp(36px,5.4vw,84px);max-width:14ch}.ct p{color:#b4b8bf;margin:22px 0 30px;max-width:46ch}
+.ct .btn{background:var(--cobre);border-color:var(--cobre);color:#fff}.ct .btn:hover{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+footer{padding:30px clamp(20px,5vw,72px) 54px;font-size:.78rem;color:var(--cinza);display:grid;gap:8px}footer a{color:var(--cobre)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:960px){.nav nav{display:none}.hero{grid-template-columns:1fr}.hero .ph{aspect-ratio:16/9;order:-1}.layout{grid-template-columns:1fr}.rail{display:none}
+.int,.band,.aut,.pers{grid-template-columns:1fr}.ar li{grid-template-columns:44px 1fr;gap:6px 14px}.ar p{grid-column:2}section{padding-inline:clamp(20px,5vw,72px)}.band,.ct{margin-inline:calc(-1*clamp(20px,5vw,72px));padding-inline:clamp(20px,5vw,72px)}
+.demo{height:44px;font-size:11px}body{padding-top:44px}.nav{top:44px}}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração conceitual da Voluen Sites · marca e textos fictícios · <a href="/solucoes/sites/#projetos">voltar</a></div>
+<header class="nav"><a class="logo" href="#">Norte <b>Advisory</b></a><nav aria-label="Principal"><a href="#visao">Visão</a><a href="#atuacao">Atuação</a><a href="#perspectivas">Perspectivas</a><a href="#diagnostico">Diagnóstico</a></nav><a class="btn" href="#contato">Falar com a equipe</a></header>
+<main>
+<div class="hero"><div class="t"><span class="eb">Consultoria empresarial · Imperatriz, MA</span>
+<h1>Decisões importantes pedem <em>clareza</em>, não pressa.</h1>
+<p>Apoio a donos e gestores de empresas em planejamento, organização de processos e decisões que mudam o rumo do negócio.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#diagnostico">Fazer autoavaliação</a><a class="btn o" href="#atuacao">Áreas de atuação</a></div></div>
+<div class="ph"><img src="img/hero.jpg" width="1600" height="900" alt="Fachada de edifício corporativo vista de baixo, com linhas geométricas" fetchpriority="high"><span>Foto ilustrativa</span></div></div>
+
+<div class="layout">
+<aside class="rail" aria-label="Seções"><ol id="rl"><li><a href="#visao">01 Visão</a></li><li><a href="#atuacao">02 Atuação</a></li><li><a href="#perspectivas">03 Perspectivas</a></li><li><a href="#diagnostico">04 Diagnóstico</a></li><li><a href="#contato">05 Contato</a></li></ol></aside>
+<div>
+<section id="visao"><div class="int"><div class="rv"><span class="eb">01 · Visão</span><p>Acreditamos que a maior parte dos problemas de uma empresa começa em decisões tomadas sem informação organizada.</p><p>Texto de exemplo para esta demonstração. Em um projeto real, a posição da consultoria é escrita junto com seus sócios, com linguagem própria e sem promessas de resultado.</p></div><img class="rv" src="img/sombra.jpg" width="1600" height="1200" loading="lazy" alt="Fachada de prédio com volumes e sombras marcantes"></div></section>
+
+<section id="atuacao"><span class="eb">02 · Atuação</span><h2 class="h2 rv">Onde podemos ser úteis.</h2>
+<ol class="ar rv"><li><span>I</span><h3>Planejamento estratégico</h3><p>Diagnóstico do ponto de partida, definição de prioridades e plano de execução para os próximos meses.</p></li>
+<li><span>II</span><h3>Processos e rotina</h3><p>Mapeamento do dia a dia, eliminação de retrabalho e definição de responsáveis.</p></li>
+<li><span>III</span><h3>Gestão financeira</h3><p>Organização de fluxo de caixa, custos e indicadores de acompanhamento.</p></li>
+<li><span>IV</span><h3>Sucessão e governança</h3><p>Conversas estruturadas entre sócios e família sobre papéis e continuidade.</p></li></ol>
+<div class="band rv"><div><h3>Um método simples, em três movimentos.</h3><p>Escutar, organizar e acompanhar. Cada etapa termina com um documento curto que o próprio cliente consegue usar.</p></div><img src="img/sala.jpg" width="1600" height="1172" loading="lazy" alt="Sala de reunião com mesa de madeira escura e cadeiras de couro"></div></section>
+
+<section id="perspectivas"><span class="eb">03 · Perspectivas</span><h2 class="h2 rv">Ideias para quem decide.</h2>
+<div class="pers rv"><article><small>Gestão · exemplo</small><h3>Antes de contratar, descreva o trabalho.</h3><p>Esboço de artigo para ilustrar a seção de conteúdo do site.</p></article><article><small>Finanças · exemplo</small><h3>O que um fluxo de caixa mostra e o que esconde.</h3><p>Esboço de artigo para ilustrar a seção de conteúdo do site.</p></article><article><small>Sócios · exemplo</small><h3>Combinar papéis é mais barato do que desfazer.</h3><p>Esboço de artigo para ilustrar a seção de conteúdo do site.</p></article></div></section>
+
+<section id="diagnostico"><span class="eb">04 · Diagnóstico</span><h2 class="h2 rv">Cinco perguntas sobre a sua empresa.</h2>
+<div class="aut"><p class="tx rv">Uma autoavaliação rápida, que devolve pontos de atenção em linguagem qualitativa. Não calcula notas nem resultados financeiros.</p>
+<div class="q rv"><div class="pb"><i id="pb"></i></div><div id="qb"></div><p class="sim">Funcionalidade simulada. Nenhuma resposta é enviada ou guardada. O resumo é um exemplo, não um parecer.</p></div></div>
+<div class="band rv" style="margin-top:50px"><img src="img/caderno.jpg" width="1600" height="1201" loading="lazy" alt="Caderno aberto com caneta-tinteiro sobre mesa"><div><h3>O resumo vira pauta de conversa.</h3><p>Na primeira reunião, o diagnóstico serve de roteiro. Sem apresentações longas.</p></div></div></section>
+
+<section class="ct" id="contato"><span class="eb">05 · Contato</span><h2 class="rv">Vamos conversar sobre o seu caso.</h2><p class="rv">Em um site real, o botão abre uma conversa direta com a equipe. Nesta demonstração ele não envia nada.</p><button class="btn rv" type="button" onclick="this.textContent='Demonstração: nada foi enviado'">Agendar conversa</button></section>
+</div></div>
+</main>
+<footer><span>Norte Advisory · marca fictícia criada pela Voluen Sites para demonstração. Sem endereço, telefone, CNPJ, clientes, prêmios, certificações ou resultados reais.</span><span>Fotos de banco de imagens livre: <a href="https://unsplash.com/photos/_Gqo6wVnk78?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Maciej Drążkiewicz</a>, <a href="https://unsplash.com/photos/gI6mGMx9JNM?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Rowan Heuvel</a>, <a href="https://unsplash.com/photos/T0iFfJw-rB0?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Christian Ladewig</a>, <a href="https://unsplash.com/photos/znrDHyqHpSI?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Bennie Bates</a>, <a href="https://unsplash.com/photos/CKlHKtCJZKk?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Aaron Burden</a>, <a href="https://unsplash.com/photos/_-KLkj7on_c?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Dane Deaner</a>, via <a href="https://unsplash.com/?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Unsplash</a>. As imagens são ilustrativas e não mostram a marca fictícia.</span><a href="/solucoes/sites/#projetos">Voltar para Voluen Sites</a></footer>
+<script>
+(function(){
+var Q=[
+ {q:"Como as decisões costumam ser tomadas hoje?",o:["Quase tudo passa por uma pessoa","Há reuniões, mas sem registro","Há rotina e responsáveis definidos"],t:["decisões concentradas em poucas pessoas","decisões discutidas, mas pouco registradas","decisões com rotina definida"]},
+ {q:"Como está o controle financeiro?",o:["Misturado com as contas pessoais","Existe planilha, atualizada às vezes","Há fluxo de caixa e acompanhamento"],t:["finanças da empresa e pessoais misturadas","controle financeiro irregular","controle financeiro organizado"]},
+ {q:"Os processos estão escritos?",o:["Estão na cabeça de quem faz","Alguns estão documentados","A maioria está documentada"],t:["conhecimento dependente de pessoas","processos parcialmente documentados","processos documentados"]},
+ {q:"Os papéis entre sócios ou gestores estão claros?",o:["Não conversamos sobre isso","Combinamos, mas não registramos","Estão combinados e registrados"],t:["papéis entre sócios ainda não conversados","papéis combinados informalmente","papéis combinados e registrados"]},
+ {q:"Existe um plano para os próximos 12 meses?",o:["Ainda não","Tenho ideias, sem prioridades","Sim, com metas e responsáveis"],t:["ausência de plano","plano informal","plano estruturado"]}];
+var $=function(s){return document.querySelector(s)},i=0,r=[];
+function show(){if(i>=Q.length){$('#pb').style.width='100%';$('#qb').innerHTML='<div class="sum"><h3>Resumo (exemplo)</h3><ul>'+r.map(function(k,n){return '<li>'+Q[n].t[k]+'</li>'}).join('')+'</ul><p style="margin-top:16px;color:var(--cinza)">Em uma conversa real, estes pontos viram a pauta da primeira reunião.</p><p style="margin-top:18px"><button class="btn o" type="button" id="rr">Refazer</button></p></div>';return}
+ $('#pb').style.width=(i/Q.length*100)+'%';var q=Q[i];$('#qb').innerHTML='<h3>'+(i+1)+'/'+Q.length+'. '+q.q+'</h3><div class="op">'+q.o.map(function(t,k){return '<button type="button" data-k="'+k+'">'+t+'</button>'}).join('')+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){r.push(+b.dataset.k);i++;show()}if(e.target.id==='rr'){i=0;r=[];show()}});
+var ls=document.querySelectorAll('#rl a'),ss=['visao','atuacao','perspectivas','diagnostico','contato'].map(function(x){return document.getElementById(x)});
+function sp(){var y=scrollY+200,c=0;ss.forEach(function(s,k){if(s&&s.offsetTop<=y)c=k});ls.forEach(function(a,k){a.classList.toggle('on',k===c)})}
+addEventListener('scroll',sp,{passive:true});sp();show();
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
+</body>
+</html>
