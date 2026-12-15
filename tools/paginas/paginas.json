@@ -11,12 +11,15 @@
    "vlg.js",
    "ondas.js",
    "novo.js",
-   "novo-init.js"
+   "novo-init.js",
+   "sites.js"
   ],
   "css": [
    "vlg.css",
    "novo.css",
-   "novo-extra.css"
+   "novo-extra.css",
+   "sites.css",
+   "pe.css"
   ],
   "bruto": true,
   "boot": "novo-boot.js",
