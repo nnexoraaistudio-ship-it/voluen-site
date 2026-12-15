@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizonte Imóveis (demonstração conceitual)</title>
+<link rel="canonical" href="https://voluen.com.br/demos/horizonte-imoveis/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração conceitual da Voluen Sites: vitrine imobiliária fictícia, com filtros, página de imóvel e agendamento de visita simulado.">
+<link rel="preload" href="img/hero.jpg" as="image">
+<style>
+@font-face{font-family:Sora;font-weight:400;src:url(../_fontes/sora-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sora;font-weight:500;src:url(../_fontes/sora-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sora;font-weight:600;src:url(../_fontes/sora-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:400;src:url(../_fontes/manrope-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:600;src:url(../_fontes/manrope-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--pet:#11333B;--pet2:#1B4852;--areia:#EDE5D2;--areia2:#F7F3EA;--lar:#D2692D;--tinta:#16262A;--suave:#5C6D70;--linha:rgba(17,51,59,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--areia2);color:var(--tinta);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:36px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.08}
+a{color:inherit}img{display:block;max-width:100%;height:auto}button,select,input{font-family:inherit}
+:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+.demo{position:fixed;top:0;left:0;right:0;z-index:90;height:36px;background:#06161a;color:#e9e2d0;font:12px/1.25 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center}.demo a{color:#f0a572}
+.nav{position:sticky;top:36px;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,56px);background:var(--pet);color:#fff}
+.logo{font-family:Sora,sans-serif;font-weight:600;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:16px;border-top:3px solid var(--lar);border-radius:30px 30px 0 0;display:inline-block}
+.nav nav{display:flex;gap:26px;font-size:.88rem}.nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--lar);color:#fff;border:0;border-radius:8px;font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:#b8561f}
+.btn.g{background:transparent;color:var(--pet);border:1.5px solid var(--pet)}.btn.g:hover{background:var(--pet);color:#fff}
+.hero{position:relative;background:var(--pet);color:#fff;display:grid;grid-template-columns:.9fr 1.1fr;min-height:min(760px,calc(100svh - 100px))}
+.hero .t{padding:clamp(40px,6vw,90px) clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.eb{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:#f0a572;font-weight:600;margin-bottom:18px;display:block}
+.hero h1{font-size:clamp(38px,4.8vw,72px)}.hero p{color:#b9ccd0;margin:18px 0 28px;max-width:40ch}
+.sb{background:var(--areia2);color:var(--tinta);border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.sb label{display:grid;gap:4px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);font-weight:600}
+.sb select{min-height:48px;border:1px solid var(--linha);background:#fff;border-radius:8px;padding:0 12px;font-size:16px;color:var(--tinta)}
+.sb .btn{grid-column:1/3}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero .ph span{position:absolute;right:16px;bottom:14px;background:rgba(6,22,26,.7);padding:6px 12px;border-radius:99px;font-size:.72rem}
+section{padding:clamp(56px,8vw,110px) clamp(20px,4vw,56px)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.top h2{font-size:clamp(30px,3.8vw,52px)}.top p{color:var(--suave)}
+.top select{min-height:44px;border:1px solid var(--linha);border-radius:8px;padding:0 12px;background:#fff;font-size:15px}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.im{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--linha);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.im:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(17,51,59,.14)}
+.im .f{position:relative;aspect-ratio:4/3;overflow:hidden}.im .f img{width:100%;height:100%;object-fit:cover}
+.im .f b{position:absolute;left:12px;top:12px;background:var(--pet);color:#fff;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.im .f i{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:var(--suave);font-style:normal;font-size:.66rem;padding:5px 9px;border-radius:99px}
+.im .b{padding:18px 20px 20px}
+.im h3{font-size:1.15rem}.im .l{color:var(--suave);font-size:.84rem;margin-top:2px}
+.im ul{list-style:none;display:flex;gap:14px;margin:14px 0;font-size:.84rem;color:var(--suave);flex-wrap:wrap}.im ul b{color:var(--tinta);font-family:Sora,sans-serif;font-weight:500}
+.im .v{font-family:Sora,sans-serif;font-size:1.2rem;font-weight:600;color:var(--pet)}.im .v small{display:block;font-family:Manrope;font-weight:400;font-size:.7rem;color:var(--suave)}
+.vz{display:none;padding:40px 0;color:var(--suave)}
+.pq{background:var(--areia);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.pq h2{grid-column:1/4;font-size:clamp(28px,3.4vw,46px);max-width:20ch}
+.pq div{border-top:2px solid var(--pet);padding-top:16px}.pq h3{font-size:1.2rem}.pq p{color:var(--suave);font-size:.92rem;margin-top:6px}
+.ct{background:var(--pet);color:#fff;text-align:center}
+.ct h2{font-size:clamp(32px,4.4vw,60px);max-width:18ch;margin:0 auto}.ct p{color:#b9ccd0;margin:16px auto 26px;max-width:46ch}
+footer{background:#06161a;color:#8aa0a4;padding:30px clamp(20px,4vw,56px) 50px;font-size:.76rem;display:grid;gap:8px}footer a{color:#f0a572}
+.md{position:fixed;inset:0;z-index:100;background:rgba(6,22,26,.65);display:none;align-items:flex-end;justify-content:center;padding:0}
+.md.on{display:flex}
+.mb{background:var(--areia2);width:min(1020px,100%);max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;display:grid;grid-template-columns:1.2fr .8fr}
+@media(min-width:900px){.md{align-items:center;padding:24px}.mb{border-radius:18px}}
+.mb .gal{padding:18px}.mb .gal>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.mb .th{display:flex;gap:8px;margin-top:8px}.mb .th button{width:76px;height:56px;border:2px solid transparent;border-radius:8px;overflow:hidden;padding:0;cursor:pointer}.mb .th button[aria-pressed=true]{border-color:var(--lar)}.mb .th img{width:100%;height:100%;object-fit:cover}
+.mb .inf{padding:22px 24px 26px}.mb h3{font-size:1.5rem}.mb .l{color:var(--suave);font-size:.9rem}
+.mb .fh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.mb .fh div{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:.78rem;color:var(--suave)}.mb .fh b{display:block;font-family:Sora;font-weight:500;font-size:1rem;color:var(--tinta)}
+.mb form{display:grid;gap:10px;margin-top:14px}.mb select,.mb input{min-height:48px;border:1px solid var(--linha);border-radius:8px;padding:0 12px;background:#fff;font-size:16px}
+.mb .x{position:absolute;margin:8px;right:calc(50% - 510px + 8px)}
+.xx{position:sticky;top:0;float:right;z-index:3;margin:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:1.3rem;cursor:pointer}
+.out{display:none;background:var(--pet);color:#fff;padding:14px 16px;border-radius:10px;font-size:.9rem}.out.on{display:block}
+.sim{font-size:.74rem;color:var(--suave)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.im{transition:none}}
+@media(max-width:900px){.nav nav{display:none}.hero{grid-template-columns:1fr}.hero .ph{aspect-ratio:16/10;order:-1}.hero .ph img{position:static}.gl{grid-template-columns:1fr}.pq{grid-template-columns:1fr}.pq h2{grid-column:1}.mb{grid-template-columns:1fr}.sb{grid-template-columns:1fr 1fr}
+.demo{height:44px;font-size:11px}body{padding-top:44px}.nav{top:44px}.logo{font-size:18px;white-space:nowrap}.nav .btn{min-height:44px;padding:0 14px;font-size:.8rem}}
+</style>
+</head>
+<body>
+<div class="demo"><img src="/logo-branco.svg" alt="Voluen" height="13" style="height:13px;width:auto;flex:none">Demonstração conceitual da Voluen Sites · imóveis, valores e bairros fictícios · <a href="/solucoes/sites/#projetos">voltar</a></div>
+<header class="nav"><a class="logo" href="#"><i></i>Horizonte Imóveis</a><nav aria-label="Principal"><a href="#imoveis">Imóveis</a><a href="#processo">Como funciona</a><a href="#contato">Contato</a></nav><a class="btn" href="#contato">Falar com um corretor</a></header>
+<main>
+<div class="hero"><div class="t"><span class="eb">Casas, apartamentos e chácaras</span><h1>Encontre o imóvel certo para a sua próxima etapa.</h1><p>Filtre por tipo, quartos e valor, veja as fotos e agende a visita em poucos toques.</p>
+<form class="sb" id="sb"><label>Tipo<select id="ft"><option>Todos</option><option>Casa</option><option>Apartamento</option><option>Chácara</option></select></label><label>Quartos (mínimo)<select id="fq"><option value="0">Qualquer</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Valor máximo<select id="fv"><option value="0">Sem limite</option><option value="800000">até R$ 800 mil</option><option value="1500000">até R$ 1,5 mi</option><option value="2500000">até R$ 2,5 mi</option></select></label><label>Ordenar<select id="fo"><option value="0">Mais recentes</option><option value="1">Menor valor</option><option value="2">Maior valor</option></select></label><a class="btn" href="#imoveis" id="fb">Ver imóveis</a><p class="nota-priv" style="font-size:.78rem;opacity:.75;margin:12px 0 0">Demonstração: nada é enviado ou guardado. <a href="/privacidade/">Privacidade</a></p></form></div>
+<div class="ph"><img src="img/hero.jpg" width="1600" height="1067" alt="Casa moderna com grandes vidros iluminada no fim do dia" fetchpriority="high"><span>Imóvel fictício · demonstração</span></div></div>
+
+<section id="imoveis"><div class="top rv"><div><h2>Imóveis em destaque</h2><p id="ct">5 imóveis fictícios</p></div></div>
+<div class="gl" id="gl"></div><p class="vz" id="vz">Nenhum imóvel com esses filtros. Tente ampliar a busca.</p>
+<p class="sim" style="margin-top:22px">Todos os imóveis, valores, áreas e bairros são fictícios, criados para esta demonstração.</p></section>
+
+<section class="pq" id="processo"><h2 class="rv">Da busca à chave, em quatro passos claros.</h2>
+<div class="rv"><h3>1. Busca</h3><p>Filtros simples e fotos grandes, sem formulários longos.</p></div><div class="rv"><h3>2. Visita</h3><p>Agendamento por dia e horário, confirmado pelo corretor.</p></div><div class="rv"><h3>3. Proposta</h3><p>Condições conversadas com transparência. Etapa de exemplo.</p></div></section>
+
+<section class="ct" id="contato"><h2 class="rv">Quer ajuda para escolher?</h2><p class="rv">Em um site real, o botão abre uma conversa no WhatsApp da imobiliária. Aqui é uma simulação.</p><button class="btn rv" type="button" data-nada>Falar com um corretor</button></section>
+</main>
+<footer><span>Horizonte Imóveis · marca fictícia criada pela Voluen Sites para demonstração. Sem endereço, telefone, CRECI, CNPJ ou imóveis reais.</span><span>Fotos de banco de imagens livre: <a href="https://unsplash.com/photos/4vioYQ9Nn9Y?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Arthur BAUDRY</a>, <a href="https://unsplash.com/photos/hHz4yrvxwlA?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Avi Werde</a>, <a href="https://unsplash.com/photos/QlrpgvmdOSU?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Salman Saqib</a>, <a href="https://unsplash.com/photos/d2hYqpR0YS0?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Alef Morais</a>, <a href="https://unsplash.com/photos/VZ2z8ozzy10?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Prydumano Design</a>, <a href="https://unsplash.com/photos/KYM5QsbRsxk?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Gerda Kauks</a>, <a href="https://unsplash.com/photos/TmRckxjJoP8?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Carlos Machado</a>, <a href="https://unsplash.com/photos/s8XrxZPPnVI?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">João Pedro Schmitz</a>, via <a href="https://unsplash.com/?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Unsplash</a>. As imagens são ilustrativas e não mostram a marca fictícia.</span><a href="/solucoes/sites/#projetos">Voltar para Voluen Sites</a><span><a href="/privacidade/">Privacidade</a>: nenhum dado digitado aqui é enviado ou armazenado.</span></footer>
+<div class="md" id="md" role="dialog" aria-modal="true" aria-label="Detalhes do imóvel"><div class="mb" id="mb"></div></div>
+<script src="demo.js" defer></script>
+</body>
+</html>

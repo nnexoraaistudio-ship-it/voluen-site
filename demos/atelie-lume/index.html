@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateliê Lume · Beleza e cuidado (demonstração conceitual)</title>
+<link rel="canonical" href="https://voluen.com.br/demos/atelie-lume/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração conceitual da Voluen Sites: site autoral de um ateliê de beleza fictício, com agendamento simulado.">
+<link rel="preload" href="img/salao.jpg" as="image">
+<style>
+@font-face{font-family:Playfair;font-weight:400;src:url(../_fontes/playfair-display-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400;src:url(../_fontes/playfair-display-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;font-weight:400;src:url(../_fontes/jost-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;font-weight:500;src:url(../_fontes/jost-latin-500-normal.woff2) format("woff2");font-display:swap}
+:root{--cr:#FBF6F1;--rosa:#EBD6CD;--rosa2:#F3E4DC;--bord:#5B2A36;--ouro:#B08D5B;--tinta:#2B1A1E;--suave:#7A6468}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Jost,system-ui,sans-serif;background:var(--cr);color:var(--tinta);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:36px;font-size:17px}
+h1,h2,h3{font-family:Playfair,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08}
+a{color:inherit}img{display:block;max-width:100%;height:auto}button,select,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--bord);outline-offset:3px}
+.demo{position:fixed;top:0;left:0;right:0;z-index:90;height:36px;background:#1d0f13;color:#f1e3dc;font:12px/1.25 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center}.demo a{color:#e8c28f}
+.nav{position:sticky;top:36px;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(20px,4vw,56px);background:rgba(251,246,241,.92);backdrop-filter:blur(10px)}
+.logo{font-family:Playfair,serif;font-style:italic;font-size:28px;text-decoration:none;color:var(--bord)}
+.nav nav{display:flex;gap:28px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}.nav nav a{text-decoration:none;color:var(--suave)}.nav nav a:hover{color:var(--bord)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:99px;background:var(--bord);color:var(--cr);border:1px solid var(--bord);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s}
+.btn:hover{background:#431e28}
+.btn.o{background:transparent;color:var(--bord)}.btn.o:hover{background:var(--bord);color:var(--cr)}
+.hero{text-align:center;padding:clamp(40px,6vw,90px) clamp(20px,4vw,56px) 0}
+.k{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro);font-weight:500;display:block;margin-bottom:20px}
+.hero h1{font-size:clamp(46px,8vw,128px);max-width:14ch;margin:0 auto}.hero h1 em{color:var(--bord)}
+.hero p{max-width:44ch;margin:22px auto 28px;color:var(--suave)}
+.hero .im{margin-top:clamp(36px,5vw,70px);display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:clamp(10px,1.6vw,22px);align-items:end}
+.hero .im img{width:100%;object-fit:cover;border-radius:200px 200px 6px 6px}
+.hero .im img:nth-child(1){aspect-ratio:3/4}.hero .im img:nth-child(2){aspect-ratio:4/5;border-radius:300px 300px 6px 6px}.hero .im img:nth-child(3){aspect-ratio:3/4}
+section{padding:clamp(70px,9vw,130px) clamp(20px,4vw,56px)}
+.sv{padding-inline:0;background:var(--rosa2)}
+.sv .c{padding:0 clamp(20px,4vw,56px);margin-bottom:34px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.sv h2{font-size:clamp(36px,5vw,76px)}
+.sc{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(20px,4vw,56px) 14px;scrollbar-width:thin;scrollbar-color:var(--bord) transparent;scroll-padding-inline:clamp(20px,4vw,56px)}
+.cd{flex:0 0 min(380px,78vw);scroll-snap-align:start}
+.cd .f{aspect-ratio:3/4;overflow:hidden;border-radius:190px 190px 6px 6px;background:var(--rosa)}
+.cd img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.cd:hover img{transform:scale(1.05)}
+.cd h3{font-size:1.9rem;margin:18px 0 6px}.cd p{color:var(--suave);font-size:.95rem}
+.cd ul{list-style:none;margin-top:10px;font-size:.85rem;color:var(--bord)}.cd li::before{content:"· "}
+.sa{padding:0 clamp(20px,4vw,56px);margin-top:12px;font-size:.8rem;color:var(--suave)}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.rt img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px 6px 240px 240px}
+.rt h2{font-size:clamp(34px,4.4vw,64px)}.rt p{color:var(--suave);margin-top:18px;max-width:42ch}
+.rt ol{list-style:none;margin-top:28px;counter-reset:s;border-top:1px solid rgba(91,42,54,.2)}
+.rt li{counter-increment:s;padding:16px 0;border-bottom:1px solid rgba(91,42,54,.2);display:grid;grid-template-columns:44px 1fr;gap:10px}
+.rt li::before{content:"0" counter(s);font-family:Playfair,serif;font-style:italic;color:var(--ouro);font-size:1.4rem}
+.rt li b{font-family:Playfair,serif;font-weight:400;font-size:1.25rem}.rt li span{display:block;color:var(--suave);font-size:.9rem}
+.mo{background:var(--bord);color:var(--cr);padding-inline:clamp(20px,4vw,56px)}
+.mo .k{color:#d3b387}.mo h2{font-size:clamp(34px,4.6vw,68px);max-width:14ch;margin-bottom:34px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,18vw,260px);gap:clamp(10px,1.4vw,18px)}
+.mg img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.mg .a{grid-column:span 2;grid-row:span 2}.mg .b{grid-row:span 2}
+.mo small{display:block;margin-top:14px;color:#cdb7b9;font-size:.78rem}
+.ag{background:var(--rosa);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:start}
+.ag h2{font-size:clamp(34px,4.4vw,64px)}.ag p.l{margin-top:16px;color:var(--suave);max-width:38ch}
+.fm{background:var(--cr);padding:clamp(22px,3vw,40px);border-radius:6px 6px 120px 6px}
+.fm h3{font-size:1.4rem;margin:18px 0 10px}.fm h3:first-child{margin-top:0}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+.ch button{min-height:46px;padding:0 20px;border-radius:99px;border:1px solid rgba(91,42,54,.4);background:transparent;font-size:.92rem;cursor:pointer;color:var(--tinta)}
+.ch button[aria-pressed=true]{background:var(--bord);color:var(--cr);border-color:var(--bord)}
+.fm select,.fm input{width:100%;min-height:48px;border:1px solid rgba(91,42,54,.35);border-radius:6px;padding:0 14px;background:#fff;font-size:16px;margin-top:4px}
+.out{display:none;margin-top:18px;background:var(--bord);color:#fff;padding:16px;border-radius:6px;font-size:.92rem}.out.on{display:block}
+.sim{font-size:.78rem;color:var(--suave);margin-top:14px}
+footer{padding:34px clamp(20px,4vw,56px) 54px;font-size:.76rem;color:var(--suave);display:grid;gap:8px}footer a{color:var(--bord)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.cd img{transition:none}}
+@media(max-width:900px){.nav nav{display:none}.rt,.ag{grid-template-columns:1fr}.rt img{max-width:420px;margin:auto}.mg{grid-template-columns:1fr 1fr}.mg .a{grid-column:span 2}.hero .im{grid-template-columns:1fr 1.3fr 1fr}
+.demo{height:44px;font-size:11px}body{padding-top:44px}.nav{top:44px}.nav .btn{min-height:44px;padding:0 16px;font-size:.74rem}}
+</style>
+</head>
+<body>
+<div class="demo"><img src="/logo-branco.svg" alt="Voluen" height="13" style="height:13px;width:auto;flex:none">Demonstração conceitual da Voluen Sites · marca e serviços fictícios, sem preços · <a href="/solucoes/sites/#projetos">voltar</a></div>
+<header class="nav"><a class="logo" href="#">Ateliê Lume</a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#rotina">Rotina</a><a href="#trabalhos">Trabalhos</a><a href="#agendar">Agendar</a></nav><a class="btn" href="#agendar">Agendar</a></header>
+<main>
+<div class="hero"><span class="k">Ateliê de beleza · Imperatriz, MA</span><h1>Cuidado com <em>tempo</em> e detalhe.</h1><p>Cabelo, unhas e estética em um espaço calmo, com horário reservado para você e produtos escolhidos um a um.</p><a class="btn" href="#agendar">Agendar horário</a>
+<div class="im"><img src="img/esmalte.jpg" width="1600" height="1067" alt="Esmaltes em tons de pêssego organizados em prateleira"><img src="img/salao.jpg" width="1600" height="1067" alt="Ateliê com cadeira, espelho redondo e produtos em prateleira" fetchpriority="high"><img src="img/cesta.jpg" width="1600" height="1067" alt="Cesta com produtos de cuidado pessoal sobre toalha"></div></div>
+
+<section class="sv" id="servicos"><div class="c rv"><h2>Serviços</h2><a class="btn o" href="#agendar">Agendar</a></div>
+<div class="sc rv" tabindex="0" aria-label="Serviços, role para o lado"><article class="cd"><div class="f"><img src="img/salao.jpg" width="1600" height="1067" loading="lazy" alt="Cadeira de cabeleireiro diante de espelho redondo"></div><h3>Cabelo</h3><p>Corte, cor e tratamento, com diagnóstico antes de começar.</p><ul><li>Corte</li><li>Coloração</li><li>Tratamentos</li></ul></article>
+<article class="cd"><div class="f"><img src="img/unha.jpg" width="1600" height="1067" loading="lazy" alt="Detalhe de mão durante cuidado das unhas"></div><h3>Unhas</h3><p>Cuidado e acabamento, com esmaltes selecionados.</p><ul><li>Manicure</li><li>Esmaltação</li></ul></article>
+<article class="cd"><div class="f"><img src="img/facial.jpg" width="1600" height="1067" loading="lazy" alt="Cliente em tratamento facial com máscara"></div><h3>Estética facial</h3><p>Limpeza, hidratação e momentos de pausa.</p><ul><li>Limpeza</li><li>Hidratação</li></ul></article>
+<article class="cd"><div class="f"><img src="img/relax.jpg" width="1600" height="1067" loading="lazy" alt="Pessoa relaxada com toalha branca durante tratamento"></div><h3>Rituais</h3><p>Pacotes de cuidado para ocasiões especiais.</p><ul><li>Noivas</li><li>Presentes</li></ul></article></div>
+<p class="sa">Serviços e descrições ilustrativos. Sem preços ou promessas de resultado.</p></section>
+
+<section class="rt" id="rotina"><img class="rv" src="img/maos.jpg" width="1600" height="1067" loading="lazy" alt="Mãos aplicando esmalte sobre superfície escura"><div class="rv"><span class="k">Rotina de cuidado</span><h2>Um atendimento que respeita o seu ritmo.</h2><p>Texto de exemplo para esta demonstração.</p><ol><li><div><b>Conversa</b><span>Entendemos o que você quer antes de começar.</span></div></li><li><div><b>Cuidado</b><span>Atendimento sem pressa, com hora reservada.</span></div></li><li><div><b>Manutenção</b><span>Orientação para manter o resultado em casa.</span></div></li></ol></div></section>
+
+<section class="mo" id="trabalhos"><span class="k">Trabalhos</span><h2 class="rv">Detalhes que contam.</h2>
+<div class="mg rv"><img class="a" src="img/esmalte.jpg" width="1600" height="1067" loading="lazy" alt="Esmaltes alinhados em tons suaves"><img src="img/unha.jpg" width="1600" height="1067" loading="lazy" alt="Cuidado das unhas em close"><img src="img/maos.jpg" width="1600" height="1067" loading="lazy" alt="Mãos e esmalte"><img src="img/cesta.jpg" width="1600" height="1067" loading="lazy" alt="Produtos de cuidado em cesta"><img src="img/relax.jpg" width="1600" height="1067" loading="lazy" alt="Relaxamento com toalha"></div><small>Imagens ilustrativas de banco livre. Não são trabalhos de uma empresa real.</small></section>
+
+<section class="ag" id="agendar"><div class="rv"><span class="k">Agendamento</span><h2>Reserve o seu horário.</h2><p class="l">Escolha o serviço e o período. Em um site real, o ateliê confirma pelo WhatsApp. Aqui é uma simulação.</p></div>
+<form class="fm rv" id="fm"><h3>Serviço</h3><div class="ch" id="cs"><button type="button" aria-pressed="false">Cabelo</button><button type="button" aria-pressed="false">Unhas</button><button type="button" aria-pressed="false">Estética facial</button><button type="button" aria-pressed="false">Rituais</button></div>
+<h3>Período</h3><div class="ch" id="cp"><button type="button" aria-pressed="false">Manhã</button><button type="button" aria-pressed="false">Tarde</button><button type="button" aria-pressed="false">Início da noite</button></div>
+<h3>Seu nome</h3><input id="fn" autocomplete="name" aria-label="Seu nome" placeholder="Como devemos te chamar"><div style="margin-top:20px"><button class="btn" type="submit">Ver resumo</button></div><div class="out" id="fo" role="status"></div><p class="sim">Agendamento simulado. Nada é enviado ou guardado.</p><p class="nota-priv" style="font-size:.78rem;opacity:.75;margin:12px 0 0">Demonstração: nada é enviado ou guardado. <a href="/privacidade/">Privacidade</a></p></form></section>
+</main>
+<footer><span>Ateliê Lume · marca fictícia criada pela Voluen Sites para demonstração. Sem endereço, telefone, CNPJ, preços, avaliações ou clientes reais.</span><span>Fotos de banco de imagens livre: <a href="https://unsplash.com/photos/gI9rvJK61L8?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Giorgio Trovato</a>, <a href="https://unsplash.com/photos/Uwz7azmBfpc?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Sou Jest</a>, <a href="https://unsplash.com/photos/g-m8EDc4X6Q?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">engin akyurt</a>, <a href="https://unsplash.com/photos/MGKzomg0Dts?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Masum Rahimi</a>, <a href="https://unsplash.com/photos/-4NEiqOhNrU?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Danielle-Claude Bélanger</a>, <a href="https://unsplash.com/photos/hZ7wSMMWGMA?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Poko Skincare</a>, <a href="https://unsplash.com/photos/ks8I0HL5rPI?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Toa Heftiba</a>, via <a href="https://unsplash.com/?utm_source=voluen_sites&amp;utm_medium=referral" rel="noopener">Unsplash</a>. As imagens são ilustrativas e não mostram a marca fictícia.</span><a href="/solucoes/sites/#projetos">Voltar para Voluen Sites</a><span><a href="/privacidade/">Privacidade</a>: nenhum dado digitado aqui é enviado ou armazenado.</span></footer>
+<script src="demo.js" defer></script>
+</body>
+</html>

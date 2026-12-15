@@ -241,6 +241,7 @@
   "arquivo": "solucoes/sites/index.html",
   "url": "/solucoes/sites/",
   "corpo": "sites-novo.html",
+  "frames": true,
   "bruto": true,
   "titulo": "Voluen Sites | Design, tecnologia e performance para sua marca",
   "descricao": "Voluen Sites cria sites institucionais, landing pages, cardápios, catálogos e lojas virtuais. Veja demonstrações conceituais e monte o briefing do seu projeto.",
