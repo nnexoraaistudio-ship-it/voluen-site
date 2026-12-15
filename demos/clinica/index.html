@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma Odontologia · Clínica (demonstração conceitual)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração conceitual da Voluen Sites: site institucional de uma clínica odontológica fictícia.">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../_fontes/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../_fontes/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:400;src:url(../_fontes/manrope-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:500;src:url(../_fontes/manrope-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:600;src:url(../_fontes/manrope-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--mar:#F6F3EC;--mar2:#ECE7DB;--nav:#0F2740;--nav2:#173556;--aqua:#6FB5B0;--ouro:#B89657;--tinta:#16263A;--suave:#5A6A7C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--mar);color:var(--tinta);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+a{color:inherit}
+.nav{position:sticky;top:36px;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,72px);background:rgba(246,243,236,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,39,64,.1)}
+.logo{font-family:"Instrument Serif",serif;font-size:28px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo svg{width:26px;height:26px}
+.nav nav{display:flex;gap:30px;font-size:14px;font-weight:500}.nav nav a{text-decoration:none;opacity:.75}.nav nav a:hover{opacity:1}
+.btn{display:inline-block;padding:14px 28px;border-radius:4px;background:var(--nav);color:#fff;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;border:1px solid var(--nav);cursor:pointer;font-family:inherit;transition:background .25s,transform .25s}
+.btn:hover{background:var(--nav2);transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--nav)}.btn.o:hover{background:var(--nav);color:#fff}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(48px,8vw,120px) clamp(20px,5vw,72px);min-height:calc(100svh - 120px)}
+.eb{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ouro);display:block;margin-bottom:24px}
+.hero h1{font-size:clamp(48px,7vw,108px)}.hero h1 em{color:var(--nav2)}
+.hero p{font-size:19px;color:var(--suave);max-width:46ch;margin:28px 0 36px}
+.ac{display:flex;gap:14px;flex-wrap:wrap}
+.arco{position:relative;aspect-ratio:4/5;max-width:520px;width:100%;justify-self:center}
+.arco .a{position:absolute;inset:0;border-radius:50% 50% 0 0/38% 38% 0 0;background:linear-gradient(170deg,#173556,#0F2740 70%);overflow:hidden}
+.arco .a::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-2%;height:38%;background:radial-gradient(70% 100% at 50% 100%,rgba(111,181,176,.55),transparent 70%)}
+.arco svg{position:absolute;left:50%;top:48%;width:56%;transform:translate(-50%,-50%)}
+.arco .c{position:absolute;left:-6%;bottom:9%;background:var(--mar);border-radius:6px;padding:16px 20px;box-shadow:0 18px 40px rgba(15,39,64,.22);font-size:13px;max-width:210px}
+.arco .c b{display:block;font-family:"Instrument Serif";font-weight:400;font-size:22px}
+section{padding:clamp(64px,9vw,128px) clamp(20px,5vw,72px)}
+.cab{max-width:780px;margin-bottom:clamp(36px,5vw,70px)}.cab h2{font-size:clamp(36px,5vw,70px)}.cab p{color:var(--suave);margin-top:18px;font-size:18px;max-width:54ch}
+.princ{background:var(--nav);color:#fff}
+.princ .cab p{color:#aab8c8}.princ .eb{color:var(--aqua)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px)}
+.pg div{border-top:1px solid rgba(255,255,255,.25);padding-top:24px}
+.pg b{font-family:"Instrument Serif";font-weight:400;font-size:44px;color:var(--aqua);display:block;line-height:1}
+.pg h3{font-size:28px;margin:14px 0 8px}.pg p{color:#aab8c8;font-size:15px}
+.trat{list-style:none;border-top:1px solid rgba(15,39,64,.2)}
+.trat li{display:grid;grid-template-columns:70px 1.1fr 1.6fr 40px;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid rgba(15,39,64,.2);transition:padding .35s,background .35s}
+.trat li:hover{padding-left:18px;background:var(--mar2)}
+.trat span{font-size:13px;color:var(--ouro);font-weight:600}
+.trat h3{font-size:clamp(26px,3vw,40px)}.trat p{color:var(--suave);font-size:15px}.trat i{font-style:normal;font-size:22px;color:var(--ouro)}
+.eq{background:var(--mar2)}
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.pf .m{aspect-ratio:4/5;border-radius:200px 200px 8px 8px;background:linear-gradient(170deg,#c8d4d9,#9fb4bf);display:grid;place-items:end center;overflow:hidden;position:relative}
+.pf:nth-child(2) .m{background:linear-gradient(170deg,#d9cfb8,#bba97d)}.pf:nth-child(3) .m{background:linear-gradient(170deg,#b8d2cf,#7fb0ab)}
+.pf .m svg{width:70%;opacity:.55}
+.pf h3{font-size:28px;margin-top:20px}.pf p{font-size:14px;color:var(--suave)}
+.pass{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px);counter-reset:s}
+.pass div{counter-increment:s}.pass div::before{content:"0" counter(s);font-family:"Instrument Serif";font-size:60px;color:var(--ouro);line-height:1}
+.pass h3{font-size:30px;margin:10px 0 8px}.pass p{color:var(--suave);font-size:15px}
+.ag{margin:0 clamp(12px,3vw,48px) clamp(40px,5vw,64px);background:var(--nav);color:#fff;border-radius:10px;padding:clamp(40px,6vw,96px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,72px);align-items:center;position:relative;overflow:hidden}
+.ag::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(111,181,176,.4);box-shadow:0 0 0 50px rgba(111,181,176,.06),0 0 0 110px rgba(111,181,176,.04)}
+.ag h2{font-size:clamp(36px,5vw,68px)}.ag p{color:#aab8c8;margin-top:16px}
+.ag .btn{background:var(--aqua);border-color:var(--aqua);color:var(--nav);position:relative;z-index:1}
+.ag ul{list-style:none;font-size:15px;position:relative;z-index:1}.ag li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:12px}.ag li span:last-child{color:var(--aqua)}
+footer{padding:30px clamp(20px,5vw,72px) 54px;font-size:13px;color:var(--suave);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--nav2)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){.hero,.ag{grid-template-columns:1fr}.hero{min-height:auto}.arco{max-width:360px;order:-1}.arco .c{left:0}.pg,.eg,.pass{grid-template-columns:1fr}.nav nav{display:none}.nav{top:44px}
+.trat li{grid-template-columns:44px 1fr;gap:6px 14px}.trat p{grid-column:2}.trat i{display:none}.eg{max-width:380px}}
+.demo{position:fixed;top:0;left:0;right:0;z-index:60;height:36px;background:#0d1117;color:#e6e8ec;font:12px/1.25 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;text-align:center}.demo a{color:#7fc8ee}body{padding-top:36px}@media(max-width:900px){.demo{height:44px;font-size:11px}body{padding-top:44px}}
+</style>
+
+</head>
+<body>
+<div class="demo">Demonstração conceitual da Voluen Sites · marca, equipe e textos fictícios · <a href="/solucoes/sites/#projetos">voltar</a></div>
+<header class="nav">
+<a class="logo" href="#"><svg viewBox="0 0 26 26" fill="none" stroke="#0F2740" stroke-width="1.6"><path d="M3 21C3 9 8 4 13 4s10 5 10 17"/><circle cx="13" cy="15" r="3" fill="#6FB5B0" stroke="none"/></svg>Luma Odontologia</a>
+<nav><a href="#principios">Princípios</a><a href="#tratamentos">Tratamentos</a><a href="#equipe">Equipe</a><a href="#atendimento">Atendimento</a></nav>
+<a class="btn o" href="#agenda">Agendar avaliação</a>
+</header>
+<main>
+<div class="hero">
+<div><span class="eb">Odontologia · Imperatriz, MA</span><h1>Cuidar do sorriso é <em>cuidar de você.</em></h1>
+<p>Planejamento individual, tecnologia a serviço do conforto e um atendimento sem pressa. Do primeiro contato ao acompanhamento.</p>
+<div class="ac"><a class="btn" href="#agenda">Agendar avaliação</a><a class="btn o" href="#tratamentos">Conhecer tratamentos</a></div></div>
+<div class="arco"><div class="a"><svg viewBox="0 0 120 150" fill="none"><path d="M60 8C34 8 14 22 14 52c0 22 8 34 12 56 3 18 8 38 18 38 9 0 8-30 16-30s7 30 16 30c10 0 15-20 18-38 4-22 12-34 12-56C106 22 86 8 60 8z" stroke="#fff" stroke-opacity=".75" stroke-width="2"/><path d="M36 40c8 8 20 12 30 10" stroke="#6FB5B0" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+<div class="c"><b>Avaliação inicial</b>Exemplo de chamada de ação para uma clínica real.</div></div>
+</div>
+
+<section class="princ" id="principios"><div class="cab rv"><span class="eb">Princípios</span><h2>Uma clínica pensada em torno de quem chega.</h2><p>Valores ilustrativos de uma marca fictícia, escritos com o tom sóbrio que um site de saúde pede.</p></div>
+<div class="pg"><div class="rv"><b>I</b><h3>Escuta antes do tratamento</h3><p>Cada plano começa por entender sua história, sua rotina e suas expectativas.</p></div><div class="rv"><b>II</b><h3>Clareza em cada etapa</h3><p>Você sabe o que será feito, por que, e quais são as alternativas.</p></div><div class="rv"><b>III</b><h3>Acompanhamento contínuo</h3><p>Lembretes, retornos e orientação para manter o resultado no tempo.</p></div></div></section>
+
+<section id="tratamentos"><div class="cab rv"><span class="eb">Tratamentos</span><h2>Do cuidado preventivo à reabilitação.</h2></div>
+<ul class="trat rv">
+<li><span>01</span><h3>Clínica geral e prevenção</h3><p>Avaliação, limpeza e orientação para manter a saúde bucal em dia.</p><i>→</i></li>
+<li><span>02</span><h3>Estética do sorriso</h3><p>Clareamento, facetas e harmonização, com planejamento digital.</p><i>→</i></li>
+<li><span>03</span><h3>Ortodontia</h3><p>Aparelhos fixos e alinhadores, com acompanhamento regular.</p><i>→</i></li>
+<li><span>04</span><h3>Implantes e reabilitação</h3><p>Recuperação da função e da estética com planejamento detalhado.</p><i>→</i></li>
+<li><span>05</span><h3>Odontopediatria</h3><p>Um ambiente acolhedor para os primeiros cuidados das crianças.</p><i>→</i></li>
+</ul></section>
+
+<section class="eq" id="equipe"><div class="cab rv"><span class="eb">Equipe</span><h2>Profissionais que explicam o que fazem.</h2><p>Perfis fictícios, apenas para mostrar o layout. Em um projeto real, entrariam fotos, formação e registro profissional de cada pessoa.</p></div>
+<div class="eg">
+<div class="pf rv"><div class="m"><svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="18" fill="#fff"/><path d="M10 100c0-26 18-40 40-40s40 14 40 40z" fill="#fff"/></svg></div><h3>Dra. Helena Duarte</h3><p>Clínica geral e estética · perfil fictício</p></div>
+<div class="pf rv"><div class="m"><svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="18" fill="#fff"/><path d="M10 100c0-26 18-40 40-40s40 14 40 40z" fill="#fff"/></svg></div><h3>Dr. Marcos Vilela</h3><p>Implantes e reabilitação · perfil fictício</p></div>
+<div class="pf rv"><div class="m"><svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="18" fill="#fff"/><path d="M10 100c0-26 18-40 40-40s40 14 40 40z" fill="#fff"/></svg></div><h3>Dra. Sofia Brandão</h3><p>Ortodontia e odontopediatria · perfil fictício</p></div>
+</div></section>
+
+<section id="atendimento"><div class="cab rv"><span class="eb">Atendimento</span><h2>Como é a primeira visita.</h2></div>
+<div class="pass"><div class="rv"><h3>Conversa</h3><p>Você conta o que busca e nós ouvimos, sem pressa.</p></div><div class="rv"><h3>Diagnóstico</h3><p>Exame completo e explicação em linguagem simples.</p></div><div class="rv"><h3>Plano</h3><p>Opções, etapas e prazos apresentados com transparência.</p></div></div></section>
+
+<section id="agenda" style="padding-top:0"><div class="ag rv"><div><span class="eb" style="color:var(--aqua)">Agendamento</span><h2>Agende sua avaliação.</h2><p>Em um site real, o botão abre o WhatsApp da clínica ou um agendamento online. Nesta demonstração ele não envia nada.</p><div style="margin-top:28px"><button class="btn" type="button" onclick="this.textContent='Demonstração: nada foi enviado'">Agendar pelo WhatsApp</button></div></div>
+<ul><li><span>Segunda a sexta</span><span>8h às 18h</span></li><li><span>Sábado</span><span>8h às 12h</span></li><li><span>Horários de exemplo</span><span>fictícios</span></li></ul></div></section>
+</main>
+<footer><span>Luma Odontologia · marca fictícia criada pela Voluen Sites para demonstração. Sem endereço, telefone, CRO ou CNPJ reais.</span><a href="/solucoes/sites/#projetos">Voltar para Voluen Sites</a></footer>
+<script>var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.rv').forEach(function(n){io.observe(n)})</script>
+</body></html>
