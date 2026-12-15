@@ -57,33 +57,41 @@ var hd=$('#sxHd');
 if(hd){$$('.sx-d',hd).forEach(function(d,i){var s=document.createElement('div');s.className='sx-scr';d.appendChild(s);mount(s,P[+d.dataset.hp],[1280,390,820][i]||1280,false)});
  var tk=0;hd.parentNode.addEventListener('pointermove',function(e){if(rm||tk)return;tk=1;requestAnimationFrame(function(){tk=0;var r=hd.getBoundingClientRect();hd.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(2));hd.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(2))})},{passive:true})}
 
-/* ---- portfólio ---- */
-var gr=$('#sxGr'),fl=$('#sxFl'),cur='todos';
-if(gr){
- gr.innerHTML=P.map(function(p,i){return '<article class="sx-pc" data-s="'+p.id+'"><div class="sx-pv"><div class="sx-scr" data-v="1280" data-i="'+i+'" aria-hidden="true"></div><div class="sx-ph" aria-hidden="true"><div class="sx-scr" data-v="390" data-i="'+i+'"></div></div></div><div class="sx-pi"><small>'+esc(p.seg)+'</small><h3>'+esc(p.nome)+'</h3><p>'+esc(p.desc)+'</p><dl class="sx-dl"><div><dt>Conceito</dt><dd>'+esc(p.conc)+'</dd></div><div><dt>Objetivo comercial</dt><dd>'+esc(p.obj)+'</dd></div><div><dt>Identidade</dt><dd><span class="sx-sw" aria-hidden="true">'+p.idn.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span>'+esc(p.fn)+'</dd></div><div><dt>Funcionalidades</dt><dd>'+p.feats.map(esc).join(' · ')+'</dd></div></dl><span class="sx-bd">Projeto conceitual da Voluen · marca fictícia</span><div class="sx-ac"><a class="btn" href="/demos/'+p.slug+'/"><span>Explorar demonstração</span></a><button type="button" class="sx-lk" data-demo="'+i+'">Ver nos aparelhos</button></div></div></article>'}).join('');
- $$('.sx-scr',gr).forEach(function(s){mount(s,P[+s.dataset.i],+s.dataset.v,false)});
- fl.innerHTML='<button type="button" data-f="todos" aria-pressed="true">Todos</button>'+P.map(function(p){return '<button type="button" data-f="'+p.id+'" aria-pressed="false">'+esc(p.seg)+'</button>'}).join('');
- fl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.f;$$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});gr.classList.toggle('flt',cur!=='todos');
-  $$('.sx-pc',gr).forEach(function(c){var on=cur==='todos'||c.dataset.s===cur;c.hidden=!on;if(on){c.style.animation='none';void c.offsetWidth;c.style.animation=''}});
-  $$('.sx-scr',gr).forEach(fit)});
- gr.addEventListener('click',function(e){var b=e.target.closest('[data-demo]');if(!b)return;abre(+b.dataset.demo)})
-}
-
-/* ---- estágio responsivo ---- */
-var dev=$('#sxDev'),scr=$('#sxScr'),stage=$('#sxStage'),pj=$('#sxPj'),cap=$('#sxCap'),url=$('#sxUrl'),mode='desk',pi=0;
-var MODS={desk:{w:980,r:.625,v:1280,n:'Computador'},tab:{w:440,r:1.33,v:820,n:'Tablet'},pho:{w:250,r:2.05,v:390,n:'Smartphone'}};
-function tam(){if(!scr)return;var m=MODS[mode],avail=Math.max(220,stage.clientWidth-(innerWidth<700?32:64)-30),w=Math.min(m.w,avail);scr.style.width=w+'px';scr.style.height=Math.round(w*m.r)+'px';scr.dataset.v=m.v;fit(scr)}
-function mostra(i){pi=i;var p=P[i];scr.textContent='';var f=document.createElement('iframe');f.className='sx-if';f.title=p.nome+' (demonstração conceitual)';f.setAttribute('loading','lazy');f.src='/demos/'+p.slug+'/index.html';scr.appendChild(f);fit(scr);url.textContent=p.nome.toLowerCase().replace(/\s+/g,'-')+'.exemplo (demonstração)';
- cap.textContent=p.seg+' · '+MODS[mode].n+'. Navegue pelo menu da demonstração. Marca fictícia, conteúdo ilustrativo.';
- $$('button',pj).forEach(function(b,k){b.setAttribute('aria-pressed',k===i)})}
+/* ---- Showcase: vitrine única (projeto + aparelho), carrega só a demo selecionada ---- */
+var dev=$('#sxDev'),scr=$('#sxScr'),stage=$('#sxStage'),cap=$('#sxCap'),url=$('#sxUrl'),mode=matchMedia('(max-width:620px)').matches?'pho':'desk',pi=0,vivo=false,ativo=false,fresh=0;
+var MODS={desk:{w:760,r:.625,v:1280,n:'Computador'},tab:{w:400,r:1.33,v:820,n:'Tablet'},pho:{w:250,r:2.05,v:390,n:'Smartphone'}};
+var TIPO={gastro:'Restaurante',clinica:'Site institucional',escritorio:'Site institucional',loja:'Catálogo digital',imobiliaria:'Catálogo digital',beleza:'Landing page',servicos:'Landing page'};
+function tam(){if(!scr)return;var m=MODS[mode],avail=Math.max(200,stage.clientWidth-(innerWidth<700?24:0)-28),w=Math.min(m.w,avail);scr.style.width=w+'px';scr.style.height=Math.round(w*m.r)+'px';scr.dataset.v=m.v;fit(scr)}
+function poster(p){var im=new Image();im.className='sx-im';im.alt='';im.decoding='async';im.src='/demos/'+p.slug+'/preview-'+(mode==='pho'?'mob':'desk')+'.jpg';return im}
+function desativa(){if(!ativo)return;ativo=false;scr.classList.remove('on')}
+function carrega(){var p=P[pi],tk=++fresh;ativo=false;scr.classList.remove('on','ok');scr.textContent='';scr.appendChild(poster(p));
+ var hit=document.createElement('button');hit.type='button';hit.className='sc-hit';hit.innerHTML='<span>'+(matchMedia('(pointer:coarse)').matches?'Toque':'Clique')+' para navegar na demonstração</span>';
+ hit.setAttribute('aria-label','Ativar a navegação na demonstração de '+p.nome);scr.appendChild(hit);
+ if(vivo){var f=document.createElement('iframe');f.className='sx-if';f.title=p.nome+' (demonstração conceitual)';f.setAttribute('loading','lazy');f.addEventListener('load',function(){if(tk===fresh)scr.classList.add('ok')});f.src='/demos/'+p.slug+'/index.html';scr.insertBefore(f,hit);fit(scr)}}
+function mostra(i){pi=i;var p=P[i];
+ $$('#scTabs button').forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+ var inf=$('#scInfo');inf.classList.remove('in');void inf.offsetWidth;
+ $('#scSeg').textContent=p.seg;$('#scNome').textContent=p.nome;$('#scDesc').textContent=p.desc;
+ $('#scFt').innerHTML=p.feats.map(function(f){return '<li>'+esc(f)+'</li>'}).join('');
+ $('#scGo').href='/demos/'+p.slug+'/';
+ url.textContent=p.nome.toLowerCase().replace(/\s+/g,'-')+'.exemplo (demonstração)';
+ cap.textContent=MODS[mode].n+'. A demonstração é real e navegável; o layout se reorganiza para esta tela.';
+ inf.classList.add('in');carrega()}
 if(dev){
- pj.innerHTML=P.map(function(p,i){return '<button type="button" aria-pressed="false" data-i="'+i+'">'+esc(p.nome)+'</button>'}).join('');
- pj.addEventListener('click',function(e){var b=e.target.closest('button');if(b)mostra(+b.dataset.i)});
- $('#sxDv').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;dev.dataset.m=mode;$$('button',this).forEach(function(x){x.setAttribute('aria-pressed',x===b)});tam();cap.textContent=P[pi].seg+' · '+MODS[mode].n+'. O layout se reorganiza para esta tela.'});
- scr.addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(b){var m=$('.ms',scr);$$('.ms-pg',m).forEach(function(g){g.classList.toggle('on',g.dataset.i===b.dataset.pg)});$$('.ms-n [data-pg]:not(.ms-b)',m).forEach(function(x){x.setAttribute('aria-current',x.dataset.pg===b.dataset.pg)});return}
-  if(e.target.closest("[data-dm]"))cap.textContent='Demonstração conceitual: este botão não envia nada.'});
- if(ro)ro.observe(scr);tam();mostra(0);addEventListener('resize',function(){clearTimeout(tam._t);tam._t=setTimeout(tam,120)})}
-function abre(i){if(!dev)return;mostra(i);$('#responsivo').scrollIntoView({behavior:rm?'auto':'smooth'})}
+ var tb=$('#scTabs');
+ tb.innerHTML=P.map(function(p,i){return '<button type="button" role="tab" aria-selected="false" tabindex="-1" data-i="'+i+'">'+esc(p.nome)+'</button>'}).join('');
+ tb.addEventListener('click',function(e){var b=e.target.closest('button');if(b)mostra(+b.dataset.i)});
+ tb.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var n=(pi+k+P.length)%P.length;mostra(n);tb.children[n].focus()});
+ $$('button',$('#sxDv')).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode);if(b.dataset.m==='desk')b.className='sc-dk'});dev.dataset.m=mode;
+ $('#sxDv').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;dev.dataset.m=mode;$$('button',this).forEach(function(x){x.setAttribute('aria-pressed',x===b)});ativo=false;scr.classList.remove('on');tam();var im=$('.sx-im',scr);if(im)im.src=poster(P[pi]).src;cap.textContent=MODS[mode].n+'. O layout se reorganiza de verdade para esta tela.'});
+ scr.addEventListener('click',function(e){if(e.target.closest('.sc-hit')){ativo=true;scr.classList.add('on');var f=$('.sx-if',scr);if(f)f.focus()}});
+ dev.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')desativa()});
+ document.addEventListener('pointerdown',function(e){if(!dev.contains(e.target))desativa()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ativo){desativa();var h=$('.sc-hit',scr);if(h)h.focus()}});
+ $('#scReq').addEventListener('click',function(){var p=P[pi];S.tipo=TIPO[p.id]||'Projeto personalizado';S.extra='Algo parecido com a demonstração '+p.nome;S.passo=1;draw();$('#simulador').scrollIntoView({behavior:rm?'auto':'smooth'})});
+ if(ro)ro.observe(scr);tam();mostra(0);
+ var sec=$('#projetos');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();vivo=true;carrega()}},{threshold:.25});io.observe(sec)}else{vivo=true;carrega()}
+ addEventListener('resize',function(){clearTimeout(tam._t);tam._t=setTimeout(tam,120)})}
 
 /* ---- bento ---- */
 var B=[
