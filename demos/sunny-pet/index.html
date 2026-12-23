@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://voluen.com.br/demos/sunny-pet/">
+<link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/logo-sunnypet.png">
+<title>Sunny Pet — Clínica Veterinária 24h e Pet Shop em Imperatriz</title>
+<meta name="description" content="Clínica veterinária 24h popular e pet shop em Imperatriz/MA: consultas, vacinas, exames, cirurgias, banho e tosa. Agende pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://voluen.com.br/demos/sunny-pet/">
+<meta property="og:title" content="Sunny Pet · Clínica Veterinária 24h e Pet Shop em Imperatriz">
+<meta property="og:description" content="Clínica veterinária 24h popular e pet shop em Imperatriz/MA: consultas, vacinas, exames, cirurgias, banho e tosa. Agende pelo WhatsApp.">
+<meta property="og:image" content="https://voluen.com.br/demos/sunny-pet/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- vídeo do golden: baixa desde o início, versão leve no celular -->
+<!-- fotinhas do seletor de pet: baixam desde o início (prioridade baixa,
+     sem disputar com a capa) para a troca cachorro/gato ser instantânea -->
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="ribbon">
+  <div class="wrap">
+    <span><span class="dot" aria-hidden="true"></span><b>Clínica 24h</b> · atendimento dia e noite em Imperatriz/MA</span>
+    <span class="proto">Av. Dorgival Pinheiro de Sousa, 1643 · Vila Lobão</span>
+    <a href="https://www.instagram.com/sunnypetitz" target="_blank" rel="noopener">@sunnypetitz</a>
+  </div>
+</div>
+
+<header class="site" id="site-header">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Sunny Pet — início">
+      <span class="tile" aria-hidden="true"><img src="assets/logo-simbolo.png" alt="" width="640" height="452"></span>
+      <span class="word">
+        <span class="name">Sunny<em>Pet</em></span>
+        <span class="sub">Clínica Veterinária <span class="pop">Popular</span></span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#clinica">Clínica 24h</a>
+      <a href="#estetica">Estética</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/5599981561710?text=Ol%C3%A1%2C%20Sunny%20Pet!%20Quero%20agendar%20um%20atendimento%20para%20o%20meu%20pet." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      Agendar agora
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="paws" aria-hidden="true">
+      <svg class="paw-drift" aria-hidden="true" style="left:4%;top:12%;width:35px;--rot:-18deg;--dur:7.7s;--delay:-3s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+      <svg class="paw-drift" aria-hidden="true" style="left:44%;top:6%;width:23px;--rot:14deg;--dur:9.1s;--delay:-3.0s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+      <svg class="paw-drift" aria-hidden="true" style="left:38%;bottom:8%;width:29px;--rot:-8deg;--dur:8.2s;--delay:-1.2s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+      <svg class="paw-drift" aria-hidden="true" style="right:3%;bottom:14%;width:25px;--rot:20deg;--dur:9.6s;--delay:-4.5s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    </div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="medal">24 HORAS</span> Primeira clínica popular 24h de Imperatriz</span>
+        <h1>O melhor lugar para o <span class="hl">seu pet<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 60 3, 140 3, 197 8"/></svg></span>, a qualquer hora.</h1>
+        <p class="lead">Consultas, laboratório, cirurgias, estética e pet shop completo num só endereço — <b>dia e noite</b>, com preço popular e o carinho que o seu amiguinho peludo merece.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-orange" href="#agendar">Montar meu agendamento</a>
+          <a class="btn btn-ghost" href="#servicos">Conhecer os serviços</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b><span class="num" data-count="24">24</span><span class="u">h</span></b><span>clínica aberta<br>dia e noite</span></div>
+          <div class="hstat"><b><span class="num" data-count="13.5" data-dec="1">13,5</span><span class="u"> mil</span></b><span>seguidores no<br>@sunnypetitz</span></div>
+          <div class="hstat"><b><span class="num" data-count="5">5</span><span class="u"> frentes</span></b><span>de cuidado num<br>só endereço</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" style="--fx:50%;--fy:40%">
+        <div class="arch-bg" aria-hidden="true"></div>
+        <div class="arch" id="hero-arch">
+         <div class="arch-clip">
+          <img class="photo-grade hero-poster" src="assets/hero-poster.webp" alt="Golden retriever sorrindo de língua de fora para a câmera numa clínica azul-marinho com detalhes laranja" width="720" height="900" fetchpriority="high">
+          <!-- vídeo do golden no notebook E no celular: autoplay mudo, em
+               loop, inline e sem nenhum controle visível (sem play/pausa,
+               sem barra, sem UI nativa) e poster estático do mesmo golden
+               atrás, sem banners/fotos passando: só o vídeo. No celular entra a versão leve do
+               mesmo vídeo (H.264 com faststart, leve para o iOS). -->
+          <video id="hero-video" poster="assets/hero-poster.webp" autoplay muted defaultmuted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback">
+          </video>
+         </div>
+        </div>
+        <div class="hero-badges">
+          <div class="float-card fc-24h">
+            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7.5-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19.5 16.4 12 21 12 21Z"/><path d="M12 8.5v5M9.5 11h5"/></svg></span>
+            <span><b>Urgência de madrugada?</b><span class="live">Estamos abertos agora</span></span>
+          </div>
+          <div class="float-card fc-spa">
+            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2Z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><circle cx="16.5" cy="7.5" r="1.6"/><circle cx="19.5" cy="10" r="1.2"/></svg></span>
+            <span><b>Estética pet</b><span>banho, tosa e cheirinho bom</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- marquee -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-track" id="mq-track"></div>
+    </div>
+  </div>
+
+  <!-- ================= SERVIÇOS ================= -->
+  <section id="servicos">
+    <svg class="paw-drift" aria-hidden="true" style="right:2.5%;top:30px;width:42px;--rot:20deg;--dur:8.6s;--delay:-1.8s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <svg class="paw-drift" aria-hidden="true" style="left:1.8%;bottom:36px;width:31px;--rot:-18deg;--dur:7.2s;--delay:-3.3s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> Serviços</span>
+        <h2>Tudo que o seu pet precisa, <span class="hl">sem rodar a cidade</span></h2>
+        <p>Da consulta de rotina à cirurgia, do banho cheiroso à ração entregue em casa. <b>Toque num serviço</b> para ver como ele funciona, passo a passo — ou toque em <b>Agendar</b> e monte o pedido na hora.</p>
+      </div>
+      <div class="svc-grid" id="svc-grid">
+        <article class="svc-card reveal featured" style="--fx:48%;--fy:36%">
+          <a id="servico/consultas" class="svc-main" href="#servico/consultas" aria-label="Consultas — ver como funciona">
+            <span class="ph"><span class="ph-zoom"><img class="photo-grade" src="assets/clinica2.webp" alt="Veterinária examinando um golden retriever ao lado da tutora" width="1536" height="1024" loading="lazy"></span></span>
+            <span class="txt"><h3>Consultas</h3><svg class="paw-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+          <div class="svc-foot">
+            <span class="svc-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>Plantão 24h</span>
+            <a class="svc-agendar" href="#agendar" data-booking="uma consulta" aria-label="Agendar Consultas"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
+          </div>
+        </article>
+        <article class="svc-card reveal" style="--fx:52%;--fy:44%">
+          <a id="servico/vacinas" class="svc-main" href="#servico/vacinas" aria-label="Vacinas — ver como funciona">
+            <span class="ph"><span class="ph-zoom"><img class="photo-grade" src="assets/vacina.jpg" alt="Veterinário aplicando vacina num golden retriever enquanto a tutora acompanha" width="2048" height="1365" loading="lazy"></span></span>
+            <span class="txt"><h3>Vacinas</h3><svg class="paw-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+          <div class="svc-foot">
+            <span class="svc-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>Carteirinha em dia</span>
+            <a class="svc-agendar" href="#agendar" data-booking="vacina" aria-label="Agendar Vacinas"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
+          </div>
+        </article>
+        <article class="svc-card reveal" style="--fx:46%;--fy:40%">
+          <a id="servico/laboratorio" class="svc-main" href="#servico/laboratorio" aria-label="Laboratório — ver como funciona">
+            <span class="ph"><span class="ph-zoom"><img class="photo-grade" src="assets/laboratorio.webp" alt="Profissional analisando uma amostra no microscópio do laboratório da clínica" width="1600" height="1067" loading="lazy"></span></span>
+            <span class="txt"><h3>Laboratório</h3><svg class="paw-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+          <div class="svc-foot">
+            <span class="svc-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>Diagnóstico rápido</span>
+            <a class="svc-agendar" href="#agendar" data-booking="um exame" aria-label="Agendar Laboratório"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
+          </div>
+        </article>
+        <article class="svc-card reveal" style="--fx:44%;--fy:42%">
+          <a id="servico/cirurgias" class="svc-main" href="#servico/cirurgias" aria-label="Cirurgias — ver como funciona">
+            <span class="ph"><span class="ph-zoom"><img class="photo-grade" src="assets/cuidado.jpg" alt="Veterinária segurando com carinho o rostinho de um golden retriever" width="1000" height="563" loading="lazy"></span></span>
+            <span class="txt"><h3>Cirurgias</h3><svg class="paw-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+          <div class="svc-foot">
+            <span class="svc-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>Pré e pós acompanhados</span>
+            <a class="svc-agendar" href="#agendar" data-booking="uma avaliação para cirurgia" aria-label="Agendar Cirurgias"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
+          </div>
+        </article>
+        <article class="svc-card reveal" style="--fx:50%;--fy:42%">
+          <a id="servico/pet-shop" class="svc-main" href="#servico/pet-shop" aria-label="Pet shop e entrega — ver como funciona">
+            <span class="ph"><span class="ph-zoom"><img class="photo-grade" src="assets/loja.webp" alt="Golden retriever sorrindo no corredor do pet shop, entre prateleiras de rações" width="1280" height="720" loading="lazy"></span></span>
+            <span class="txt"><h3>Pet shop &amp; entrega</h3><svg class="paw-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+          <div class="svc-foot">
+            <span class="svc-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>Entrega na cidade</span>
+            <a class="svc-agendar" href="#agendar" data-booking="produtos" aria-label="Agendar Pet shop e entrega"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
+          </div>
+        </article>
+        <article class="svc-card reveal featured" style="--fx:50%;--fy:36%">
+          <a id="servico/banho-e-tosa" class="svc-main" href="#servico/banho-e-tosa" aria-label="Banho e tosa — ver como funciona">
+            <span class="ph"><span class="ph-zoom"><img class="photo-grade" src="assets/banho-poodle-antes.webp" alt="Poodle marrom sorrindo na banheira, com espuma na cabecinha e muita espuma ao redor, sobre fundo claro" width="1100" height="1375" loading="lazy"></span></span>
+            <span class="txt"><h3>Banho &amp; tosa</h3><svg class="paw-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span>
+          </a>
+          <div class="svc-foot">
+            <span class="svc-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>Dia de spa</span>
+            <a class="svc-agendar" href="#agendar" data-booking="banho e tosa" aria-label="Agendar Banho e tosa"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PÁGINA DO SERVIÇO ================= -->
+  <section id="service-detail" class="detail" hidden aria-label="Detalhes do serviço">
+    <svg class="paw-drift" aria-hidden="true" style="right:3%;top:26px;width:37px;--rot:16deg;--dur:8.2s;--delay:-2.4s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <svg class="paw-drift" aria-hidden="true" style="left:2%;top:46%;width:30px;--rot:-14deg;--dur:10.1s;--delay:-3s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <div class="wrap">
+      <div class="detail-top">
+        <a class="back-link" href="#servicos"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Todos os serviços</a>
+        <span class="crumb"><span class="crumb-prefix">Serviços &nbsp;/&nbsp;</span><b id="d-crumb"></b></span>
+      </div>
+      <div class="detail-hero">
+        <div>
+          <span class="kicker"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> <span id="d-tag"></span></span>
+          <h2 id="d-title" tabindex="-1"></h2>
+          <p class="lead" id="d-lead"></p>
+          <ul class="facts" id="d-facts"></ul>
+          <div class="detail-ctas">
+            <a class="btn btn-wa" id="d-wa" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+              <span id="d-wa-label"></span>
+            </a>
+            <a class="btn btn-ghost" id="d-book" href="#agendar" data-booking="">Montar agendamento</a>
+          </div>
+        </div>
+        <div class="detail-photo">
+          <div class="frame" id="d-frame"><img class="photo-grade" id="d-img" src="assets/banho-poodle-antes.webp" alt="" width="1100" height="1375"></div>
+          <span class="caption"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> <span id="d-caption"></span></span>
+        </div>
+      </div>
+
+      <h3 class="sec">Como funciona, <span class="hl">passo a passo</span></h3>
+      <p class="sec-sub" id="d-steps-sub"></p>
+      <div class="proc" id="d-steps"></div>
+
+      <div class="info-grid">
+        <div class="info-card info-navy">
+          <h4>O que está incluído</h4>
+          <ul id="d-includes"></ul>
+        </div>
+        <div class="info-stack">
+          <div class="info-card info-soft">
+            <h4>Quando procurar</h4>
+            <ul id="d-when"></ul>
+          </div>
+          <div class="info-card info-plain">
+            <h4>Antes de vir, prepare</h4>
+            <ul id="d-before"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span><b>Valores e horários</b> são confirmados no WhatsApp <b>(99) 98156-1710</b>, porque variam conforme o porte e a necessidade de cada pet. Você chama, a equipe responde rapidinho e já deixa o horário reservado — sem compromisso.</span>
+      </div>
+
+      <div class="detail-cta">
+        <svg class="paw-bg paw-drift" style="--rot:14deg;--dur:7.2s;--delay:-2.1s;--peak:1" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="left:4%;top:14%;width:30px;--rot:-16deg;--dur:6.8s;--delay:-1.4s;--peak:.2" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="left:38%;bottom:10%;width:22px;--rot:18deg;--dur:6.1s;--delay:-3.2s;--peak:.18" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="right:6%;top:8%;width:26px;--rot:14deg;--dur:7.4s;--delay:-4.1s;--peak:.16" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="left:46%;top:10%;width:19px;--rot:-12deg;--dur:6.5s;--delay:-2.6s;--peak:.15" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="left:8%;bottom:8%;width:20px;--rot:20deg;--dur:7.9s;--delay:-5.2s;--peak:.14" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <div class="detail-cta-copy">
+        <h3 id="d-cta-title"></h3>
+        <p>Chame agora e a equipe da Sunny Pet confirma o melhor horário para você e para o seu amiguinho peludo.</p>
+        <div class="row">
+          <a class="btn btn-orange" id="d-wa2" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            <span id="d-wa2-label"></span>
+          </a>
+          <a class="btn btn-white" href="#servicos">Ver outros serviços</a>
+        </div>
+        </div>
+        <div class="cta-art detail-cta-art cta-flip" id="d-cta-art">
+          <div class="cta-flip-inner">
+            <div class="cta-face cta-front"><img id="d-cta-img" src="assets/cta-hamster.webp" alt="Hamsterzinho de cerâmica dourado segurando uma sementinha, sentado olhando para a câmera" width="800" height="900" loading="lazy"></div>
+            <div class="cta-face cta-back"><img id="d-cta-img2" src="assets/cta-coelhinho.webp" alt="" width="800" height="900"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec">Conheça <span class="hl">também</span></h3>
+      <p class="sec-sub">Tudo que o seu pet precisa, no mesmo endereço — toque para ver como cada serviço funciona.</p>
+      <div class="others" id="d-others"></div>
+    </div>
+  </section>
+
+  <!-- ================= CLÍNICA 24H ================= -->
+  <section class="alt" id="clinica">
+    <svg class="paw-drift" aria-hidden="true" style="left:2.5%;top:34px;width:35px;--rot:-20deg;--dur:7.7s;--delay:-3.9s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <svg class="paw-drift" aria-hidden="true" style="right:2%;bottom:40px;width:32px;--rot:14deg;--dur:9.1s;--delay:-4s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <div class="wrap split">
+      <div class="split-media reveal">
+        <div class="paw-frame colorize">
+          <svg class="paw-svg" viewBox="0 0 100 104" role="img" aria-label="Border collie preto e branco sorrindo ao lado de um gato cinza prateado elegante de olhos bem abertos e orelhas levantadas, sobre fundo claro, dentro de uma moldura em forma de patinha laranja">
+            <defs>
+              <linearGradient id="paw-grad-duo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset=".58" stop-color="#ff6600"/><stop offset="1" stop-color="#e05200"/></linearGradient>
+              <clipPath id="paw-pad-duo"><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></clipPath>
+            </defs>
+            <g transform="translate(1.2 1.5) rotate(2 50 52)" fill="url(#paw-grad-duo)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></g>
+            <g class="paw-rim-shape" transform="translate(50 52) scale(1.022) translate(-50 -52)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></g>
+            <g fill="url(#paw-grad-duo)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/></g>
+            <path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z" fill="url(#paw-grad-duo)" aria-hidden="true"/>
+            <image href="assets/duo-elegante.webp" x="3.5" y="24.4" width="93" height="80" preserveAspectRatio="xMidYMid slice" clip-path="url(#paw-pad-duo)"/>
+          </svg>
+        </div>
+        <div class="badge-float">
+          <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <span><b>Plantão 24 horas</b><span>inclusive fins de semana</span></span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="kicker"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> Clínica veterinária popular</span>
+        <h2>Pet doente não escolhe hora. <span class="hl">A gente também não.</span></h2>
+        <p class="body-p">A Sunny Pet é a primeira clínica 24h popular de Imperatriz: estrutura completa de clínica — consultas, laboratório e cirurgias — com preço que cabe no bolso de quem ama o pet como família.</p>
+        <ul class="checks">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Atendimento veterinário dia e noite, todos os dias</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Laboratório próprio para exame e diagnóstico no mesmo lugar</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Cirurgias com acompanhamento do pré ao pós-operatório</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Preço popular, sem abrir mão do cuidado</li>
+        </ul>
+        <a class="btn btn-navy" href="https://wa.me/5599981561710?text=Ol%C3%A1%2C%20Sunny%20Pet!%20Preciso%20de%20atendimento%20para%20o%20meu%20pet." target="_blank" rel="noopener">Falar com a clínica agora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESTÉTICA ================= -->
+  <section id="estetica">
+    <svg class="paw-drift" aria-hidden="true" style="right:3%;top:36px;width:38px;--rot:18deg;--dur:7.2s;--delay:-2s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <svg class="paw-drift" aria-hidden="true" style="left:2%;bottom:34px;width:29px;--rot:-12deg;--dur:9.6s;--delay:-3.6s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <div class="wrap split rev">
+      <div class="split-media reveal">
+        <div class="paw-flip colorize" id="paw-flip">
+          <div class="paw-flip-inner">
+            <div class="paw-face paw-front">
+          <svg class="paw-svg" viewBox="0 0 100 104" role="img" aria-label="Antes do banho: poodle marrom sorrindo, com espuma na cabecinha dentro de uma banheira branca sobre fundo claro, em moldura de patinha laranja">
+            <defs>
+              <linearGradient id="paw-grad-antes" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset=".58" stop-color="#ff6600"/><stop offset="1" stop-color="#e05200"/></linearGradient>
+              <clipPath id="paw-pad-antes"><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></clipPath>
+            </defs>
+            <g transform="translate(1.2 1.5) rotate(2 50 52)" fill="url(#paw-grad-antes)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></g>
+            <g class="paw-rim-shape" transform="translate(50 52) scale(1.022) translate(-50 -52)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></g>
+            <g fill="url(#paw-grad-antes)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/></g>
+            <path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z" fill="url(#paw-grad-antes)" aria-hidden="true"/>
+            <image href="assets/banho-poodle-antes.webp" x="3.5" y="15.1" width="93" height="116.3" preserveAspectRatio="xMidYMid slice" clip-path="url(#paw-pad-antes)"/>
+          </svg>
+            </div>
+            <div class="paw-face paw-back">
+          <svg class="paw-svg" viewBox="0 0 100 104" role="img" aria-label="Depois do banho: o mesmo poodle marrom prontinho e sorrindo, de gravatinha borboleta azul-marinho e roupinha listrada, sobre fundo claro, em moldura de patinha laranja">
+            <defs>
+              <linearGradient id="paw-grad-depois" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset=".58" stop-color="#ff6600"/><stop offset="1" stop-color="#e05200"/></linearGradient>
+              <clipPath id="paw-pad-depois"><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></clipPath>
+            </defs>
+            <g transform="translate(1.2 1.5) rotate(2 50 52)" fill="url(#paw-grad-depois)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></g>
+            <g class="paw-rim-shape" transform="translate(50 52) scale(1.022) translate(-50 -52)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/><path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z"/></g>
+            <g fill="url(#paw-grad-depois)" aria-hidden="true"><ellipse cx="13.5" cy="19.2" rx="7" ry="9.4" transform="rotate(-22 13.5 19.2)"/><ellipse cx="37" cy="10.6" rx="7.8" ry="10.6" transform="rotate(-7 37 10.6)"/><ellipse cx="63" cy="10.6" rx="7.8" ry="10.6" transform="rotate(7 63 10.6)"/><ellipse cx="86.5" cy="19.2" rx="7" ry="9.4" transform="rotate(22 86.5 19.2)"/></g>
+            <path d="M50 27 C66 27 80 29.4 87.5 34.8 C94 39.5 96.2 47.3 95.5 60.8 C95 74.9 94.2 87.9 88.8 95.5 C83.8 102.1 75.2 103.8 62.5 104 C54 104.1 46 104.1 37.5 104 C24.8 103.8 16.2 102.1 11.2 95.5 C5.8 87.9 5 74.9 4.5 60.8 C3.8 47.3 6 39.5 12.5 34.8 C20 29.4 34 27 50 27 Z" fill="url(#paw-grad-depois)" aria-hidden="true"/>
+            <image href="assets/banho-poodle-pronto.webp" x="3.5" y="10.4" width="93" height="116.3" preserveAspectRatio="xMidYMid slice" clip-path="url(#paw-pad-depois)"/>
+          </svg>
+            </div>
+          </div>
+          <span class="paw-caption" id="paw-caption">Antes do banho</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="kicker"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> Estética pet</span>
+        <h2>Banho caprichado e tosa do <span class="hl">jeitinho que você pediu</span></h2>
+        <p class="body-p">Aqui o banho é tratado como spa: produto certo para cada pelagem, tosa na tesoura ou na máquina e aquele cheirinho que dura dias. Você agenda pelo WhatsApp e busca seu pet pronto para o abraço.</p>
+        <ul class="checks">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Banho adequado ao tipo de pele e pelagem</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Tosa higiênica e tosa da raça, do seu jeito</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Agendamento rápido, sem fila no balcão</li>
+        </ul>
+        <a class="btn btn-orange" href="https://wa.me/5599981561710?text=Ol%C3%A1%2C%20Sunny%20Pet!%20Quero%20agendar%20banho%20e%20tosa%20para%20o%20meu%20pet." target="_blank" rel="noopener">Agendar banho &amp; tosa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NÚMEROS ================= -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="stats-band reveal">
+        <svg class="paw-bg paw-drift" style="--rot:18deg;--dur:8.2s;--delay:-3.6s;--peak:1" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <div class="intro">
+          <h2>Imperatriz já conhece. <span class="hl">E confia.</span></h2>
+          <p class="lead">Uma comunidade inteira de tutores acompanha, indica e volta — porque aqui o pet é tratado como família.</p>
+        </div>
+        <div class="stat"><b><span class="num" data-count="24">24</span><span class="u">h</span></b><span>de plantão<br>todos os dias</span></div>
+        <div class="stat"><b><span class="num" data-count="13.5" data-dec="1">13,5</span><span class="u"> mil</span></b><span>seguidores no<br>Instagram</span></div>
+        <div class="stat"><b><span class="num" data-count="650">650</span><span class="u">+</span></b><span>publicações de<br>pets, dicas e novidades</span></div>
+        <div class="stat"><b><span class="num" data-count="1">1</span><span class="u"> endereço</span></b><span>para clínica, estética<br>e pet shop</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMO FUNCIONA (scrolltelling com pin) ================= -->
+  <section class="pin-story" id="como-funciona">
+    <svg class="paw-drift" aria-hidden="true" style="left:4%;top:26px;width:31px;--rot:-16deg;--dur:8.6s;--delay:-2.7s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <svg class="paw-drift" aria-hidden="true" style="right:4%;bottom:30px;width:35px;--rot:20deg;--dur:7.7s;--delay:-5s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <div class="pin-sticky">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> Como funciona</span>
+        <h2>Agendar leva <span class="hl">menos de um minuto</span></h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="num">1<svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg></div>
+          <h3>Escolha o serviço</h3>
+          <p>Consulta, exame, vacina, banho ou produtos — monte o pedido aqui na página.</p>
+        </div>
+        <div class="step">
+          <div class="num">2<svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg></div>
+          <h3>Envie pelo WhatsApp</h3>
+          <p>A mensagem já vai prontinha. A equipe confirma o melhor horário para você.</p>
+        </div>
+        <div class="step">
+          <div class="num">3<svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg></div>
+          <h3>Traga seu pet</h3>
+          <p>Av. Dorgival Pinheiro de Sousa, 1643, Vila Lobão. É só chegar no horário combinado.</p>
+        </div>
+      </div>
+      <div class="pin-meta" aria-hidden="true">
+        <span class="pin-count">Passo <b id="pin-current">1</b> de 3</span>
+        <div class="pin-progress"><span></span></div>
+        <span class="pin-dots"><i class="on"></i><i></i><i></i></span>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ================= AGENDAR ================= -->
+  <section id="agendar" style="padding-top:8px">
+    <div class="wrap">
+      <div class="booking reveal">
+        <svg class="paw-bg paw-drift" style="--rot:-16deg;--dur:10.1s;--delay:-5s;--peak:1" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <div>
+          <span class="kicker"><svg viewBox="0 0 48 48" style="fill:var(--orange)"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> Agendamento</span>
+          <h2>Monte seu pedido, <span class="hl">a gente cuida do resto</span></h2>
+          <p class="lead">Escolha as opções ao lado e veja a mensagem se montar sozinha, prontinha para o WhatsApp da Sunny Pet. Sem cadastro, sem aplicativo, sem espera.</p>
+          <div class="chat" aria-label="Prévia da mensagem que será enviada">
+            <div class="chat-pet" id="chat-pet" aria-hidden="true">
+              <img class="active" data-pet-photo="cachorro" src="assets/pet-cao.webp" alt="" width="400" height="500" decoding="async" style="object-position:50% 30%">
+              <img data-pet-photo="gato" src="assets/pet-gato-novo.webp" alt="" width="720" height="720" decoding="async" fetchpriority="low" style="object-position:50% 30%">
+              <img data-pet-photo="ave" src="assets/pet-ave.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low" style="object-position:50% 28%">
+              <img data-pet-photo="coelho" src="assets/pet-coelho.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low" style="object-position:50% 32%">
+              <img data-pet-photo="hamster" src="assets/pet-hamster.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low" style="object-position:50% 38%">
+              <img data-pet-photo="peixe" src="assets/pet-peixe.webp" alt="" width="480" height="480" decoding="async" fetchpriority="low" style="object-position:50% 55%">
+              <span class="chat-pet-paw" id="chat-pet-paw" hidden><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg></span>
+              <span class="chat-pet-tag" id="chat-pet-tag">Cachorro</span>
+            </div>
+            <div class="chat-head">
+              <span class="tile" aria-hidden="true"><img src="assets/logo-simbolo.png" alt="" width="640" height="452"></span>
+              <span><b>Sunny Pet</b><span>online · clínica 24h</span></span>
+            </div>
+            <div class="chat-bubble">
+              <span id="msg-preview" aria-live="polite"></span>
+              <span class="time">agora ✓✓</span>
+            </div>
+            <p class="chat-note">É assim que sua mensagem chega para a equipe — completa, sem você precisar digitar nada.</p>
+          </div>
+        </div>
+        <form class="form" id="booking-form">
+          <div class="pet-picker" id="pet-picker">
+            <label id="lbl-pet">Seu pet é…</label>
+            <div class="seg" role="group" aria-labelledby="lbl-pet" data-group="pet">
+              <button type="button" aria-pressed="true" data-val="cachorro">Cachorro</button>
+              <button type="button" aria-pressed="false" data-val="gato">Gato</button>
+              <button type="button" aria-pressed="false" data-val="outro pet" id="pet-outro-btn" aria-haspopup="true" aria-expanded="false"><span id="pet-outro-label">Outro</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+            </div>
+            <div class="pet-pop" id="pet-pop" hidden role="group" aria-label="Escolha qual é o seu pet">
+              <p class="pet-pop-title">Qual é o seu pet?</p>
+              <div class="pet-pop-grid">
+                <button type="button" class="pet-opt" data-pet="ave" data-phrase="minha ave" data-tag="Ave"><img src="assets/pet-ave.webp" alt="" width="480" height="480" loading="lazy">Ave</button>
+                <button type="button" class="pet-opt" data-pet="coelho" data-phrase="meu coelho" data-tag="Coelho"><img src="assets/pet-coelho.webp" alt="" width="480" height="480" loading="lazy">Coelho</button>
+                <button type="button" class="pet-opt" data-pet="hamster" data-phrase="meu hamster" data-tag="Hamster"><img src="assets/pet-hamster.webp" alt="" width="480" height="480" loading="lazy">Hamster</button>
+                <button type="button" class="pet-opt" data-pet="peixe" data-phrase="meu peixe" data-tag="Peixe"><img src="assets/pet-peixe.webp" alt="" width="480" height="480" loading="lazy">Peixe</button>
+              </div>
+              <label class="pet-pop-other" for="pet-other-input">Não é nenhum desses? Digite aqui:</label>
+              <div class="pet-pop-row">
+                <input type="text" id="pet-other-input" placeholder="Ex.: tartaruga, furão…" autocomplete="off" maxlength="30">
+                <button type="button" class="pet-pop-ok" id="pet-other-ok">Pronto</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label id="lbl-svc">O que você precisa?</label>
+            <div class="seg" role="group" aria-labelledby="lbl-svc" data-group="servico">
+              <button type="button" aria-pressed="true" data-val="uma consulta">Consulta</button>
+              <button type="button" aria-pressed="false" data-val="um exame">Exame</button>
+              <button type="button" aria-pressed="false" data-val="vacina">Vacina</button>
+              <button type="button" aria-pressed="false" data-val="uma avaliação para cirurgia">Cirurgia</button>
+              <button type="button" aria-pressed="false" data-val="banho e tosa">Banho &amp; tosa</button>
+              <button type="button" aria-pressed="false" data-val="produtos">Produtos / entrega</button>
+            </div>
+          </div>
+          <div>
+            <label for="pet-name">Nome do pet <span class="opt">(opcional, mas a gente adora saber)</span></label>
+            <input type="text" id="pet-name" placeholder="Ex.: Thor, Mel, Luna…" autocomplete="off" maxlength="40">
+          </div>
+          <div>
+            <label id="lbl-periodo">Melhor período</label>
+            <div class="seg" role="group" aria-labelledby="lbl-periodo" data-group="periodo">
+              <button type="button" aria-pressed="true" data-val="pela manhã">Manhã</button>
+              <button type="button" aria-pressed="false" data-val="à tarde">Tarde</button>
+              <button type="button" aria-pressed="false" data-val="à noite">Noite</button>
+              <button type="button" aria-pressed="false" data-val="no horário que tiver disponível">Tanto faz</button>
+            </div>
+          </div>
+          <a class="btn btn-wa" id="booking-wa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Enviar pelo WhatsApp
+          </a>
+          <p class="fine">Você só confirma o envio no WhatsApp. Nada é cobrado aqui. <a href="/privacidade/" style="color:inherit">Privacidade</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="alt" id="duvidas">
+    <svg class="paw-drift" aria-hidden="true" style="right:2.5%;top:32px;width:36px;--rot:15deg;--dur:10.1s;--delay:-2.1s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <svg class="paw-drift" aria-hidden="true" style="left:2%;bottom:38px;width:30px;--rot:-18deg;--dur:8.2s;--delay:-4.2s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <div class="wrap faq-layout">
+      <div class="faq-side reveal">
+        <span class="kicker"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg> Dúvidas frequentes</span>
+        <h2 style="font-size:clamp(2rem,4vw,2.9rem);font-weight:800;margin:12px 0 12px">Perguntou, <span style="color:var(--orange)">a gente responde</span></h2>
+        <p style="color:var(--muted);margin:0;font-size:1.07rem">As perguntas que todo tutor faz antes de trazer o pet — respondidas sem enrolação.</p>
+        <div class="help-card">
+          <b>Não achou sua dúvida?</b>
+          <p>Chame a equipe no WhatsApp. Como a clínica é 24h, sempre tem alguém para responder.</p>
+          <a class="btn btn-wa" href="https://wa.me/5599981561710?text=Ol%C3%A1%2C%20Sunny%20Pet!%20Tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>A clínica funciona mesmo de madrugada?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Funciona. A Sunny Pet é a primeira clínica 24h popular de Imperatriz: o atendimento veterinário acontece dia e noite, todos os dias. Em urgência, chame no <a href="https://wa.me/5599981561710" target="_blank" rel="noopener">(99) 98156-1710</a> e venha — a equipe já fica esperando seu pet.</p>
+        </details>
+        <details>
+          <summary>Preciso agendar ou posso só chegar?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Para urgências, é só chegar. Para consulta de rotina, vacinas e principalmente banho e tosa, agendar pelo WhatsApp garante o horário do seu pet e evita espera.</p>
+        </details>
+        <details>
+          <summary>Quais serviços vocês oferecem?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Clínica completa: consultas, vacinas, laboratório de exames e cirurgias. Além disso, estética (banho e tosa) e pet shop com rações, acessórios e produtos de higiene — tudo no mesmo endereço, na Av. Dorgival Pinheiro de Sousa, 1643, Vila Lobão.</p>
+        </details>
+        <details>
+          <summary>Vocês entregam produtos em casa?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Sim, a Sunny Pet entrega na cidade. Chame no WhatsApp, diga o que seu pet precisa e a equipe confirma disponibilidade, valor e prazo de entrega.</p>
+        </details>
+        <details>
+          <summary>Como fico sabendo valores?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Os valores variam conforme o porte e a necessidade de cada pet — por isso o orçamento é feito no WhatsApp <a href="https://wa.me/5599981561710" target="_blank" rel="noopener">(99) 98156-1710</a>, rapidinho e sem compromisso. A proposta da Sunny é justamente preço popular com estrutura completa.</p>
+        </details>
+        <details>
+          <summary>Posso acompanhar a Sunny no Instagram?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Pode e deve! No Instagram <a href="https://www.instagram.com/sunnypetitz" target="_blank" rel="noopener">@sunnypetitz</a> você vê os pets atendidos, dicas de cuidado e as novidades da loja — já são mais de 13 mil tutores por lá.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTATO ================= -->
+  <section id="contato">
+    <svg class="paw-drift" aria-hidden="true" style="left:2.5%;bottom:30px;width:33px;--rot:-15deg;--dur:9.1s;--delay:-2.5s" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+    <div class="wrap">
+      <div class="cta-final reveal">
+        <svg class="paw-drift light" aria-hidden="true" style="left:4%;top:12%;width:34px;--rot:-16deg;--dur:8.6s;--delay:-2s;--peak:.17" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="left:42%;bottom:9%;width:26px;--rot:18deg;--dur:7.4s;--delay:-5s;--peak:.15" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="right:5%;top:9%;width:30px;--rot:12deg;--dur:9.8s;--delay:-1s;--peak:.16" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <svg class="paw-drift light" aria-hidden="true" style="right:34%;bottom:14%;width:21px;--rot:-20deg;--dur:7.9s;--delay:-4s;--peak:.14" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+        <div class="cta-copy">
+          <h2>Seu pet merece o <span class="hl">melhor lugar</span>. E ele fica em Imperatriz.</h2>
+          <p>Consulta, exame, cirurgia, banho ou aquela ração que acabou — chama a Sunny Pet e resolve tudo numa conversa só.</p>
+          <div class="row">
+            <a class="btn btn-orange" href="https://wa.me/5599981561710?text=Ol%C3%A1%2C%20Sunny%20Pet!" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+              Chamar no WhatsApp
+            </a>
+            <a class="btn btn-white" href="https://www.instagram.com/sunnypetitz" target="_blank" rel="noopener">Ver o @sunnypetitz</a>
+          </div>
+        </div>
+        <div class="cta-art cta-flip" id="h-cta-art">
+          <div class="cta-flip-inner">
+            <div class="cta-face cta-front"><img id="h-cta-a" src="assets/gatinho-calico.webp" alt="Gatinho calico de cerâmica, branquinho com manchas laranja e cinza, sentado olhando para a câmera" width="800" height="1000"></div>
+            <div class="cta-face cta-back"><img id="h-cta-b" alt="" width="800" height="900"></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-grid reveal">
+        <a class="contact-card cc-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Sunny+Pet+Av.+Dorgival+Pinheiro+de+Sousa%2C+1643%2C+Imperatriz%2FMA" target="_blank" rel="noopener" aria-label="Endereço da Sunny Pet — abrir no Google Maps">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
+          <h3>Endereço</h3>
+          <p>Av. Dorgival Pinheiro de Sousa, 1643<br>Vila Lobão · Imperatriz/MA</p>
+          <span class="go">Abrir no Google Maps <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+        <a class="contact-card cc-wa" href="https://wa.me/5599981561710?text=Ol%C3%A1%2C%20Sunny%20Pet!" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+          <h3>WhatsApp</h3>
+          <p>(99) 98156-1710<br>Clínica 24h, todos os dias</p>
+          <span class="go">Chamar agora <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+        <a class="contact-card cc-ig" href="https://www.instagram.com/sunnypetitz" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Instagram</h3>
+          <p>@sunnypetitz<br>13,5 mil seguidores</p>
+          <span class="go">Seguir <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <svg class="paw-drift light" aria-hidden="true" style="right:4%;top:28px;width:35px;--rot:18deg;--dur:8.6s;--delay:-3.0s;--peak:0.06" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+  <svg class="paw-drift light" aria-hidden="true" style="left:3%;bottom:24px;width:26px;--rot:-14deg;--dur:7.7s;--delay:-1.8s;--peak:0.05" viewBox="0 0 48 48"><ellipse cx="24" cy="31" rx="9.5" ry="7.6"/><ellipse cx="10.5" cy="22" rx="4" ry="5.4"/><ellipse cx="17.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="30.5" cy="14.5" rx="4.2" ry="5.8"/><ellipse cx="37.5" cy="22" rx="4" ry="5.4"/></svg>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="#topo" aria-label="Sunny Pet — voltar ao início">
+          <span class="tile" aria-hidden="true"><img src="assets/logo-sunnypet.png" alt="Sunny Pet" width="640" height="615"></span>
+          <span class="word">
+            <span class="name">Sunny<em>Pet</em></span>
+            <span class="sub">Clínica Veterinária <span class="pop">Popular</span></span>
+          </span>
+        </a>
+        <p class="tag">O melhor lugar para o seu pet — clínica 24h, estética e pet shop na Av. Dorgival Pinheiro de Sousa, 1643, Vila Lobão, Imperatriz/MA.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#clinica">Clínica 24h</a>
+        <a href="#estetica">Estética</a>
+        <a href="#agendar">Agendar</a>
+        <a href="https://wa.me/5599981561710" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/sunnypetitz" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://linktr.ee/sunnypetitz" target="_blank" rel="noopener">Links oficiais</a>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span><b style="color:#dbe6f7">Sunny Pet</b> · (99) 98156-1710 · @sunnypetitz</span>
+      <span>© 2026 Sunny Pet · Clínica Veterinária Popular · Imperatriz/MA · demonstração criada pela Voluen Sites</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5599981561710?text=Ol%C3%A1%2C%20Sunny%20Pet!%20Quero%20agendar%20um%20atendimento%20para%20o%20meu%20pet." target="_blank" rel="noopener" aria-label="Chamar a Sunny Pet no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  <span>Agendar agora</span>
+</a>
+
+<script src="lenis.min.js"></script>
+<script src="site.js"></script>
+
+</body>
+</html>
