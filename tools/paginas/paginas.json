@@ -106,12 +106,14 @@
    "novo.css",
    "novo-extra.css",
    "sites.css",
-   "fm.css"
+   "fm.css",
+   "v5.css"
   ],
   "body": "rt",
   "scripts": [
    "vlg.js",
-   "novo.js"
+   "novo.js",
+   "v5.js"
   ],
   "intro": "Empresas",
   "bruto": true,
@@ -130,12 +132,14 @@
    "novo.css",
    "novo-extra.css",
    "sites.css",
-   "fm.css"
+   "fm.css",
+   "v5.css"
   ],
   "body": "rt",
   "scripts": [
    "vlg.js",
-   "novo.js"
+   "novo.js",
+   "v5.js"
   ],
   "intro": "Cidades",
   "bruto": true,
@@ -154,12 +158,14 @@
    "novo.css",
    "novo-extra.css",
    "sites.css",
-   "fm.css"
+   "fm.css",
+   "v5.css"
   ],
   "body": "rt",
   "scripts": [
    "vlg.js",
-   "novo.js"
+   "novo.js",
+   "v5.js"
   ],
   "intro": "Sob Medida",
   "bruto": true,
@@ -315,12 +321,14 @@
    "vlg.css",
    "novo.css",
    "novo-extra.css",
-   "sites.css"
+   "sites.css",
+   "v5.css"
   ],
   "scripts": [
    "vlg.js",
    "novo.js",
-   "sites.js"
+   "sites.js",
+   "v5.js"
   ],
   "boot": "novo-boot-sem-intro.js",
   "body": "rt",
