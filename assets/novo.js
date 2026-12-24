@@ -6,7 +6,7 @@ function mov(){return !mq.matches&&!document.body.classList.contains('rm')}
 (function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d'),im=x.createImageData(160,160);for(var i=0;i<im.data.length;i+=4){var v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);var u='url('+c.toDataURL()+')';document.querySelectorAll('.grao').forEach(function(g){g.style.backgroundImage=u})})();
 /* navegação: recolhe ao rolar para baixo, volta ao rolar para cima */
 (function(){var nv=document.querySelector('.fnav'),ult=scrollY,tk=false;if(!nv)return;
- addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=scrollY,d=y-ult;if(Math.abs(d)<6)return;
+ addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=scrollY,d=y-ult;nv.classList.toggle('rolou',y>40);if(Math.abs(d)<6)return;
   var painel=document.getElementById('sheet');if(painel&&painel.classList.contains('on'))return;
   nv.classList.toggle('oculta',d>0&&y>240);ult=y})},{passive:true})})();
 /* passo a passo: da ideia à solução */
