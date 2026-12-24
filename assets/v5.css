@@ -72,3 +72,5 @@ body.rt footer.rod .redes a svg{width:20px;height:20px;display:block}
 body.rt .sx-hero>.v5-bg{filter:brightness(1.15)}
 body.rt .sx-hero>.w{position:relative;z-index:2}
 body.rt .sx-hero>.v5-veu{background:linear-gradient(90deg,rgba(3,20,46,.82) 0,rgba(3,20,46,.55) 55%,rgba(3,20,46,.35) 100%)}
+body.rt .sx-hero .tag{line-height:1.5}
+@media(max-width:720px){body.rt .sx-hero>.v5-veu{background:linear-gradient(180deg,rgba(3,20,46,.78),rgba(3,20,46,.7) 60%,rgba(3,20,46,.88))}}
