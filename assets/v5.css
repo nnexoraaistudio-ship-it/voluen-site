@@ -77,3 +77,5 @@ body.rt .sx-hero .tag{line-height:1.5}
 .v5-nota{margin-top:20px;font-size:14px;line-height:1.55;color:#B3C9E6;max-width:32em}.v5-nota a{color:#fff;text-decoration:underline}
 .sx-fim .v5-nota{margin:26px auto 0;text-align:center;color:#B3C9E6}@media(max-width:860px){.v5-story .v5-tela img{max-height:26vh}.v5-story .v5-tela p{display:none}}
 .v5-fala{position:relative;overflow:hidden;background:#03142e;color:#fff;padding:clamp(110px,14vw,190px) 0}.v5-fala .w{position:relative;z-index:2}.v5-fala h2{font:700 clamp(32px,4.6vw,64px)/1.05 Outfit;letter-spacing:-.02em;max-width:14em}.v5-fala p{margin-top:22px;max-width:36em;font-size:clamp(17px,1.5vw,21px);color:#DCE9F8}.v5-fala .tag{color:#7FD8F5!important}
+.v5-tela img.fone{border-radius:0;box-shadow:none;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));height:100%;width:auto}
+@media(max-width:860px){.v5-story .v5-tela img.fone{max-height:25vh;height:auto}}
