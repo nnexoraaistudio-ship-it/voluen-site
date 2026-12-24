@@ -16,7 +16,7 @@ body.rt .rod .acess button{font:600 13px/1 Inter;padding:10px 14px;border:1px so
 body.rt .gstrip,body.rt .claro-nav .gstrip{background:#041c3d!important;color:#fff!important;border-bottom:1px solid rgba(127,216,245,.14)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.rt .gstrip .gnav-i{background:rgba(255,255,255,.14)!important;box-shadow:none!important;border-radius:6px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.rt .fnav,body.rt .fnav.lg,body.rt .fnav.lg.claro{top:32px!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;height:64px;padding:0 max(24px,calc((100vw - 1180px)/2))!important;border-radius:0!important;gap:8px;background:#072B5A!important;color:#fff!important;border:0;border-bottom:1px solid rgba(127,216,245,.18);box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important}
-body.rt .fnav::before{display:none!important}
+
 body.rt .fnav .logo{margin-right:auto}
 body.rt .fnav .secs{margin-right:14px}
 body.rt .fnav.oculta{transform:translateY(-160%)!important}
@@ -51,3 +51,13 @@ body.rt .fnav .btn.cta::after{content:"\2192";margin-left:8px;transition:margin 
 body.rt .fnav .btn.cta:hover{transform:translateY(-1px)}body.rt .fnav .btn.cta:hover::after{margin-left:12px}
 @media(max-width:860px){body.rt .fnav,body.rt .fnav.lg,body.rt .fnav.lg.claro{top:0!important;height:60px}body.rt .fnav.rolou{height:56px}body.rt .fnav .logo img{height:28px}}
 @media(prefers-reduced-motion:reduce){body.rt .fnav .secs a::after,body.rt .fnav .btn.cta,body.rt .fnav .btn.cta::after{transition:none}}
+/* Destaque do cabeçalho: luz que percorre a base, brilho no botão, ponto aceso na frente ativa */
+body.rt .fnav::before{content:""!important;display:block!important;position:absolute;inset:auto 0 0 0;top:auto!important;width:auto!important;transform:none!important;margin:0!important;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);background-size:22% 100%;background-repeat:no-repeat;animation:fnluz 6s linear infinite;pointer-events:none;z-index:1;filter:drop-shadow(0 0 6px #7FD8F5)}
+@keyframes fnluz{0%{background-position:-30% 0}100%{background-position:130% 0}}
+body.rt .fnav{background:radial-gradient(40% 140% at 88% 0,rgba(43,179,230,.32),transparent 70%),linear-gradient(180deg,#0B3F7E,#072B5A)!important}
+body.rt .fnav .btn.cta{position:relative;animation:fnbtn 3.2s ease-in-out infinite}
+@keyframes fnbtn{0%,100%{box-shadow:0 10px 22px -10px rgba(43,179,230,.75),inset 0 0 0 1px rgba(179,218,255,.35),0 0 0 0 rgba(43,179,230,.45)}50%{box-shadow:0 10px 22px -10px rgba(43,179,230,.75),inset 0 0 0 1px rgba(179,218,255,.35),0 0 0 9px rgba(43,179,230,0)}}
+body.rt .gstrip .gnav a[aria-current]::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#2BB3E6;box-shadow:0 0 10px 2px rgba(43,179,230,.8);vertical-align:1px}
+body.rt .fnav .logo img{filter:drop-shadow(0 0 14px rgba(127,216,245,.35))}
+@media(prefers-reduced-motion:reduce){body.rt .fnav::before,body.rt .fnav .btn.cta{animation:none}}
+body.rm .fnav::before,body.rm .fnav .btn.cta{animation:none!important}
