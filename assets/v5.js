@@ -11,6 +11,12 @@ if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(functi
 /* história do Alerta: a rolagem troca o passo e a tela */
 var st=document.querySelector('.v5-story');if(!st||rm)return;
 var li=st.querySelectorAll('.v5-steps li'),im=st.querySelectorAll('.v5-tela img'),at=-1,tk=false;
+var cur=0,alvo=0,run=false,rm2=matchMedia('(max-width:860px)').matches;
+function pinta(){var d=alvo-cur;cur+=d*.14;if(Math.abs(d)<.0005)cur=alvo;
+ st.style.setProperty('--pr',cur.toFixed(4));var n=li.length,f=cur*n,i=Math.min(n-1,Math.floor(f));
+ im.forEach(function(e,k){var o=(f-k-.5);e.style.setProperty('--dy',(Math.max(-1,Math.min(1,o))*-14).toFixed(2)+'px')});
+ if(cur!==alvo)requestAnimationFrame(pinta);else run=false}
 function up(){tk=false;var r=st.getBoundingClientRect(),t=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight))),i=Math.floor(t*li.length);
+ alvo=t;if(!run&&!rm2){run=true;requestAnimationFrame(pinta)}
  if(i===at)return;at=i;li.forEach(function(e,k){e.classList.toggle('on',k===i)});im.forEach(function(e,k){e.classList.toggle('on',k===i)})}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});up()})();
