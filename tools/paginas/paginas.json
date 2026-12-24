@@ -5,7 +5,7 @@
   "corpo": "inicio-novo.html",
   "titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
   "og_titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
-  "descricao": "Voluen é uma empresa de tecnologia de Imperatriz (MA). Três frentes: Voluen Empresas, Voluen Cidades e Voluen Sob Medida. Produtos: Voluen Agenda e Voluen Alerta.",
+  "descricao": "Empresa de tecnologia de Imperatriz (MA). Quatro frentes: Cidades, Empresas, Sites e Sob Medida. Produtos: Voluen Agenda e Voluen Alerta.",
   "scripts": [
    "vlg-o.js",
    "vlg.js",
@@ -34,15 +34,22 @@
   "titulo": "Sobre a Voluen | Empresa de tecnologia de Imperatriz",
   "descricao": "Conheça a Voluen, empresa de tecnologia que nasceu em Imperatriz, no Maranhão: nossa origem, propósito e princípios no desenvolvimento de software.",
   "scripts": [
-   "site.js",
+   "vlg.js",
+   "novo.js",
    "indice.js"
   ],
   "og_titulo": "Sobre a Voluen | Empresa de tecnologia de Imperatriz",
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-inner"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "404.html",
@@ -52,27 +59,44 @@
   "titulo": "Página não encontrada — Voluen",
   "descricao": "A página que você procura não existe ou mudou de endereço.",
   "scripts": [
-   "site.js"
+   "vlg.js",
+   "novo.js"
   ],
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-inner"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "solucoes/index.html",
   "url": "/solucoes/",
   "corpo": "solucoes.html",
   "titulo": "Soluções | Voluen Empresas, Cidades e Sob Medida",
-  "descricao": "Três frentes da Voluen: Voluen Empresas (Voluen Agenda), Voluen Cidades (Voluen Alerta) e Voluen Sob Medida, com o estágio de cada solução.",
+  "descricao": "Quatro frentes da Voluen: Voluen Empresas (Voluen Agenda), Voluen Cidades (Voluen Alerta), Voluen Sites e Voluen Sob Medida, com o estágio de cada solução.",
   "og_titulo": "Soluções | Voluen Empresas, Cidades e Sob Medida",
   "css": [
    "vsm.css",
    "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css",
    "frentes.css"
   ],
-  "body": "vsm-inner"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "scripts": [
+   "vlg.js",
+   "novo.js"
+  ],
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "solucoes/empresas/index.html",
@@ -155,10 +179,19 @@
   "descricao": "O Voluen Alerta agora está na página Voluen Cidades, com todo o conteúdo sobre o sistema de registro de alagamentos em Imperatriz.",
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-inner",
-  "intro": "Alerta"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "scripts": [
+   "vlg.js",
+   "novo.js"
+  ],
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "como-pensamos/index.html",
@@ -169,9 +202,19 @@
   "og_titulo": "Como pensamos | Metodologia de software da Voluen",
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-inner"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "scripts": [
+   "vlg.js",
+   "novo.js"
+  ],
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "seguranca/index.html",
@@ -182,9 +225,19 @@
   "og_titulo": "Segurança e LGPD | Voluen",
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-inner"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "scripts": [
+   "vlg.js",
+   "novo.js"
+  ],
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "privacidade/index.html",
@@ -195,9 +248,19 @@
   "og_titulo": "Política de Privacidade | Voluen",
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-inner"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "scripts": [
+   "vlg.js",
+   "novo.js"
+  ],
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "contato/index.html",
@@ -206,16 +269,23 @@
   "titulo": "Contato | Voluen, tecnologia em Imperatriz",
   "descricao": "Fale com a Voluen, empresa de tecnologia de Imperatriz (MA): apresente uma necessidade, peça demonstração do Voluen Alerta ou proponha parceria.",
   "scripts": [
-   "site.js",
+   "vlg.js",
+   "novo.js",
    "form.js",
    "contato.js"
   ],
   "og_titulo": "Contato | Voluen, tecnologia em Imperatriz",
   "css": [
    "vsm.css",
-   "vsm-inner.css"
+   "vsm-inner.css",
+   "vlg.css",
+   "novo.css",
+   "novo-extra.css"
   ],
-  "body": "vsm-inner"
+  "body": "rt vsm-inner",
+  "casca_nova": true,
+  "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
+  "boot": "novo-boot-sem-intro.js"
  },
  {
   "arquivo": "institucional/index.html",

@@ -5,7 +5,7 @@ O site continua estático: este script só evita repetir cabeçalho, rodapé e
 metadados em cada página. Rode `python3 tools/gerar.py` na raiz do repositório
 e envie os HTML gerados junto com as fontes. Nada aqui roda no servidor.
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PAGINAS = RAIZ / "tools" / "paginas"
@@ -77,6 +77,45 @@ def ver(nome):
     return hashlib.md5(arq.read_bytes()).hexdigest()[:8]
 
 
+
+FRENTES = [("Voluen", "/", "Institucional"), ("Voluen Cidades", "/solucoes/cidades/", "Cidades e governos"),
+           ("Voluen Empresas", "/solucoes/empresas/", "Sistemas SaaS"), ("Voluen Sites", "/solucoes/sites/", "Presença digital"),
+           ("Voluen Sob Medida", "/solucoes/sob-medida/", "Projetos personalizados")]
+MAIS = [("Sobre a Voluen", "/sobre/"), ("Missão, visão e valores", "/institucional/"), ("Como pensamos", "/como-pensamos/"),
+        ("Segurança e privacidade", "/seguranca/"), ("Contato", "/contato/")]
+
+def cab_nova(atual):
+    """Cabeçalho do sistema visual novo (o mesmo das páginas Cidades, Empresas, Sites e Sob Medida)."""
+    at = atual.rstrip("/")
+    secs = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h.rstrip("/") == at else ""}>{r}</a>'
+                   for r, h in [("Sobre", "/sobre/"), ("Como pensamos", "/como-pensamos/"), ("Segurança", "/seguranca/"), ("Contato", "/contato/")])
+    fr = "".join(f'<a href="{h}" data-f="{r}"{" aria-current=\"page\"" if h.rstrip("/") == at else ""}>{r}<small>{d}</small></a>' for r, h, d in FRENTES)
+    mais = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h.rstrip("/") == at else ""}>{r}</a>' for r, h in MAIS)
+    strip = "".join(f'<a href="{h}">{r}</a>' for r, h, _ in FRENTES)
+    return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="gstrip" role="navigation" aria-label="Ecossistema Voluen"><nav class="gnav" aria-label="Ecossistema Voluen">{strip}</nav></div>
+<header class="fnav lg" data-refract><a class="logo" href="/" aria-label="Voluen, início"><img class="br" src="/logo-branco.svg" alt="voluen" width="110" height="28"><img class="cor" src="/logo-cor.svg" alt="" width="110" height="28"></a>
+<div class="secs">{secs}</div>
+<a class="btn pri cta" href="/contato/" style="margin-left:6px"><span>Fale conosco</span></a>
+<div class="mob"><button class="chip-fr" type="button" aria-expanded="false" aria-controls="sheet"><span class="nome">Voluen</span></button><button class="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i></button></div></header>
+<div class="veu" id="veu"></div>
+<div class="sheet lg" id="sheet" role="dialog" aria-label="Frentes da Voluen" aria-hidden="true"><h3>Ecossistema Voluen</h3>{fr}<hr><h3>Mais da Voluen</h3>{mais}</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>'''
+
+def rod_novo():
+    docs = "".join(f'<a href="{h}">{r}</a>' for r, h in [("Sobre a Voluen", "/sobre/"), ("Como pensamos", "/como-pensamos/"), ("Segurança e privacidade", "/seguranca/"), ("Política de privacidade", "/privacidade/"), ("Contato", "/contato/")])
+    return f'''<footer class="rod"><div class="w"><div><img src="/logo-branco.svg" alt="voluen" width="110" height="28"><p>Tecnologia e inteligência para resolver problemas reais.</p>{redes_html()}</div><div><h4>Documentos</h4>{docs}</div><p class="leg2">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p></div></footer>'''
+
+def casca_nova(meta, corpo):
+    # o topo escuro e o corpo claro avisam a navegação flutuante qual tom usar
+    corpo = corpo.replace('<div class="topo-interno">', '<div class="topo-interno" data-tom="escuro">', 1)
+    corpo = re.sub(r'(</div></div>\s*\n)', r'\1<div data-tom="claro">\n', corpo, count=1) + "\n</div>"
+    return f'''{cab_nova(meta["url"])}
+<main id="conteudo">
+{corpo}
+</main>
+{rod_novo()}'''
+
 def _casca(meta, corpo):
     return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {nav_html(meta["url"])}
@@ -135,7 +174,7 @@ def pagina(meta, corpo, scripts):
 {org}
 </head>
 <body{body_cls}>
-{corpo if meta.get("bruto") else _casca(meta, corpo)}
+{casca_nova(meta, corpo) if meta.get("casca_nova") else (corpo if meta.get("bruto") else _casca(meta, corpo))}
 {sc}
 </body>
 </html>
