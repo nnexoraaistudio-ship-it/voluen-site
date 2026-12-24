@@ -84,6 +84,8 @@ FRENTES = [("Voluen", "/", "Institucional"), ("Voluen Cidades", "/solucoes/cidad
 MAIS = [("Sobre a Voluen", "/sobre/"), ("Missão, visão e valores", "/institucional/"), ("Como pensamos", "/como-pensamos/"),
         ("Segurança e privacidade", "/seguranca/"), ("Contato", "/contato/")]
 
+CUR = ' aria-current="page"'
+
 def cab_nova(atual):
     """Cabeçalho do sistema visual novo (o mesmo das páginas Cidades, Empresas, Sites e Sob Medida)."""
     at = atual.rstrip("/")
@@ -91,7 +93,7 @@ def cab_nova(atual):
                    for r, h in [("Sobre", "/sobre/"), ("Como pensamos", "/como-pensamos/"), ("Segurança", "/seguranca/"), ("Contato", "/contato/")])
     fr = "".join(f'<a href="{h}" data-f="{r}"{" aria-current=\"page\"" if h.rstrip("/") == at else ""}>{r}<small>{d}</small></a>' for r, h, d in FRENTES)
     mais = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h.rstrip("/") == at else ""}>{r}</a>' for r, h in MAIS)
-    strip = "".join(f'<a href="{h}">{r}</a>' for r, h, _ in FRENTES)
+    strip = "".join(f'<a href="{h}"{CUR if h.rstrip("/") == at else ""}>{r}</a>' for r, h, _ in FRENTES)
     return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="gstrip" role="navigation" aria-label="Ecossistema Voluen"><nav class="gnav" aria-label="Ecossistema Voluen">{strip}</nav></div>
 <header class="fnav lg" data-refract><a class="logo" href="/" aria-label="Voluen, início"><img class="br" src="/logo-branco.svg" alt="voluen" width="110" height="28"><img class="cor" src="/logo-cor.svg" alt="" width="110" height="28"></a>
@@ -102,19 +104,22 @@ def cab_nova(atual):
 <div class="sheet lg" id="sheet" role="dialog" aria-label="Frentes da Voluen" aria-hidden="true"><h3>Ecossistema Voluen</h3>{fr}<hr><h3>Mais da Voluen</h3>{mais}</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>'''
 
-def rod_novo():
+ACESS = '<div class="acess" role="group" aria-label="Acessibilidade"><span>Acessibilidade</span><button id="prt" type="button" aria-pressed="false">Transparência reduzida</button><button id="prm" type="button" aria-pressed="false">Sem movimento</button></div>'
+
+def rod_novo(acess=False):
     docs = "".join(f'<a href="{h}">{r}</a>' for r, h in [("Sobre a Voluen", "/sobre/"), ("Como pensamos", "/como-pensamos/"), ("Segurança e privacidade", "/seguranca/"), ("Política de privacidade", "/privacidade/"), ("Contato", "/contato/")])
-    return f'''<footer class="rod"><div class="w"><div><img src="/logo-branco.svg" alt="voluen" width="110" height="28"><p>Tecnologia e inteligência para resolver problemas reais.</p>{redes_html()}</div><div><h4>Documentos</h4>{docs}</div><p class="leg2">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p></div></footer>'''
+    return f'''<footer class="rod"><div class="w"><div><img src="/logo-branco.svg" alt="voluen" width="110" height="28"><p>Tecnologia e inteligência para resolver problemas reais.</p>{redes_html()}</div><div><h4>Documentos</h4>{docs}</div><p class="leg2">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p>{ACESS if acess else ""}</div></footer>'''
 
 def casca_nova(meta, corpo):
     # o topo escuro e o corpo claro avisam a navegação flutuante qual tom usar
-    corpo = corpo.replace('<div class="topo-interno">', '<div class="topo-interno" data-tom="escuro">', 1)
-    corpo = re.sub(r'(</div></div>\s*\n)', r'\1<div data-tom="claro">\n', corpo, count=1) + "\n</div>"
+    if '<div class="topo-interno">' in corpo:
+        corpo = corpo.replace('<div class="topo-interno">', '<div class="topo-interno" data-tom="escuro">', 1)
+        corpo = re.sub(r'(</div></div>\s*\n)', r'\1<div data-tom="claro">\n', corpo, count=1) + "\n</div>"
     return f'''{cab_nova(meta["url"])}
 <main id="conteudo">
 {corpo}
 </main>
-{rod_novo()}'''
+{rod_novo(meta.get("acessibilidade"))}'''
 
 def _casca(meta, corpo):
     return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>

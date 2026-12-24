@@ -2,30 +2,26 @@
  {
   "arquivo": "index.html",
   "url": "/",
-  "corpo": "inicio-novo.html",
+  "corpo": "inicio-v5.html",
   "titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
   "og_titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
   "descricao": "Empresa de tecnologia de Imperatriz (MA). Quatro frentes: Cidades, Empresas, Sites e Sob Medida. Produtos: Voluen Agenda e Voluen Alerta.",
   "scripts": [
-   "vlg-o.js",
    "vlg.js",
-   "ondas.js",
    "novo.js",
-   "novo-init.js",
-   "sites.js"
+   "v5.js"
   ],
   "css": [
    "vlg.css",
    "novo.css",
    "novo-extra.css",
-   "sites.css",
-   "pe.css"
+   "v5.css"
   ],
-  "bruto": true,
-  "boot": "novo-boot.js",
+  "boot": "novo-boot-sem-intro.js",
   "body": "rt",
   "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
-  "intro_area": "institucional"
+  "casca_nova": true,
+  "acessibilidade": true
  },
  {
   "arquivo": "sobre/index.html",
