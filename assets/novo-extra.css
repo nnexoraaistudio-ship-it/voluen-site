@@ -4,3 +4,10 @@
 /* páginas internas no sistema novo: respiro abaixo do menu flutuante */
 body.rt.vsm-inner .topo-interno{padding-top:190px}
 @media(max-width:720px){body.rt.vsm-inner .topo-interno{padding-top:150px}}
+
+/* Piso de leitura: nenhum texto abaixo de 13px nas páginas do sistema novo */
+body.rt .gstrip,body.rt .gstrip .gnav a,body.rt .sheet h3,body.rt .tag,body.rt footer.rod h4,body.rt .marca3 b,body.rt .palco .leg,body.rt .leg4 span,body.rt .prod .st,body.rt .prod .cap,body.rt .mv b,body.rt .canais small,body.rt .t2-cap .evol b,body.rt .slat .st,body.rt .sx-hc .tag,body.rt .sx-sm dt,body.rt .sc-info small,body.rt .sc-bd,body.rt .sc-hit span,body.rt .sc .sx-bar span,body.rt .pe-leg span,body.rt .pe-st,body.rt .pe-sg span,body.rt .pe-bp h4{font-size:13px}
+/* Controles de acessibilidade: saem do canto da tela e ficam no rodapé da home */
+body.rt .rod .acess{position:static;grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 0 0;margin-top:6px;border-top:1px solid rgba(255,255,255,.14);background:none!important;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+body.rt .rod .acess span{font:600 13px/1 Inter;color:rgba(255,255,255,.7);margin-right:4px}
+body.rt .rod .acess button{font:600 13px/1 Inter;padding:10px 14px;border:1px solid rgba(255,255,255,.3);border-radius:99px;min-height:40px}
