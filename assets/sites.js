@@ -95,16 +95,16 @@ if(dev){
 
 /* ---- bento ---- */
 var B=[
-['Sites institucionais','Apresentam a empresa com clareza e passam confiança desde o primeiro acesso.','Site institucional'],
-['Landing pages','Uma página, uma oferta, um próximo passo.','Landing page'],
-['Cardápios digitais','Pratos, categorias e pedido pelo WhatsApp.','Restaurante'],
-['Catálogos digitais','Seus produtos organizados e fáceis de consultar.','Catálogo digital'],
-['Lojas virtuais','Vitrine e compra em um caminho simples.','Loja virtual'],
-['Redesign de sites','Renovamos o que já existe, mantendo o que funciona.','Projeto personalizado'],
-['Sites personalizados','Quando o seu caso pede algo sob medida.','Projeto personalizado'],
-['Manutenção e evolução digital','Ajustes, atualizações e novos recursos depois que o site está no ar.','Projeto personalizado']];
+['Sites institucionais','Apresentam a empresa com clareza e passam confiança desde o primeiro acesso.','Site institucional','norte-advisory','Site institucional de consultoria'],
+['Landing pages','Uma página, uma oferta, um próximo passo.','Landing page','prime-reparos','Página de captação de orçamentos'],
+['Cardápios digitais','Pratos, categorias e pedido pelo WhatsApp.','Restaurante','brasa-do-sertao','Cardápio digital de restaurante'],
+['Catálogos digitais','Seus produtos organizados e fáceis de consultar.','Catálogo digital','horizonte-imoveis','Catálogo digital com busca e filtros'],
+['Lojas virtuais','Vitrine e compra em um caminho simples.','Loja virtual','casa-linha','Vitrine de loja virtual'],
+['Redesign de sites','Renovamos o que já existe, mantendo o que funciona.','Projeto personalizado','clinica-vida-plena','Site de clínica redesenhado'],
+['Sites personalizados','Quando o seu caso pede algo sob medida.','Projeto personalizado','atelie-lume','Site personalizado de ateliê'],
+['Manutenção e evolução digital','Ajustes, atualizações e novos recursos depois que o site está no ar.','Projeto personalizado','','']];
 var bn=$('#sxBn');
-if(bn){bn.innerHTML=B.map(function(b,i){return '<article class="sx-bt rv'+(i%3?' d'+(i%3):'')+'"><i class="sx-v" aria-hidden="true"></i><b>'+('0'+(i+1))+'</b><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p><button type="button" data-tp="'+esc(b[2])+'" data-ob="'+esc(b[0])+'"'+(i===7?' data-ft="Manutenção mensal"':'')+'>Simular este projeto</button></article>'}).join('');
+if(bn){bn.innerHTML=B.map(function(b,i){var f=b[3]?'<img src="/demos/'+b[3]+'/preview-desk.jpg" alt="'+esc(b[4]+' (projeto conceitual)')+'" width="1280" height="800" loading="lazy" decoding="async">':'<i aria-hidden="true"></i>';return '<article class="sx-bt'+(b[3]?'':' sx-bk')+' rv'+(i%4?' d'+(i%4):'')+'"><div class="sx-bf">'+f+'</div><div class="sx-bc"><b>'+('0'+(i+1))+'</b><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p><button type="button" data-tp="'+esc(b[2])+'" data-ob="'+esc(b[0])+'"'+(i===7?' data-ft="Manutenção mensal"':'')+'>Simular este projeto</button></div></article>'}).join('');
  bn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.tipo=b.dataset.tp;S.extra=b.dataset.ob;if(b.dataset.ft)S.rec[b.dataset.ft]=1;S.passo=1;draw();$('#simulador').scrollIntoView({behavior:rm?'auto':'smooth'})})}
 
 /* ---- simulador ---- */
