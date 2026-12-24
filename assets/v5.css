@@ -62,3 +62,13 @@ body.rt .v5-tela{height:38vh}body.rt .v5-tt{padding-right:80px}}
 body.rt .v5-hero h1{max-width:9em}
 body.rt .v5-todas{margin:34px 0 0}body.rt .v5-todas a{font:600 17px/1.3 Inter;color:#0B4DA2;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
 body.rt .v5-fim h2,body.rt .v5-fim h2 span{color:#fff}body.rt .v5-fim h2 em{color:#7FD8F5}
+/* correções: etiqueta que quebrava em duas linhas, capturas esticadas, ícones das redes fora do centro */
+body.rt .v5-story .tag,body.rt .v5-hero .tag{display:flex;align-items:center;gap:12px;line-height:1.5;margin-bottom:18px}
+body.rt .v5-tela img{width:auto;height:auto;object-fit:contain}
+body.rt footer.rod .redes{display:flex;gap:10px;margin-top:18px}
+body.rt footer.rod .redes a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:12px;color:#fff}
+body.rt footer.rod .redes a svg{width:20px;height:20px;display:block}
+/* heros das frentes com vídeo de fundo */
+body.rt .sx-hero>.v5-bg{filter:brightness(1.15)}
+body.rt .sx-hero>.w{position:relative;z-index:2}
+body.rt .sx-hero>.v5-veu{background:linear-gradient(90deg,rgba(3,20,46,.82) 0,rgba(3,20,46,.55) 55%,rgba(3,20,46,.35) 100%)}

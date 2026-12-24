@@ -2,6 +2,7 @@
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches||document.body.classList.contains('rm');
 /* vídeos pequenos só carregam e tocam quando aparecem na tela */
 var vs=[].slice.call(document.querySelectorAll('video[data-src]'));
+if(matchMedia('(max-width:720px)').matches){vs=[]}
 if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
  if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}})},{threshold:.25});
  vs.forEach(function(v){io.observe(v)})}
