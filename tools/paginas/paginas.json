@@ -21,7 +21,9 @@
   "body": "rt",
   "body_extra": " id=\"topo\" data-int=\"equilibrado\"",
   "casca_nova": true,
-  "acessibilidade": true
+  "acessibilidade": true,
+  "intro": "Voluen",
+  "intro_rotulo": "Tecnologia e inteligência"
  },
  {
   "arquivo": "sobre/index.html",

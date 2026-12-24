@@ -119,7 +119,7 @@ def casca_nova(meta, corpo):
 <main id="conteudo">
 {corpo}
 </main>
-{rod_novo(meta.get("acessibilidade"))}'''
+{rod_novo(False)}'''
 
 def _casca(meta, corpo):
     return f'''<a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -128,6 +128,15 @@ def _casca(meta, corpo):
 {corpo}
 </main>
 {footer_html()}'''
+
+
+def abertura(meta):
+    """Abertura (logo + nome da frente) já no HTML, para cobrir a tela desde o primeiro quadro."""
+    if not meta.get("intro"):
+        return ""
+    rot = meta.get("intro_rotulo", meta["intro"])
+    return (f'<div id="intro" aria-hidden="true"><img class="il" src="/logo-branco.svg" alt="" width="360" height="94" />'
+            f'<div class="sy">{rot}<i></i></div></div>\n')
 
 
 def pagina(meta, corpo, scripts):
@@ -179,7 +188,7 @@ def pagina(meta, corpo, scripts):
 {org}
 </head>
 <body{body_cls}>
-{casca_nova(meta, corpo) if meta.get("casca_nova") else (corpo if meta.get("bruto") else _casca(meta, corpo))}
+{abertura(meta)}{casca_nova(meta, corpo) if meta.get("casca_nova") else (corpo if meta.get("bruto") else _casca(meta, corpo))}
 {sc}
 </body>
 </html>
