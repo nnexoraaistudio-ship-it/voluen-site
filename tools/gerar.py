@@ -141,12 +141,12 @@ def abertura(meta):
 
 def pagina(meta, corpo, scripts):
     url = SITE + meta["url"]
-    if meta.get("intro"):
-        scripts = list(scripts) + ["entrada.js"]
     sc = "".join(f'<script src="/assets/{s}?v={ver(s)}" defer></script>' for s in scripts)
     csss = list(meta.get("css", [])) + (["entrada.css"] if meta.get("intro") else [])
     extra_css = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in csss)
     boot = f'<script src="/assets/{meta["boot"]}?v={ver(meta["boot"])}" data-area="{meta.get("intro_area", "")}"></script>\n' if meta.get("boot") else ""
+    gate = (f'<script src="/assets/entrada.js?v={ver("entrada.js")}" data-area="{meta["intro"].lower().replace(" ", "-")}"></script>\n'
+            if meta.get("intro") else "")
     body_cls = f' class="{meta["body"]}"' if meta.get("body") else ""
     body_cls += meta.get("body_extra", "")
     if meta.get("intro"):
@@ -184,7 +184,7 @@ def pagina(meta, corpo, scripts):
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
-{base_css}{extra_css}{boot}<script src="/assets/guard.js?v={ver('guard.js')}"></script>
+{base_css}{extra_css}{gate}{boot}<script src="/assets/guard.js?v={ver('guard.js')}"></script>
 {org}
 </head>
 <body{body_cls}>
