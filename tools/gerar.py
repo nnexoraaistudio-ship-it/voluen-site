@@ -162,7 +162,7 @@ def pagina(meta, corpo, scripts):
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <noscript><style>.rv{{opacity:1!important;transform:none!important;filter:none!important}}html.intro .hero .rv{{opacity:1!important}}</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0B4DA2" />
+<meta name="theme-color" content="{meta.get("cor_tema", "#0B4DA2")}" />
 <title>{meta["titulo"]}</title>
 <meta name="description" content="{meta["descricao"]}" />
 <link rel="canonical" href="{url}" />
@@ -183,7 +183,7 @@ def pagina(meta, corpo, scripts):
 <meta name="twitter:image" content="{OG}" />
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="{meta.get("fonte_inicial", "/fontes/Outfit_700Bold.woff2")}" as="font" type="font/woff2" crossorigin />
 {base_css}{extra_css}{gate}{boot}<script src="/assets/guard.js?v={ver('guard.js')}"></script>
 {org}
 </head>

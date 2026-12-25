@@ -1,86 +1,102 @@
+<canvas id="luz" aria-hidden="true"></canvas>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-<a class="sr" href="/#conteudo">Ir para o conteúdo</a>
-<div class="gstrip" role="navigation" aria-label="Ecossistema Voluen"><nav class="gnav" aria-label="Ecossistema Voluen"><a href="/">Voluen</a><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/" aria-current="page">Voluen Sites</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></nav></div>
-<header class="fnav lg" data-refract><a class="logo" href="/" aria-label="Voluen, início"><img class="br" src="/logo-branco.svg" alt="voluen" width="110" height="28"><img class="cor" src="/logo-cor.svg" alt="" width="110" height="28"></a>
-<div class="secs"><a href="#projetos">Projetos</a><a href="#solucoes">Soluções</a><a href="#simulador">Simulador</a><a href="#metodo">Método</a><a href="/">Voluen</a></div>
-<a class="btn pri cta" href="#simulador" style="margin-left:6px"><span>Começar projeto</span></a>
-<div class="mob"><button class="chip-fr" type="button" aria-expanded="false" aria-controls="sheet"><span class="nome">Voluen Sites</span></button><button class="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i></button></div></header>
-<div class="veu" id="veu"></div>
-<div class="sheet lg" id="sheet" role="dialog" aria-label="Frentes da Voluen" aria-hidden="true"><h3>Ecossistema Voluen</h3><a href="/" data-f="Voluen">Voluen<small>Institucional</small></a><a href="/solucoes/cidades/" data-f="Voluen Cidades">Voluen Cidades<small>Cidades e governos</small></a><a href="/solucoes/empresas/" data-f="Voluen Empresas">Voluen Empresas<small>Sistemas SaaS</small></a><a href="/solucoes/sites/" data-f="Voluen Sites" aria-current="page">Voluen Sites<small>Presença digital</small></a><a href="/solucoes/sob-medida/" data-f="Voluen Sob Medida">Voluen Sob Medida<small>Projetos personalizados</small></a><hr><h3>Nesta página</h3><a href="#projetos">Projetos de demonstração</a><a href="#responsivo">Experiência responsiva</a><a href="#solucoes">Soluções</a><a href="#simulador">Simulador de projeto</a><a href="#metodo">Método</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a><a href="/institucional/">Sobre a Voluen</a></div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<header class="nav" id="nav">
+  <a class="marca" href="#topo" aria-label="Voluen Sites, início"><img src="/logo-branco.svg" alt="voluen" width="108" height="26"></a>
+  <nav id="menu" aria-label="Nesta página">
+    <a href="#projetos">Projetos</a><a href="#solucoes">Soluções</a><a href="#metodo">Método</a><a href="#diferenciais">Diferenciais</a>
+  </nav>
+  <a class="bt claro" href="#simulador">Começar projeto</a>
+  <button class="hamb" id="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
 
 <main id="conteudo">
-<section id="sites" class="sx-hero" data-tom="escuro"><video class="v5-bg" muted loop playsinline preload="none" poster="/media/home/hero-sites.jpg" data-src="/media/home/hero-sites.mp4" aria-hidden="true"></video><div class="v5-veu" aria-hidden="true"></div><div class="w sx-hg">
-<div class="sx-hc"><span class="tag rv">Voluen Sites — design, tecnologia e performance</span>
-<h1 class="rv d1">Sua empresa merece mais do que apenas um site.</h1>
-<p class="rv d2">Criamos experiências digitais que valorizam sua marca, conectam pessoas e transformam sua presença online em novas oportunidades de negócio.</p>
-<div class="acoes rv d3"><a class="btn pri" href="#simulador"><span>Começar meu projeto</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="#projetos"><span>Explorar projetos</span></a></div>
-<p class="sx-n rv d3">Nova frente da Voluen. Ainda não há clientes publicados: os projetos exibidos são demonstrações conceituais.</p></div>
-<div class="sx-hd" id="sxHd" aria-hidden="true"><div class="sx-hd-in"><div class="sx-d sx-lap" data-hp="0"></div><div class="sx-d sx-tab" data-hp="3"></div><div class="sx-d sx-pho" data-hp="1"></div></div></div>
-</div></section>
-
-<section id="projetos" class="sx-s sc" data-tom="escuro"><span id="responsivo" class="sc-anc"></span><div class="w">
-<h2 class="t rv">Imagine o seu negócio aqui.</h2>
-<p class="lead rv d1 sc-lead">Explore experiências digitais desenvolvidas para diferentes segmentos e descubra como sua empresa pode se apresentar na internet.</p>
-<div class="sc-tabs rv d2" id="scTabs" role="tablist" aria-label="Projetos de demonstração"></div>
-<div class="sc-main">
-<div class="sc-info" id="scInfo" aria-live="polite"><small id="scSeg"></small><h3 id="scNome"></h3><p id="scDesc"></p><ul class="sc-ft" id="scFt"></ul><div class="sc-act"><a class="btn pri" id="scGo" href="#"><span>Explorar a demonstração completa</span><span class="seta">→</span></a><button type="button" class="sc-lk" id="scReq">Solicitar um projeto semelhante</button></div><p class="sc-bd">Projeto conceitual desenvolvido pela Voluen. Marca fictícia, não é cliente real.</p></div>
-<div class="sc-stage" id="sxStage"><div class="sc-dv" id="sxDv" role="group" aria-label="Aparelho"><button type="button" data-m="desk" aria-pressed="true">Computador</button><button type="button" data-m="tab" aria-pressed="false">Tablet</button><button type="button" data-m="pho" aria-pressed="false">Smartphone</button></div>
-<div class="sx-dev" data-m="desk" id="sxDev"><div class="sx-bar"><i></i><i></i><i></i><span id="sxUrl">demonstração conceitual</span></div><div class="sx-scr" id="sxScr"></div></div>
-<p class="sc-cap" id="sxCap" role="status" aria-live="polite"></p></div>
-</div></div></section>
-
-<section id="solucoes" class="sx-s sx-l" data-tom="claro"><div class="w">
-<span class="tag rv">O que desenvolvemos</span><h2 class="t rv d1">Cada necessidade pede uma solução própria.</h2>
-<div class="sx-bento" id="sxBn"></div>
-<p class="nota rv">Valores e prazos dependem de cada projeto e são combinados em conversa, antes de qualquer contratação.</p>
-</div></section>
-
-<section id="simulador" class="sx-s sx-d2" data-tom="escuro"><div class="w sx-sim">
-<div class="sx-si"><span class="tag rv">Simulador de projeto</span><h2 class="t rv d1">Monte o briefing do seu site em minutos.</h2>
-<p class="lead rv d2">Responda em cinco passos. No final, você revisa tudo e abre uma conversa com a Voluen no WhatsApp, com a mensagem pronta.</p>
-<ul class="sx-pts rv d3"><li>Sem preços ou prazos automáticos: isso é combinado em conversa.</li><li>Nada é enviado pelo site. A mensagem só segue quando você tocar em enviar no WhatsApp.</li><li>Seus dados ficam apenas nesta página, enquanto ela estiver aberta.</li></ul></div>
-<div class="sx-card lg rv d2" id="sxSim" data-int="equilibrado" aria-live="polite"></div>
-</div></section>
-
-<section id="metodo" class="v5-story" data-tom="escuro" aria-label="Método: da sua ideia à experiência digital">
-<div class="v5-pin"><div class="w v5-sg">
-<div class="v5-st"><span class="tag">Método · da sua ideia à experiência digital</span>
-<ol class="v5-steps">
-<li class="on"><b>Descoberta.</b><span>Entendemos seu negócio, seu público e o que o site precisa fazer por você.</span></li>
-<li><b>Design.</b><span>Definimos estrutura, linguagem visual e navegação antes de escrever código.</span></li>
-<li><b>Desenvolvimento.</b><span>Construímos o site responsivo, leve e preparado para evoluir.</span></li>
-<li><b>Validação.</b><span>Testamos em diferentes telas e ajustamos com você antes de publicar.</span></li>
-<li><b>Lançamento.</b><span>Publicação e suporte conforme contratação.</span></li>
-</ol>
-<div class="acoes"><a class="btn pri" href="#simulador"><span>Montar meu briefing</span><span class="seta">→</span></a></div></div>
-<div class="v5-tela" aria-hidden="true">
-<img class="on" src="/demos/horizonte-imoveis/preview-desk.jpg" alt="" width="1920" height="1080" loading="lazy">
-<img src="/demos/clinica-vida-plena/preview-desk.jpg" alt="" width="1280" height="800" loading="lazy">
-<img src="/media/home/tile-sobmedida.jpg" alt="" width="960" height="540" loading="lazy">
-<img src="/demos/casa-linha/preview-desk.jpg" alt="" width="1280" height="800" loading="lazy">
-<img src="/demos/brasa-do-sertao/preview-desk.jpg" alt="" width="1280" height="800" loading="lazy">
-<p>Imagens ilustrativas e projetos conceituais da Voluen.</p></div>
-</div></div>
+<section class="hero" id="topo">
+  <div class="hero-t">
+    <h1 data-split>Sua empresa merece mais do que apenas um site.</h1>
+    <p class="lead r" style="--d:.95s">Criamos experiências digitais que valorizam sua marca e transformam sua presença online em novas oportunidades de negócio.</p>
+    <div class="acoes r" style="--d:1.1s"><a class="bt azul" href="#simulador">Começar meu projeto</a><a class="bt linha" href="#projetos">Explorar projetos</a></div>
+  </div>
 </section>
 
-<section id="diferenciais" class="sx-s sx-d3" data-tom="escuro"><div class="w">
-<span class="tag rv">Diferenciais</span><h2 class="t rv d1">O cuidado que não aparece, mas se sente.</h2>
-<ol class="sx-df">
-<li class="rv"><b>01</b><h3>Design personalizado</h3><p>Nada de modelo pronto: cada site parte da sua marca.</p></li>
-<li class="rv d1"><b>02</b><h3>Experiência intuitiva</h3><p>Quem visita encontra o que procura sem esforço.</p></li>
-<li class="rv"><b>03</b><h3>Desenvolvimento responsivo</h3><p>Pensado para celular, tablet e computador.</p></li>
-<li class="rv d1"><b>04</b><h3>Performance</h3><p>Páginas leves, com atenção ao tempo de carregamento.</p></li>
-<li class="rv"><b>05</b><h3>Segurança desde a concepção</h3><p>Boas práticas aplicadas desde o início do projeto.</p></li>
-<li class="rv d1"><b>06</b><h3>Estrutura preparada para SEO</h3><p>Base técnica organizada para buscadores.</p></li>
-<li class="rv"><b>07</b><h3>Integrações inteligentes</h3><p>WhatsApp, formulários e outros recursos, conforme a necessidade.</p></li>
-<li class="rv d1"><b>08</b><h3>Evolução contínua</h3><p>O site pode crescer junto com o seu negócio.</p></li>
-</ol></div></section>
+<section class="palco" id="palco" aria-label="Um site da Voluen no computador e no celular">
+  <div class="fixo">
+    <p class="fala f1" id="f1">No computador, a sua vitrine inteira.</p>
+    <div class="cena"><div class="janela" id="janela">
+      <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Brasa do Sertão (projeto conceitual)</span></div>
+      <div class="tela" id="tela">
+        <picture><source media="(max-width:700px)" srcset="/img/sites/hero-d-p.webp"><img id="imD" fetchpriority="high" src="/img/sites/hero-d.webp" width="1440" height="4700" alt="Página do Brasa do Sertão, restaurante fictício criado como demonstração, vista no computador"></picture>
+        <img id="imM" fetchpriority="low" src="/img/sites/hero-m.webp" width="700" height="6282" alt="A mesma página do Brasa do Sertão vista no celular">
+      </div>
+    </div></div>
+    <p class="gig g1" id="g1" aria-hidden="true">Na palma</p><p class="gig g2" id="g2" aria-hidden="true">da mão.</p>
+    <p class="fala f2" id="f2">No celular, o mesmo site se reorganiza para a tela do seu cliente.</p>
+  </div>
+</section>
 
-<section id="contato" class="sx-s sx-fim" data-tom="escuro"><div class="w sx-fw"><i class="sx-o" aria-hidden="true"></i>
-<h2 class="rv">Grandes experiências começam com uma ideia.</h2>
-<p class="rv d1">Vamos construir uma presença digital à altura do seu negócio.</p>
-<div class="acoes rv d2"><a class="btn pri" href="#simulador"><span>Iniciar meu projeto</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="https://wa.me/559981816552" rel="noopener"><span>Conversar com a Voluen</span></a></div>
-</div></section>
+<section class="s projetos" id="projetos">
+  <div class="w meio">
+    <h2 data-split>Imagine o seu negócio aqui.</h2>
+    <p class="lead r">Sete projetos conceituais, um para cada tipo de negócio. Arraste, escolha um e navegue nele de verdade.</p>
+  </div>
+  <div class="roda" id="roda" role="group" aria-roledescription="carrossel" aria-label="Projetos de demonstração" tabindex="0"></div>
+  <div class="setas"><button type="button" class="seta" id="ant" aria-label="Projeto anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="seta" id="prox" aria-label="Próximo projeto"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <div class="w">
+    <div class="abas-v"><div class="abas" id="abas" role="group" aria-label="Escolher projeto"></div></div>
+    <div class="ficha" id="ficha" aria-live="polite"></div>
+    <p class="miudo meio">Projetos conceituais desenvolvidos pela Voluen. As marcas são fictícias, não são clientes reais.</p>
+  </div>
+</section>
+
+<section class="s" id="solucoes">
+  <div class="w">
+    <div class="meio"><h2 data-split>Cada necessidade pede uma solução própria.</h2>
+    <p class="lead r">Escolha o que mais parece com o que você precisa e o simulador já começa preenchido.</p></div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<section class="metodo" id="metodo">
+  <div class="w met-g">
+    <div class="met-e"><h2 data-split>Da sua ideia à experiência digital.</h2></div>
+    <ol id="passos">
+      <li><h3>Descoberta</h3><p>Entendemos seu negócio, seu público e o que o site precisa fazer por você.</p></li>
+      <li><h3>Design</h3><p>Definimos estrutura, linguagem visual e navegação antes de escrever código.</p></li>
+      <li><h3>Desenvolvimento</h3><p>Construímos o site responsivo, leve e preparado para evoluir.</p></li>
+      <li><h3>Validação</h3><p>Testamos em diferentes telas e ajustamos com você antes de publicar.</p></li>
+      <li><h3>Lançamento</h3><p>Publicação e suporte conforme contratação.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s dif" id="diferenciais">
+  <div class="w">
+    <div class="meio"><h2 data-split>O cuidado que não aparece, mas se sente.</h2></div>
+    <ul class="dfs" id="dfs"></ul>
+  </div>
+</section>
+
+<section class="s" id="simulador">
+  <div class="w sim-g">
+    <div><h2 data-split>Monte o briefing do seu site em minutos.</h2>
+      <p class="lead r">São cinco passos. No final, você revisa tudo e abre uma conversa com a Voluen no WhatsApp, com a mensagem pronta.</p>
+      <ul class="notas r"><li>Sem preços ou prazos automáticos: isso é combinado em conversa.</li><li>A mensagem só segue quando você tocar em enviar no WhatsApp.</li><li>Seus dados ficam apenas nesta página, enquanto ela estiver aberta.</li></ul></div>
+    <div class="painel r" id="sim"></div>
+  </div>
+</section>
+
+<section class="fim" id="contato">
+  <div class="hero-t">
+    <h2 class="h1" data-split>Grandes experiências começam com uma ideia.</h2>
+    <p class="lead r">Vamos construir uma presença digital à altura do seu negócio.</p>
+    <div class="acoes r"><a class="bt azul" href="#simulador">Iniciar meu projeto</a><a class="bt linha" href="https://wa.me/559981816552" target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
+  </div>
+</section>
 </main>
-<footer class="rod"><div class="w"><div><img src="/logo-branco.svg" alt="voluen" width="110" height="28"><p>Tecnologia e inteligência para resolver problemas reais.</p></div><div><h4>Documentos</h4><a href="/privacidade/">Política de privacidade</a><a href="/sobre/">Sobre a Voluen</a><a href="/contato/">Contato</a></div><p class="leg2">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p></div></footer>
+
+<footer><div class="w rod">
+  <div><img src="/logo-branco.svg" alt="voluen" width="124" height="30"><p>Tecnologia e inteligência para resolver problemas reais.</p></div>
+  <nav aria-label="Ecossistema Voluen"><h3>Voluen</h3><a href="/">Início</a><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></nav>
+  <nav aria-label="Documentos"><h3>Documentos</h3><a href="/privacidade/">Política de privacidade</a><a href="/sobre/">Sobre a Voluen</a><a href="/contato/">Contato</a></nav>
+  <p class="miudo">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Fotos das demonstrações: Unsplash.</p>
+</div></footer>
