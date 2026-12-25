@@ -1,0 +1,50 @@
+/* Voluen: páginas simples (Contato, Soluções, Missão, Privacidade, 404). Usa a base de inicio.css. */
+.abre{position:relative;padding:clamp(170px,24vh,250px) 0 clamp(130px,15vw,200px)}.abre h1{max-width:13em}.abre .lead{margin-top:24px;max-width:52ch}
+.abre.so{min-height:86svh;display:grid;align-content:center}
+.w>.cab-s{max-width:20em;margin-bottom:clamp(36px,4vw,60px)}
+.abre+.bl{padding-top:clamp(64px,7vw,104px)}
+main+footer{padding-top:110px}
+
+/* contato */
+.perfis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:clamp(48px,6vw,84px)}
+.bl .perfis a{display:grid;gap:4px;align-content:center;min-height:92px;padding:16px 20px;border-radius:22px;background:#fff;color:#072B5A;font-weight:400;text-decoration:none;box-shadow:inset 0 0 0 1px #c3d5ec;transition:background .35s,color .35s,transform .5s cubic-bezier(.3,1.7,.4,1),box-shadow .35s}
+.perfis b{font:600 19px/1.2 Outfit,sans-serif}.perfis span{font-size:14.5px;line-height:1.4}
+.bl .perfis a.on{background:#0B4DA2;color:#fff;box-shadow:0 18px 40px -18px #0b4da2}.perfis a:active{transform:scale(.97)}@media(hover:hover){.perfis a:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px #2BB3E6}}
+.par{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,100px);align-items:start}
+.perfil-box h2{font-size:clamp(30px,3.2vw,48px);margin-bottom:18px}.perfil-box p{font-size:18px}.perfil-box .nota{margin-top:14px;font-size:16px}
+.vant{margin-top:30px}.vant li{padding:13px 0;border-top:1px solid #b9cde8}
+.form{display:grid;gap:18px;padding:clamp(22px,3vw,40px);border-radius:24px;background:#fff;box-shadow:0 40px 90px -50px #0b4da2;scroll-margin-top:90px}
+.form label{display:grid;gap:7px;font-weight:600;font-size:15px;color:#072B5A}.l2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form input,.form select,.form textarea{width:100%;min-height:50px;padding:12px 15px;border:1px solid #6d8bb3;border-radius:14px;background:#F3F6FA;color:#0B1D3A;font:400 16px/1.4 Inter,sans-serif;color-scheme:light}.form textarea{resize:vertical;min-height:120px}
+.form :is(input,select,textarea):focus-visible{outline:2px solid #0B4DA2;outline-offset:1px;border-radius:14px}.form input:disabled{color:#3a5479;opacity:1}.form ::placeholder{color:#4a6488;opacity:1}
+.isca{position:absolute!important;left:-9999px;width:1px!important;height:1px!important}
+.combo{position:relative}.op{position:absolute;z-index:6;inset:calc(100% + 6px) 0 auto;max-height:250px;overflow:auto;padding:6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #b9cde8,0 24px 50px -18px #072b5a99}.op li{padding:11px 12px;border-radius:10px;font-weight:400;font-size:16px;cursor:pointer}.op li:hover,.op li.on{background:#dcebfa}.op .vazio{cursor:default;background:none}
+.aviso-form{font-size:14px;line-height:1.55}.form .bt{border:0;cursor:pointer;background:#0B4DA2;width:100%;min-height:56px}
+.msg-ok,.msg-erro{padding:16px 18px;border-radius:14px;background:#dff3fc;color:#072B5A}.msg-erro{background:#fde8e6;color:#7a1410}
+
+/* soluções */
+.estagios{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.estagios li{padding:24px;border-radius:22px;background:#fff;color:#0F2F5C}.estagios b{display:block;font:600 22px/1.15 Outfit,sans-serif;color:#072B5A;margin-bottom:8px}
+.estagios li::before{content:"";display:block;height:6px;border-radius:9px;margin-bottom:44px;background:linear-gradient(90deg,#0B4DA2,#2BB3E6) 0/var(--p) no-repeat,#d5e3f4}
+.obs{margin-top:28px;font-size:18px;max-width:60ch}
+.lista{display:grid;gap:18px}.lista a{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;min-height:270px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:#062350;box-shadow:inset 0 0 0 1px #ffffff2e;transition:transform .6s cubic-bezier(.3,1.5,.4,1),box-shadow .4s}
+.lista .fig{overflow:hidden}.lista img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.lista .fig::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 18%,#062350 41.6%)}
+.lista .t{position:relative;padding:clamp(22px,3vw,40px);display:grid;align-content:center;gap:10px}.lista h3{font-size:clamp(28px,3.2vw,46px)}.lista p{max-width:46ch;color:#fff}.lista .est{color:#8fdcfa;font-weight:600;font-size:15px}.lista .ir{font-weight:600;margin-top:6px}.lista .ir::after{content:" →"}
+@media(hover:hover){.lista a:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px #2BB3E6,0 30px 70px -30px #2BB3E6}.lista a:hover img{transform:scale(1.06)}}
+
+/* missão, visão e valores */
+.mvv{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mvv>div{padding:clamp(26px,3.4vw,48px);border-radius:24px;background:#fff}.mvv>div+div{background:#0B4DA2;color:#fff}.mvv>div+div h2{color:#fff}.mvv p{font-size:clamp(18px,1.5vw,22px);line-height:1.5;margin-top:18px}.mvv .nota{font-size:15px}
+.vals{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.vals li{grid-column:span 2;position:relative;min-height:290px;padding:26px;display:grid;align-content:end;gap:8px;border-radius:24px;background:linear-gradient(160deg,#0f4694cc,#06214dcc);box-shadow:inset 0 0 0 1px #ffffff38;overflow:hidden}.vals li:nth-child(n+4){grid-column:span 3}.vals img{position:absolute;right:6px;top:6px;width:170px;height:170px}.vals h3{font-size:30px}.vals p{color:#fff;max-width:36ch}
+
+/* privacidade */
+.legal{max-width:760px;margin-inline:auto}.legal h2{font-size:clamp(24px,2.4vw,32px);margin:52px 0 12px}.legal p,.legal li{font-size:17.5px;line-height:1.7}.legal ul{display:grid;gap:12px;margin-top:10px}.legal li{padding-left:22px;position:relative}.legal li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:#2BB3E6}.legal strong{color:#072B5A}
+.aviso-leg{padding:20px 24px;border-radius:20px;background:#dcebfa}
+
+@media(max-width:1000px){.perfis{grid-template-columns:repeat(2,1fr)}.perfis a:last-child{grid-column:1/-1}.estagios{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+.abre{padding-top:150px}.par,.mvv{grid-template-columns:minmax(0,1fr)}
+.bl .perfis a{min-height:76px;padding:12px 15px}.perfis b{font-size:17px}.perfis span{font-size:13.5px}
+.estagios li::before{margin-bottom:22px}.estagios li{padding:18px}.estagios b{font-size:19px}.estagios p{font-size:15px}
+.lista a{grid-template-columns:minmax(0,1fr)}.lista .fig{height:200px}.lista .fig::after{background:linear-gradient(180deg,transparent 90px,#062350 200px)}
+.vals li,.vals li:nth-child(n+4){grid-column:1/-1;min-height:220px}.vals img{width:112px;height:112px}.vals h3{position:relative}
+}
+@media(max-width:480px){.l2{grid-template-columns:minmax(0,1fr)}}
