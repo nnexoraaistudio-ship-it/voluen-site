@@ -17,7 +17,7 @@ var t0=Date.now();
     var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(linhas.join('\n'));
     var l=document.getElementById('wa-link');if(l)l.href=url;
     var w=window.open(url,'_blank');
-    if(w)w.opener=null;else location.href=url;
+    if(w)w.opener=null;else window.top.location.href=url;
     ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'});
   });
 })();
