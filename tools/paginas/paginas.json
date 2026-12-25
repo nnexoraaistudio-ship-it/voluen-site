@@ -12,7 +12,8 @@
   "css": [
    "inicio.css"
   ],
-  "creditos": "Vídeos: Vintage Lenses, Somogro Bangladesh, Atif Dar e Jakub Zerdzicki, via Pexels."
+  "creditos": "Vídeos: Vintage Lenses, Somogro Bangladesh, Atif Dar e Jakub Zerdzicki, via Pexels.",
+  "quadro": "inicio"
  },
  {
   "arquivo": "sobre/index.html",
@@ -27,7 +28,8 @@
   "css": [
    "inicio.css"
   ],
-  "creditos": "Vídeo: Kelly, via Pexels."
+  "creditos": "Vídeo: Kelly, via Pexels.",
+  "quadro": "sobre"
  },
  {
   "arquivo": "404.html",
@@ -96,7 +98,8 @@
    "Fale conosco",
    "/contato/?perfil=empresa#formulario"
   ],
-  "creditos": "Fotos ilustrativas: Pexels."
+  "creditos": "Fotos ilustrativas: Pexels.",
+  "quadro": "empresas"
  },
  {
   "arquivo": "solucoes/cidades/index.html",
@@ -141,7 +144,8 @@
   "adianta": [
    "rel=\"preload\" href=\"/img/cidades/ruas.bin\" as=\"fetch\" crossorigin"
   ],
-  "creditos": "Vídeo da rua: Somogro Bangladesh, Pexels. Mapa: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, Overture Maps Foundation."
+  "creditos": "Vídeo da rua: Somogro Bangladesh, Pexels. Mapa: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, Overture Maps Foundation.",
+  "quadro": "cidades"
  },
  {
   "arquivo": "solucoes/sob-medida/index.html",
@@ -176,7 +180,8 @@
   ],
   "adianta": [
    "rel=\"modulepreload\" href=\"/assets/three-sm.js\""
-  ]
+  ],
+  "quadro": "sob-medida"
  },
  {
   "arquivo": "solucoes/voluen-alerta/index.html",
@@ -205,7 +210,8 @@
   ],
   "scripts": [
    "inicio.js"
-  ]
+  ],
+  "quadro": "como"
  },
  {
   "arquivo": "seguranca/index.html",
@@ -219,7 +225,8 @@
   ],
   "scripts": [
    "inicio.js"
-  ]
+  ],
+  "quadro": "seguranca"
  },
  {
   "arquivo": "privacidade/index.html",
@@ -301,6 +308,7 @@
    "Começar projeto",
    "#simulador"
   ],
-  "creditos": "Fotos das demonstrações: Unsplash."
+  "creditos": "Fotos das demonstrações: Unsplash.",
+  "quadro": "sites"
  }
 ]

@@ -114,12 +114,14 @@ const sem3d = () => {
   const so = a => { const d = Math.min((a - u) / 1000, .05); u = a; const r = comp.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) comparar(d, 1 - faixa(r.top / innerHeight, .3, .8)); requestAnimationFrame(so); };
   requestAnimationFrame(so);
 };
-import('/assets/three-sm.js').then(m => {
-  T = m; R = new T.WebGLRenderer({ canvas: $('#gl'), antialias: false, powerPreference: 'high-performance' });
-  tresD();
+// a página aparece inteira primeiro; a cena é montada depois, em partes curtas, para a troca de página não travar
+const vez = Voluen.vez;
+vez().then(() => import('/assets/three-sm.js')).then(async m => {
+  T = m; await vez(); R = new T.WebGLRenderer({ canvas: $('#gl'), antialias: false, powerPreference: 'high-performance' });
+  await vez(); await tresD();
 }).catch(sem3d);
 
-function tresD() {
+async function tresD() {
   const V3 = T.Vector3, cor = (h, f = 1) => new T.Color(h).multiplyScalar(f);
   R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05;
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
@@ -128,7 +130,9 @@ function tresD() {
   const est = new T.Scene(), caixa = (c, f, x, y, z, l, a) => { const m = new T.Mesh(new T.PlaneGeometry(l, a), new T.MeshBasicMaterial({ color: cor(c, f), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); est.add(m); };
   est.add(new T.Mesh(new T.SphereGeometry(30, 24, 16), new T.MeshBasicMaterial({ color: cor('#0a2f74', .55), side: T.BackSide })));
   caixa('#dff2ff', 9, -6, 14, -4, 9, 5); caixa('#3fb4ff', 7, 15, 4, -6, 3, 14); caixa('#1a6dff', 6, -14, 3, 9, 4, 12); caixa('#bfe9ff', 3, 5, 9, 14, 12, 2);
+  await vez();
   const env = new T.PMREMGenerator(R).fromScene(est, .03).texture;
+  await vez();
 
   const fundoMat = new T.ShaderMaterial({
     depthTest: false, depthWrite: false, uniforms: { t: { value: 0 }, c: { value: new T.Vector2(.7, .5) }, f: { value: 1 }, a: { value: 1.6 }, j: { value: 0 }, e: { value: 1 }, m: { value: new T.Vector2() } },
@@ -212,6 +216,7 @@ function tresD() {
     m.rotation.x = -Math.PI / 2; return m;
   };
 
+  await vez();
   /* ===== cena 1: a base com o vão ===== */
   const A = new T.Scene(); A.add(fundo()); luzes(A, 7);
   const base = new T.Group(); A.add(base);
@@ -254,6 +259,7 @@ function tresD() {
   const cotas = [cota(new V3(-1.15, Y0, 2), new V3(-1.15, Y0 + ALTP, 2)), cota(new V3(-.5, Y0, 2.1), new V3(1.5, Y0, 2.1)), cota(new V3(2.1, Y0, 1.5), new V3(2.1, Y0, -2.5))];
   const etqC = $$('#cotas b');
 
+  await vez();
   /* ===== cena 2: monte a sua peça ===== */
   const B = new T.Scene(); B.add(fundo()); luzes(B, 7);
   const ch2 = halo(22, '#1a7fe0', .5); ch2.position.y = -1; B.add(ch2);
@@ -280,6 +286,7 @@ function tresD() {
   const achaMod = id => mods.find(m => m.id === id);
   mudou = (id) => { achaMod(id).chegou = false; };
 
+  await vez();
   /* ===== câmera, tamanho e pós ===== */
   const cam = new T.OrthographicCamera(-1, 1, 1, -1, .1, 120);
   let W, Hh, dpr, cel, compo, bloom;
@@ -303,6 +310,7 @@ function tresD() {
   }
   const naTela = (v, d = new V3()) => { d.copy(v).project(cam); return [(d.x + 1) / 2 * W, (1 - d.y) / 2 * Hh]; };
 
+  await vez();
   /* ponteiro */
   const mouse = { x: -1e4, y: -1e4, nx: 0, ny: 0, sx: 0, sy: 0, vale: false }, raio = new T.Raycaster(), n2 = new T.Vector2();
   addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.vale = e.pointerType === 'mouse'; mouse.ui = !!e.target.closest?.('a,button,.nav,.eco'); if (mouse.vale) { mouse.nx = e.clientX / W * 2 - 1; mouse.ny = e.clientY / Hh * 2 - 1; } }, { passive: true });
@@ -448,6 +456,15 @@ function tresD() {
     if (fez && d < .5) { lento = mist(lento, d, .04); if (scrollY !== ultY) { ultY = scrollY; quieto = 0; } else quieto += d; if (lento > .024 && tempo > 4 && quieto > .35) { lento = .012; quieto = -3; if (quali > .55) { quali *= .8; mede(); } else if (bloom.enabled) bloom.enabled = false; } }
   }
   // aquece as duas cenas antes de mostrar, para nada engasgar na primeira vez que aparece
-  const aquece = c => { const v = []; c.traverse(o => { v.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); passo.scene = c; compo.render(); v.forEach(([o, a, b]) => { o.visible = a; o.frustumCulled = b; }); };
-  document.fonts.ready.then(() => { mira(W / 2, Hh / 2, 60, 1, .6, 0); aquece(B); aquece(A); textos(0); $('#gl').classList.add('pr'); requestAnimationFrame(a => { ant = a; requestAnimationFrame(laco); }); });
+  const aquece = async c => { const v = []; c.traverse(o => { v.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); passo.scene = c; R.setRenderTarget(compo.readBuffer); await R.compileAsync(c, cam); R.setRenderTarget(null); await vez(); compo.render(); v.forEach(([o, a, b]) => { o.visible = a; o.frustumCulled = b; }); };
+  const brilho = async () => { // os filtros de brilho também são preparados antes de aparecer
+    const c = new T.Scene(), g = new T.PlaneGeometry(1, 1);
+    [bloom.materialHighPassFilter, bloom.compositeMaterial, bloom.blendMaterial, ...bloom.separableBlurMaterials].forEach(m => m && c.add(new T.Mesh(g, m)));
+    R.setRenderTarget(compo.readBuffer); await R.compileAsync(c, cam); R.setRenderTarget(null); g.dispose();
+  };
+  await document.fonts.ready; await vez(); mira(W / 2, Hh / 2, 60, 1, .6, 0); textos(0);
+  await brilho(); await vez(); await aquece(A); $('#gl').classList.add('pr'); Voluen.mostra();
+  requestAnimationFrame(a => { ant = a; requestAnimationFrame(laco); });
+  // a segunda cena fica mais abaixo: é preparada com a primeira já em movimento
+  setTimeout(() => { R.setRenderTarget(compo.readBuffer); R.compileAsync(B, cam); R.setRenderTarget(null); }, 1200);
 }

@@ -95,6 +95,9 @@ def pagina(meta, corpo, scripts):
     estilos = "".join(f'<link rel="stylesheet" href="/assets/{c}?v={ver(c)}" />\n' for c in ["casca.css"] + meta["css"])
     adianta = "".join(f"<link {a} />\n" for a in meta.get("adianta", []))
     corpo = corpo.replace("{{CASCA}}", casca(meta)).replace("{{RODAPE}}", rodape(meta))
+    q = meta.get("quadro")
+    quadro = f'<div class="quadro" aria-hidden="true" style="--q:url(/img/quadros/{q}.webp);--qm:url(/img/quadros/{q}-m.webp)"></div>' if q else ""
+    corpo = corpo.replace("{{QUADRO}}", quadro) if "{{QUADRO}}" in corpo else quadro + corpo
     if "{{" in corpo:
         sys.exit(f"marcação sem troca em {meta['corpo']}")
     org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
