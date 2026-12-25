@@ -13,7 +13,7 @@ SITE = "https://voluen.com.br"
 OG = SITE + "/og-voluen-v2.jpg"
 DATA = "2026-12-25"
 
-CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
+CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self'; "
        "img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://servicodados.ibge.gov.br; "
        "object-src 'none'; base-uri 'none'; form-action https://wa.me; upgrade-insecure-requests")
 
@@ -105,7 +105,7 @@ def pagina(meta, corpo, scripts):
 <html lang="pt-BR" class="sem-gl sem3d">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="{CSP + ("; frame-src 'self'" if meta.get("frames") else "")}" />
+<meta http-equiv="Content-Security-Policy" content="{CSP}" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="{meta.get("cor_tema", "#020A1A")}" />
