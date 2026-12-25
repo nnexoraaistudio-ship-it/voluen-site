@@ -11,6 +11,14 @@
 .eco [aria-current]{color:#fff;font-weight:600;background:#0B4DA2}.eco [aria-current]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2BB3E6;margin-right:8px}
 .rolou .eco{transform:translateY(-101%)}
 
+/* quadro parado da cena: quem vem de outra página do site já encontra a cena no lugar enquanto a de verdade é montada por cima */
+.quadro{display:none;position:absolute;inset:0 0 auto;height:100vh;height:100lvh;z-index:0;pointer-events:none;background:var(--q) 50%/cover}
+.chegou .quadro{display:block}.hero>.quadro{height:100%}
+.cena-ok .quadro{opacity:0;visibility:hidden;transition:opacity .5s ease .9s,visibility 0s 1.4s}
+.chegou #cena,.chegou #cv,.chegou #mundo,.chegou #gl,.chegou #luz{transition-duration:.4s}
+.sem-gl .quadro,.sem3d .quadro{display:none}
+@media(max-width:860px){.quadro{background-image:var(--qm)}}
+
 /* menu */
 .nav{position:fixed;z-index:20;top:52px;left:50%;translate:-50% 0;width:min(1080px,100% - 28px);display:flex;align-items:center;gap:18px;padding:8px 8px 8px 24px;border-radius:99px;color:#fff;font-family:Inter,sans-serif;background:linear-gradient(170deg,#1c447fee,#061a3df5 45%,#0a2856f5);box-shadow:inset 0 0 0 1px #ffffff38,inset 0 1px 0 #ffffff80,0 14px 40px -16px #000a;transition:top .5s var(--sai);view-transition-name:menu}
 .rolou .nav{top:14px}
@@ -34,8 +42,10 @@
 
 /* de uma página para a outra: o menu fica no lugar e a cena nova chega por baixo dele */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:vai .28s ease both}::view-transition-new(root){animation:vem .6s var(--sai) both}
-@keyframes vai{to{opacity:0}}@keyframes vem{from{opacity:0;transform:scale(1.02)}}
+/* a página nova aparece por cima da antiga, que fica parada embaixo: não há instante vazio entre as duas */
+::view-transition-old(root){animation:none}::view-transition-new(root){animation:vem .42s cubic-bezier(.4,0,.2,1) both}
+::view-transition-group(menu),::view-transition-group(eco){animation-duration:.42s}
+@keyframes vem{from{opacity:0}}
 
 @media(max-width:1000px){.nav nav a{padding-inline:10px;font-size:14px}.nav .volta-t{display:none}}
 @media(max-width:860px){

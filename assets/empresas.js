@@ -66,8 +66,8 @@ class Vidro{
     this.tx=Array.from({length:6},()=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));return t});
     g.useProgram(this.P.p);['atras','atlas','tela','tela2'].forEach((k,i)=>g.uniform1i(this.P.u[k],i));g.useProgram(this.W.p);g.uniform1i(this.W.u.foto,4);g.uniform1i(this.W.u.mk,5);
     this.q=1;this.w=0}
-  prog(v,f){const g=this.g,p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));g.attachShader(p,x)}g.linkProgram(p);const u={};for(let i=0;i<g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i++){const n=g.getActiveUniform(p,i).name;u[n]=g.getUniformLocation(p,n)}return{p,u}}
-  async foto(i,src){const m=await createImageBitmap(await(await fetch(src)).blob(),{premultiplyAlpha:'premultiply'});const g=this.g,T=g.TEXTURE_2D;g.activeTexture(g.TEXTURE0+7);g.bindTexture(T,this.tx[i]);g.texImage2D(T,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,m);g.generateMipmap(T);g.texParameteri(T,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(T,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(T,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);const x=g.getExtension('EXT_texture_filter_anisotropic');if(x)g.texParameterf(T,x.TEXTURE_MAX_ANISOTROPY_EXT,4);m.close()}
+  prog(v,f){const g=this.g,p=Voluen.programa(g,v,f);const u={};for(let i=0;i<g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i++){const n=g.getActiveUniform(p,i).name;u[n]=g.getUniformLocation(p,n)}return{p,u}}
+  async foto(i,src){const m=await createImageBitmap(await(await fetch(src)).blob(),{premultiplyAlpha:'premultiply'});await(this.fila=(this.fila||Promise.resolve()).then(Voluen.vez));const g=this.g,T=g.TEXTURE_2D;g.activeTexture(g.TEXTURE0+7);g.bindTexture(T,this.tx[i]);g.texImage2D(T,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,m);g.generateMipmap(T);g.texParameteri(T,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(T,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(T,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);const x=g.getExtension('EXT_texture_filter_anisotropic');if(x)g.texParameterf(T,x.TEXTURE_MAX_ANISOTROPY_EXT,4);m.close()}
   mede(cw,ch){const g=this.g,c=this.cv,T=g.TEXTURE_2D,d=Math.min(devicePixelRatio||1,1.5)*this.q,w=Math.max(8,Math.round(cw*d)),h=Math.max(8,Math.round(ch*d));if(w===this.w&&h===this.h)return;
     this.w=c.width=w;this.h=c.height=h;const pw=this.pw=Math.max(4,Math.round(cw*PEQ)),ph=this.ph=Math.max(4,Math.round(ch*PEQ));if(this.lw===pw&&this.lh===ph)return;this.lw=pw;this.lh=ph;
     this.cp?.forEach(t=>g.deleteTexture(t));if(this.fb)g.deleteFramebuffer(this.fb);g.activeTexture(g.TEXTURE0+7);
@@ -90,7 +90,7 @@ class Vidro{
     g.bindFramebuffer(g.FRAMEBUFFER,null);this.passada(ord,o,this.w,this.h,false);this.cw=cw;this.ch=ch}
   tela(p){const z=this.K-p.z,J=this.J;return[((p.x*J[0]*this.K/z+J[2])+1)/2*this.cw,(1-(p.y*this.K/z+J[3]))/2*this.ch]}
 }
-Vidro.rot=rot;window.Vidro=Vidro;
+Vidro.rot=rot;Vidro.desenhos=[[VS,FS],[VS,FJ],[FV,FF],[SV,SF]];window.Vidro=Vidro;
 }
 {
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
@@ -238,6 +238,7 @@ const quadro=ag=>{const bruto=(ag-ant)/1000,dt=Math.min(.05,Math.max(0,bruto));a
   // se o aparelho não acompanha, a nitidez do fundo diminui para o movimento continuar liso
   if(bruto<.12){nq++;lento+=bruto;if(nq===24){ruim=lento/nq>.021?ruim+1:0;if(ruim>1&&V.g.q>.5){V.g.q=Math.max(.5,V.g.q*.8);ruim=0}nq=lento=0}}
   requestAnimationFrame(quadro)};
-(async()=>{try{V.g=new Vidro(cv);await Promise.all(['camadas.webp','agenda-semana.jpg','agenda-painel.jpg','recepcao.jpg','cadeiras.jpg','cadeiras-m.jpg'].map((f,i)=>V.g.foto(i,'/img/empresas/'+f)));await document.fonts?.ready;mede();muda2.observe(document.body);muda2.observe(pal);ant=performance.now();requestAnimationFrame(quadro)}
+(async()=>{try{await Voluen.vez();const g=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!g)throw Error('sem webgl2');
+  await Voluen.programas(g,Vidro.desenhos);V.g=new Vidro(cv);if(Voluen.chegou){tt=2.5;V.ab=1}await Promise.all(['camadas.webp','agenda-semana.jpg','agenda-painel.jpg','recepcao.jpg','cadeiras.jpg','cadeiras-m.jpg'].map((f,i)=>V.g.foto(i,'/img/empresas/'+f)));await document.fonts?.ready;await Voluen.vez();mede();muda2.observe(document.body);muda2.observe(pal);ant=performance.now();requestAnimationFrame(t=>{quadro(t);cv.classList.add('pr');Voluen.mostra()})}
 catch(x){console.error(x);R.classList.add('sem-gl');const oz=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){oz.disconnect();comeca()}},{threshold:.35});oz.observe($('#s3'))}})();
 }

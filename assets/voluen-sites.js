@@ -143,7 +143,7 @@ $('#bento').onclick=function(e){var b=e.target.closest('button');if(!b)return;va
 ficha.onclick=function(e){if(e.target.closest('#igual'))leva(P[sel][5],'parecido com a demonstração '+P[sel][1])};
 
 /* ---- anel de luz: um só, atrás da página toda; muda de lugar e forma com a rolagem ---- */
-var cv=$('#luz'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'}),U={},prog;
+var cv=$('#luz'),gl=null,U={},prog;
 var FS='precision highp float;uniform vec2 res;uniform vec2 c;uniform float R,I,t,arco,ecl,giro,esc,seda,chao,aur,rol;'
 +'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'
 +'float estrela(vec2 g,float lim1){vec2 c0=floor(g),q=fract(g)-.5;float r0=h(c0);vec2 o=(vec2(h(c0+7.1),h(c0+3.7))-.5)*.7;float br=step(lim1,r0)*(.35+.65*h(c0+1.3));return br*(.6+.4*sin(t*(.6+r0*2.)+r0*40.))*exp(-dot(q-o,q-o)*1500.);}'
@@ -192,10 +192,11 @@ var FS='precision highp float;uniform vec2 res;uniform vec2 c;uniform float R,I,
 +'float ek=esc/res.y;float st=estrela(vec2(s0.x,s0.y)*ek*15.+vec2(0.,rol*1.2),.88)+estrela(vec2(s0.x,s0.y)*ek*9.+vec2(3.7,rol*1.7),.93);'
 +'col+=vec3(.75,.88,1.)*st*(1.-smoothstep(.15,.7,col.b))*.9;'
 +'col=1.-exp(-col*1.25);col+=(h(f+t)-.5)/200.;gl_FragColor=vec4(col,1.);}';
-if(gl){var mk=function(ty,s){var o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};
- prog=gl.createProgram();gl.attachShader(prog,mk(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
- if(gl.getProgramParameter(prog,gl.LINK_STATUS)){gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-  ['res','c','R','I','t','arco','ecl','giro','esc','seda','chao','aur','rol'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)})}else gl=null}
+var VT='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+/* a luz acende depois que a página já apareceu inteira */
+Voluen.vez().then(function(){var g=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g){cv.classList.add('pr');return}
+ return Voluen.programas(g,[[VT,FS]]).then(function(){prog=Voluen.programa(g,VT,FS);gl=g;gl.viewport(0,0,cv.width,cv.height);gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  ['res','c','R','I','t','arco','ecl','giro','esc','seda','chao','aur','rol'].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});ini=performance.now()-(Voluen.chegou?3000:0);sujo=true;requestAnimationFrame(function(){cv.classList.add('pr');Voluen.mostra()})})}).catch(function(){gl=null});
 cv.addEventListener('webglcontextlost',function(){gl=null});
 
 /* pontos da viagem do anel: [rolagem, x, y, raio, intensidade, eclipse] em frações da tela */

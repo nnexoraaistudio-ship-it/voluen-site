@@ -22,7 +22,7 @@ a{color:inherit}:focus-visible{outline:2px solid var(--azul);outline-offset:3px;
 .js .on .p{opacity:1;transform:none}
 .js .r{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,.1s)}.js .r.on{opacity:1;transform:none}
 
-#cv{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0}
+#cv{opacity:0;transition:opacity .8s ease;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0}
 main>*{position:relative;z-index:1}main>#cv{position:fixed;z-index:0}
 .trilho{height:1445vh;height:1445svh}.anc{position:absolute;top:calc(var(--s)*100vh);top:calc(var(--s)*100svh);scroll-margin-top:0}
 html{scroll-padding-top:0}
@@ -83,6 +83,6 @@ body{font-size:16px}
 #s4,#s5,#s6{padding-top:92px}.sis-t>*{max-width:none}.sis-t h2{font-size:30px}#rec{margin-top:12px;padding-top:58px;gap:5px}#rec p{font-size:18px}.vira{margin:14px 0 8px}.vira button{padding:0 14px;font-size:14px}#s6 .lead{margin-top:12px;font-size:16px;line-height:1.5}#s6 .acoes{margin-top:16px}
 .fim-g{grid-template-columns:minmax(0,1fr);padding-block:120px 60px;gap:30px}#a4{height:930px;margin-top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
-.sem-gl #cv{display:none}.sem-gl .trilho{height:auto}.sem-gl .palco{position:static;height:auto;overflow:visible}.sem-gl .cn{position:relative;opacity:1!important;transform:none!important;visibility:visible!important;pointer-events:auto;min-height:88vh;padding-block:90px}.sem-gl #s1{background:url(/img/empresas/capa.jpg) 70% 50%/cover}.sem-gl #s2{background:linear-gradient(#0c2346b0,#0c2346b0),url(/img/empresas/cadeiras.jpg) 50% 100%/cover}.sem-gl #cads{align-self:end;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(1280px,100% - 40px);margin:auto}.sem-gl #cads li{position:static;width:auto;transform:none!important}.sem-gl #cads li>*{opacity:1!important}.sem-gl .mao{transform:none!important}.sem-gl .agd{background:#fff;border-radius:26px}.sem-gl #s5{background:url(/img/empresas/agenda-semana.jpg) 100% 50%/58% no-repeat}.sem-gl .fim{background:#0B4DA2}
+#cv.pr{opacity:1}.sem-gl #cv{display:none}.sem-gl .trilho{height:auto}.sem-gl .palco{position:static;height:auto;overflow:visible}.sem-gl .cn{position:relative;opacity:1!important;transform:none!important;visibility:visible!important;pointer-events:auto;min-height:88vh;padding-block:90px}.sem-gl #s1{background:url(/img/empresas/capa.jpg) 70% 50%/cover}.sem-gl #s2{background:linear-gradient(#0c2346b0,#0c2346b0),url(/img/empresas/cadeiras.jpg) 50% 100%/cover}.sem-gl #cads{align-self:end;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(1280px,100% - 40px);margin:auto}.sem-gl #cads li{position:static;width:auto;transform:none!important}.sem-gl #cads li>*{opacity:1!important}.sem-gl .mao{transform:none!important}.sem-gl .agd{background:#fff;border-radius:26px}.sem-gl #s5{background:url(/img/empresas/agenda-semana.jpg) 100% 50%/58% no-repeat}.sem-gl .fim{background:#0B4DA2}
 #rsp:empty{background:none}
 .sem-gl .cn{padding-top:140px}.sem-gl .mao{bottom:auto;top:120px}
