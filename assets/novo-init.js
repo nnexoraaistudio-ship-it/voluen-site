@@ -1,1 +1,0 @@
-(function(){var c=document.getElementById('hero3d');if(c&&window.VLGO)VLGO.init(c,{noite:2,t0:6,sc:.74,cx:.21,cy:-.01,my:.30});var f=document.getElementById('fim3d');if(f)VLGO.init(f,{noite:1,t0:14,sc:.9,cx:.34,cy:-.03,my:.3})})();

@@ -1,0 +1,11 @@
+{
+ "dispensas": [
+  {
+   "id": "DES-01",
+   "escopo": "assets/",
+   "justificativa": "O limite de 80 KB soma o JavaScript de todas as páginas. As páginas novas têm cenas 3D próprias e cada visita baixa só o código da página aberta (até 60 KB; em Sob Medida, mais a biblioteca 3D, 155 KB comprimida, carregada depois do texto). Autorizado em 25/12/2026 para esta publicação.",
+   "aprovador": "nexora",
+   "prazo": "2027-03-25"
+  }
+ ]
+}

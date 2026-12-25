@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-gl sem3d">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src https://servicodados.ibge.gov.br; object-src 'none'; base-uri 'none'; form-action https://wa.me; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://servicodados.ibge.gov.br; object-src 'none'; base-uri 'none'; form-action https://wa.me; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<noscript><style>.rv{opacity:1!important;transform:none!important;filter:none!important}html.intro .hero .rv{opacity:1!important}</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0B4DA2" />
+<meta name="theme-color" content="#020A1A" />
 <title>Voluen Sob Medida | Projetos de software do diagnóstico à entrega</title>
 <meta name="description" content="Voluen Sob Medida: quando a sua necessidade não cabe num sistema pronto, a Voluen desenvolve junto com você, do diagnóstico à entrega." />
 <link rel="canonical" href="https://voluen.com.br/solucoes/sob-medida/" />
@@ -27,56 +26,103 @@
 <meta name="twitter:image" content="https://voluen.com.br/og-voluen-v2.jpg" />
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/vlg.css?v=5ee34bc6" />
-<link rel="stylesheet" href="/assets/novo.css?v=95d9a8b7" />
-<link rel="stylesheet" href="/assets/novo-extra.css?v=e2700cfb" />
-<link rel="stylesheet" href="/assets/sites.css?v=58236fcb" />
-<link rel="stylesheet" href="/assets/fm.css?v=6dbedd73" />
-<link rel="stylesheet" href="/assets/v5.css?v=55a1a4a5" />
-<link rel="stylesheet" href="/assets/entrada.css?v=3970d368" />
-<script src="/assets/entrada.js?v=936013bd" data-area="sob-medida"></script>
-<script src="/assets/novo-boot-sem-intro.js?v=5f7c4f4e" data-area=""></script>
+<link rel="preload" href="/fontes/Outfit_Variavel.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="modulepreload" href="/assets/three-sm.js" />
+<link rel="stylesheet" href="/assets/casca.css?v=c2b76048" />
+<link rel="stylesheet" href="/assets/sob-medida.css?v=2e5a9a6a" />
 <script src="/assets/guard.js?v=26f22cc0"></script>
+<script src="/assets/casca.js?v=4a814833"></script>
 
 </head>
-<body class="rt" id="topo" data-int="equilibrado" data-intro="Sob Medida">
-<div id="intro" aria-hidden="true"><img class="il" src="/logo-branco.svg" alt="" width="360" height="94" /><div class="sy">Sob Medida<i></i></div></div>
-
-<a class="sr" href="/#conteudo">Ir para o conteúdo</a>
-<div class="gstrip" role="navigation" aria-label="Ecossistema Voluen"><nav class="gnav" aria-label="Ecossistema Voluen"><a href="/">Voluen</a><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/" aria-current="page">Voluen Sob Medida</a></nav></div>
-<header class="fnav lg" data-refract><a class="logo" href="/" aria-label="Voluen, início"><img class="br" src="/logo-branco.svg" alt="voluen" width="110" height="28"><img class="cor" src="/logo-cor.svg" alt="" width="110" height="28"></a>
-<div class="secs"><a href="/sobre/">Sobre</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança</a><a href="/contato/">Contato</a></div>
-<a class="btn pri cta" href="/contato/" style="margin-left:6px"><span>Fale conosco</span></a>
-<div class="mob"><button class="chip-fr" type="button" aria-expanded="false" aria-controls="sheet"><span class="nome">Voluen Sob Medida</span></button><button class="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i></button></div></header>
-<div class="veu" id="veu"></div>
-<div class="sheet lg" id="sheet" role="dialog" aria-label="Frentes da Voluen" aria-hidden="true"><h3>Ecossistema Voluen</h3><a href="/" data-f="Voluen">Voluen<small>Institucional</small></a><a href="/solucoes/cidades/" data-f="Voluen Cidades">Voluen Cidades<small>Cidades e governos</small></a><a href="/solucoes/empresas/" data-f="Voluen Empresas">Voluen Empresas<small>Sistemas SaaS</small></a><a href="/solucoes/sites/" data-f="Voluen Sites">Voluen Sites<small>Presença digital</small></a><a href="/solucoes/sob-medida/" data-f="Voluen Sob Medida" aria-current="page">Voluen Sob Medida<small>Projetos personalizados</small></a><hr><h3>Mais da Voluen</h3><a href="/sobre/">Sobre a Voluen</a><a href="/institucional/">Missão, visão e valores</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança e privacidade</a><a href="/contato/">Contato</a></div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<div id="nav"><nav class="eco" aria-label="Ecossistema Voluen"><div><a href="/">Voluen</a><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/" aria-current="page">Voluen Sob Medida</a></div></nav>
+<header class="nav">
+  <a class="marca" href="/" aria-label="Voluen, página inicial"><img src="/logo-branco.svg" alt="voluen" width="108" height="26"></a>
+  <nav id="menu-m" aria-label="Principal"><ul><li class="volta-t"><a href="/"><span aria-hidden="true">← </span>Página inicial</a></li><li><a href="#como">Como trabalhamos</a></li><li><a href="#desenho">Do desenho à tela</a></li><li><a href="#monte">Monte a sua</a></li></ul>
+    <div class="mais"><div><b>Frentes</b><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/" aria-current="page">Voluen Sob Medida</a></div><div><b>A Voluen</b><a href="/solucoes/">Soluções</a><a href="/sobre/">Sobre</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança</a><a href="/contato/">Contato</a></div></div></nav>
+  <a class="cta" href="/contato/?perfil=empresa#formulario">Fale conosco</a>
+  <button class="hamb" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-m"><i></i><i></i></button>
+</header></div>
 <main id="conteudo">
-<section id="topo-conteudo" class="sx-hero fm-h" data-tom="escuro"><video class="v5-bg" muted loop playsinline preload="none" poster="/media/home/hero-sobmedida.jpg" data-src="/media/home/hero-sobmedida.mp4" aria-hidden="true"></video><div class="v5-veu" aria-hidden="true"></div><div class="w sx-hg fm-1"><div class="sx-hc"><span class="tag rv">Voluen Sob Medida</span><h1 class="rv d1">Quando o sistema pronto não basta, <em>a gente desenvolve junto.</em></h1><p class="rv d2">Do diagnóstico à entrega, com você junto.</p><div class="acoes rv d3"><a class="btn pri" href="/contato/?perfil=empresa#formulario"><span>Apresentar minha necessidade</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="/como-pensamos/"><span>Como pensamos</span></a></div></div></div></section>
-<section id="como" class="v5-story" data-tom="escuro" aria-label="Como trabalhamos">
-<div class="v5-pin"><div class="w v5-sg">
-<div class="v5-st"><span class="tag">Como trabalhamos</span>
-<ol class="v5-steps">
-<li class="on"><b>Diagnóstico.</b><span>Entendemos o problema com quem convive com ele, antes de falar em tecnologia.</span></li>
-<li><b>Proposta.</b><span>Combinamos escopo, prazo e o que será entregue, em linguagem simples.</span></li>
-<li><b>Desenvolvimento.</b><span>Construímos em etapas curtas, mostrando o que está pronto para você validar.</span></li>
-<li><b>Entrega e suporte.</b><span>Implantamos, treinamos quem vai usar e acompanhamos de perto no início.</span></li>
-</ol>
-<div class="acoes"><a class="btn pri" href="/contato/?perfil=empresa#formulario"><span>Apresentar minha necessidade</span><span class="seta">→</span></a><a class="btn sec lg" href="/como-pensamos/" data-refract><span>Como pensamos</span></a></div></div>
-<div class="v5-tela" aria-hidden="true">
-<img class="on" src="/img/agenda/agenda-semana.jpg" alt="" width="1800" height="1125" loading="lazy">
-<img src="/img/alerta-vitrine-mapa.jpg" alt="" width="1915" height="1197" loading="lazy">
-<img src="/media/home/tile-sobmedida.jpg" alt="" width="960" height="540" loading="lazy">
-<img src="/media/home/hero-sobmedida.jpg" alt="" width="1920" height="1080" loading="lazy">
-<p>Imagens ilustrativas. A segunda é do Voluen Alerta, protótipo com dados de exemplo.</p></div>
-</div></div>
+<section class="historia" id="topo">
+  <div class="fixo" id="palco">
+    <div class="w pilha">
+      <header class="q" data-q="0">
+        <h1>Quando o sistema pronto não basta, a&nbsp;gente desenvolve&nbsp;junto.</h1>
+        <p class="lead">Do diagnóstico à entrega, com você junto.</p>
+        <div class="acoes"><a class="bt azul" href="/contato/?perfil=empresa#formulario">Apresentar minha necessidade</a><a class="bt linha" href="#monte">Montar a minha peça</a></div>
+      </header>
+      <div class="q" data-q="1" id="como"><h2>O pronto não encaixa.</h2><p class="lead">Cada operação tem um formato. Quando o sistema não serve nele, quem se adapta é a sua equipe.</p></div>
+      <div class="q" data-q="2"><h2>Diagnóstico</h2><p class="lead">Entendemos o problema com quem convive com ele, antes de falar em tecnologia.</p></div>
+      <div class="q" data-q="3"><h2>Proposta</h2><p class="lead">Combinamos escopo, prazo e o que será entregue, em linguagem simples.</p></div>
+      <div class="q" data-q="4"><h2>Desenvolvimento</h2><p class="lead">Construímos em etapas curtas, mostrando o que está pronto para você validar.</p></div>
+      <div class="q" data-q="5"><h2>Entrega e suporte</h2><p class="lead">Implantamos, treinamos quem vai usar e acompanhamos de perto no início.</p></div>
+      <nav class="trilho" id="trilho" aria-label="Etapas do trabalho"><button type="button" data-ir="2"><i></i>Diagnóstico</button><button type="button" data-ir="3"><i></i>Proposta</button><button type="button" data-ir="4"><i></i>Desenvolvimento</button><button type="button" data-ir="5"><i></i>Entrega</button></nav>
+    </div>
+    <div id="cotas" aria-hidden="true"><b data-c="0">Escopo</b><b data-c="1">Prazo</b><b data-c="2">O que será entregue</b><b data-c="3">Pronto para você validar</b></div>
+  </div>
 </section>
-<section class="sx-s sx-fim fm-fim" data-tom="escuro"><div class="w sx-fw"><i class="sx-o" aria-hidden="true"></i><h2 class="rv">Tem uma necessidade que não cabe num sistema pronto?</h2><p class="rv d1">Conte o problema. Respondemos pelo WhatsApp ou pelo e-mail.</p><div class="acoes rv d2"><a class="btn pri" href="/contato/?perfil=empresa#formulario"><span>Falar com a Voluen</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="mailto:contato@voluen.com.br"><span>contato@voluen.com.br</span></a></div><p class="v5-nota rv">Seguimos a abordagem descrita em <a href="/como-pensamos/">Como pensamos</a>, ainda em validação na prática. Só assumimos o que podemos entregar bem, e avaliamos juntos se faz sentido antes de qualquer proposta.</p><div class="fm-ou rv"><a href="/solucoes/empresas/"><b>Voluen Empresas →</b><span>Voluen Agenda, para clínicas.</span></a><a href="/solucoes/cidades/"><b>Voluen Cidades →</b><span>Voluen Alerta, para a gestão pública.</span></a></div></div></section>
-</main>
-<footer class="rod"><div class="w"><div><img src="/logo-branco.svg" alt="voluen" width="110" height="28"><p>Tecnologia e inteligência para resolver problemas reais.</p></div><div><h4>Documentos</h4><a href="/sobre/">Sobre a Voluen</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança e privacidade</a><a href="/privacidade/">Política de privacidade</a><a href="/contato/">Contato</a></div><p class="leg2">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p></div></footer>
 
-<script src="/assets/vlg.js?v=252dfa0a" defer></script><script src="/assets/novo.js?v=f18fc38e" defer></script><script src="/assets/v5.js?v=1efa2ec7" defer></script>
+<section class="claro-s" id="desenho">
+  <div class="gel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="w des">
+    <div class="des-t"><h2>Do desenho à tela real.</h2>
+      <p class="lead">Passe a luz sobre o aparelho. De um lado, a estrutura da tela. Do outro, a mesma tela pronta, no registro de ocorrências do Voluen Alerta.</p>
+      <p class="miudo">O Voluen Alerta é um projeto da própria Voluen: protótipo funcional em fase de validação, com dados de exemplo. O desenho foi traçado a partir da tela real.</p>
+      <a class="mais" href="https://imperatriz.voluen.com.br/">Abrir o protótipo</a></div>
+    <div class="comp" id="comp">
+      <div class="rot" aria-hidden="true"><span>Desenho</span><span>Tela real</span></div>
+      <div class="ap"><div class="tela"><img src="/img/sob-medida/app-registrar.webp" width="820" height="1775" alt="Tela de registro de um problema no Voluen Alerta">
+        <div class="planta"><svg class="traco" viewBox="0 0 390 844" aria-hidden="true"><g class="ct"><path d="M0 81H390M0 77v8M390 77v8M0 81l6-3M0 81l6 3M390 81l-6-3M390 81l-6 3"/><rect x="77" y="74" width="34" height="14" class="fd"/><text x="94" y="85" text-anchor="middle" font-size="11" class="n">390</text><path d="M0 219H16.300M16.300 207v28M0 219l4-2.500M0 219l4 2.500M16.300 219l-4-2.500M16.300 219l-4 2.500"/><text x="20.500" y="223" font-size="10" class="n">16</text><path d="M8 245.300V396.700M4.500 245.300h7M4.500 396.700h7"/><path class="guia" d="M16.300 64V785M373.700 64V785"/></g><rect x="16" y="14" width="36" height="36" rx="8.7"/><path d="M23.500 41l8-20 8 20M36.500 21.500a14 14 0 0 1 8 8"/><circle cx="30.800" cy="35.500" r="2.600"/><text x="62.7" y="32" font-size="15.6" textLength="96.7" lengthAdjust="spacingAndGlyphs" class="t">Voluen Alerta</text><rect x="62.7" y="40" width="65.3" height="8.7" rx="4.3" class="b"/><rect x="323.3" y="27.7" width="38.3" height="9.3" rx="4.7" class="b"/><path d="M0 64.300H390"/><rect x="16.7" y="108.7" width="140.3" height="8" rx="4" class="b"/><text x="17.3" y="158" font-size="30" textLength="295" lengthAdjust="spacingAndGlyphs" class="t g">Registrar um problema</text><rect x="16.7" y="181" width="354.3" height="10" rx="5" class="b"/><rect x="16.7" y="205" width="86" height="10" rx="5" class="b"/><rect x="16.3" y="245.3" width="357.3" height="151.3" rx="16"/><rect x="33.3" y="268.7" width="309.7" height="9.3" rx="4.7" class="b"/><rect x="33.3" y="291.7" width="319.7" height="9.3" rx="4.7" class="b"/><rect x="33.3" y="314.7" width="188" height="9.3" rx="4.7" class="b"/><rect x="33.3" y="342.3" width="156.3" height="37.3" rx="18.7"/><rect x="198.3" y="342.3" width="158.3" height="37.3" rx="18.7"/><path transform="translate(50 354) scale(.54)" d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/><path transform="translate(220 354) scale(.54)" d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/><rect x="73.7" y="356.7" width="99.7" height="9.3" rx="4.7" class="b"/><rect x="243.3" y="356.7" width="92.3" height="9.3" rx="4.7" class="b"/><rect x="16.7" y="429.3" width="356.7" height="414.7" rx="16"/><rect x="37" y="450" width="57" height="6" rx="3"/><rect x="102" y="450" width="57" height="6" rx="3"/><rect x="167" y="450" width="56" height="6" rx="3"/><rect x="231" y="450" width="57" height="6" rx="3"/><rect x="296" y="450" width="57" height="6" rx="3"/><rect x="37.3" y="468" width="106" height="8.7" rx="4.3" class="b"/><text x="37.3" y="529.3" font-size="20" textLength="174.7" lengthAdjust="spacingAndGlyphs" class="t g">Qual é o problema?</text><rect x="37.3" y="546" width="299.3" height="9.3" rx="4.7" class="b"/><rect x="37.3" y="566" width="106.7" height="9.3" rx="4.7" class="b"/><rect x="37.3" y="600.3" width="315.3" height="77.3" rx="16"/><circle cx="60" cy="633" r="6"/><text x="78" y="635.3" font-size="16" textLength="92.7" lengthAdjust="spacingAndGlyphs" class="t">Alagamento</text><rect x="78" y="647.3" width="228" height="9.3" rx="4.7" class="b"/><rect x="37.3" y="690.3" width="315.3" height="76.3" rx="16"/><rect x="214" y="720" width="139" height="40" rx="20"/><rect x="238.7" y="735.7" width="66" height="9.3" rx="4.7" class="b"/><path d="M316 740h10M321.500 735.500l4.500 4.500-4.500 4.500"/><path d="M0 785.300H390"/><circle cx="244" cy="796" r="22"/><path d="M237.500 796h13M244 789.500v13"/></svg></div><div class="frente" aria-hidden="true"></div></div>
+        <div class="corte" aria-hidden="true"><i></i></div></div>
+      <input id="corte" type="range" min="0" max="100" value="100" aria-label="Comparar o desenho com a tela real">
+    </div>
+    <p class="frase">Só assumimos o que podemos entregar bem, e avaliamos juntos se faz sentido antes de qualquer proposta.</p>
+  </div>
+</section>
+
+<section class="monte" id="monte">
+  <div class="w mg">
+    <div class="mt"><h2>Monte a sua peça.</h2>
+      <p class="lead">Escolha as partes que o seu dia a dia pede. São recursos que já construímos no Voluen Alerta.</p>
+      <div class="mods" id="mods"></div>
+      <label class="livre" for="livre">Falta alguma coisa? Escreva, e ela vira um bloco.</label>
+      <input id="livre" type="text" maxlength="90" autocomplete="off" placeholder="Ex.: controlar a entrega dos pedidos">
+      <div class="acoes"><a class="bt azul" id="zap" href="https://wa.me/559981816552">Enviar pelo WhatsApp</a><button class="bt linha" id="limpa" type="button" hidden>Recomeçar</button></div>
+      <p class="miudo" id="resumo" aria-live="polite">Nenhuma parte escolhida ainda.</p></div>
+    <div class="arena" id="arena"><p id="dica">Arraste um bloco para a base</p><div id="etqs" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="claro-s pronto" id="pronto">
+  <div class="gel" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="w"><h2>Nem tudo precisa ser sob medida.</h2>
+    <p class="lead">Se uma das nossas frentes já resolve, a gente diz.</p>
+    <ul id="formas">
+      <li><a href="/solucoes/empresas/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><span><b>Voluen Empresas</b><small>Voluen Agenda, para clínicas.</small></span><svg class="vao" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg></a></li>
+      <li><a href="/solucoes/cidades/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" rx="16"/></svg><span><b>Voluen Cidades</b><small>Voluen Alerta, para a gestão pública.</small></span><svg class="vao" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" rx="16"/></svg></a></li>
+      <li><a href="/solucoes/sites/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 11.500a14 14 0 0 1 14 0l23 13.300a14 14 0 0 1 7 12.100v26.200a14 14 0 0 1-7 12.100L57 88.500a14 14 0 0 1-14 0L20 75.200a14 14 0 0 1-7-12.100V36.900a14 14 0 0 1 7-12.100z"/></svg><span><b>Voluen Sites</b><small>Sites para pequenas e médias empresas.</small></span><svg class="vao" viewBox="0 0 100 100" aria-hidden="true"><path d="M43 11.500a14 14 0 0 1 14 0l23 13.300a14 14 0 0 1 7 12.100v26.200a14 14 0 0 1-7 12.100L57 88.500a14 14 0 0 1-14 0L20 75.200a14 14 0 0 1-7-12.100V36.900a14 14 0 0 1 7-12.100z"/></svg></a></li>
+      <li class="sm"><a href="#monte"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="odd"/></svg><span><b>Nenhuma delas?</b><small>Então a gente desenvolve junto.</small></span><svg class="vao" viewBox="0 0 100 100" aria-hidden="true"><path id="odd2"/></svg></a></li>
+    </ul></div>
+</section>
+
+<section class="fim" id="contato">
+  <div class="w"><h2>Tem uma necessidade que não cabe num sistema pronto?</h2>
+    <p class="lead">Conte o problema. Respondemos pelo WhatsApp ou pelo e-mail.</p>
+    <div class="acoes"><a class="bt azul" href="/contato/?perfil=empresa#formulario">Falar com a Voluen</a><a class="bt linha" href="mailto:contato@voluen.com.br">contato@voluen.com.br</a></div>
+    <p class="miudo">Seguimos a abordagem descrita em <a href="/como-pensamos/">Como pensamos</a>, ainda em validação na prática.</p></div>
+</section>
+</main>
+<footer><div class="rod">
+  <div><img src="/logo-branco.svg" alt="voluen" width="124" height="30"><p>Tecnologia e inteligência para resolver problemas reais.</p><div class="redes"><a href="https://www.instagram.com/voluen.ofc" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Voluen" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/voluen-solu%C3%A7oes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Voluen" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.78 2.66 4.78 6.12v5.83h-4v-5.17c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.26h-4V9.75z"/></svg></a><a href="https://www.youtube.com/channel/UCa5PRmnaFDjdW0UJkDZf11Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Voluen" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.84C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.46A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.84c1.6.46 7.8.46 7.8.46s6.2 0 7.8-.46a2.6 2.6 0 0 0 1.8-1.84A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></div></div>
+  <nav aria-label="Frentes"><b>Frentes</b><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></nav>
+  <nav aria-label="A Voluen"><b>A Voluen</b><a href="/">Página inicial</a><a href="/sobre/">Sobre a Voluen</a><a href="/institucional/">Missão, visão e valores</a><a href="/como-pensamos/">Como pensamos</a><a href="/solucoes/">Soluções e estágios</a></nav>
+  <nav aria-label="Contato e documentos"><b>Contato e documentos</b><a href="/contato/">Fale conosco</a><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="/seguranca/">Segurança e privacidade</a><a href="/privacidade/">Política de privacidade</a></nav>
+  <p class="miudo">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p>
+</div></footer>
+
+<script src="/assets/sob-medida.js?v=2eb96a07" defer></script>
 </body>
 </html>

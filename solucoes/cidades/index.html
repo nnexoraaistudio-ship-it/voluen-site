@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-gl sem3d">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src https://servicodados.ibge.gov.br; object-src 'none'; base-uri 'none'; form-action https://wa.me; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://servicodados.ibge.gov.br; object-src 'none'; base-uri 'none'; form-action https://wa.me; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<noscript><style>.rv{opacity:1!important;transform:none!important;filter:none!important}html.intro .hero .rv{opacity:1!important}</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0B4DA2" />
+<meta name="theme-color" content="#01040D" />
 <title>Voluen Cidades | Tecnologia para a gestão pública</title>
 <meta name="description" content="Voluen Cidades: tecnologia para a gestão pública entender e agir sobre problemas reais. Primeiro produto: Voluen Alerta, protótipo para alagamentos em Imperatriz." />
 <link rel="canonical" href="https://voluen.com.br/solucoes/cidades/" />
@@ -27,72 +26,109 @@
 <meta name="twitter:image" content="https://voluen.com.br/og-voluen-v2.jpg" />
 <link rel="icon" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="preload" href="/fontes/Outfit_700Bold.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/vlg.css?v=5ee34bc6" />
-<link rel="stylesheet" href="/assets/novo.css?v=95d9a8b7" />
-<link rel="stylesheet" href="/assets/novo-extra.css?v=e2700cfb" />
-<link rel="stylesheet" href="/assets/sites.css?v=58236fcb" />
-<link rel="stylesheet" href="/assets/fm.css?v=6dbedd73" />
-<link rel="stylesheet" href="/assets/v5.css?v=55a1a4a5" />
-<link rel="stylesheet" href="/assets/entrada.css?v=3970d368" />
-<script src="/assets/entrada.js?v=936013bd" data-area="cidades"></script>
-<script src="/assets/novo-boot-sem-intro.js?v=5f7c4f4e" data-area=""></script>
+<link rel="preload" href="/fontes/Outfit_Variavel.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/img/cidades/ruas.bin" as="fetch" crossorigin />
+<link rel="stylesheet" href="/assets/casca.css?v=c2b76048" />
+<link rel="stylesheet" href="/assets/cidades.css?v=97502d72" />
 <script src="/assets/guard.js?v=26f22cc0"></script>
+<script src="/assets/casca.js?v=4a814833"></script>
 
 </head>
-<body class="rt" id="topo" data-int="equilibrado" data-intro="Cidades">
-<div id="intro" aria-hidden="true"><img class="il" src="/logo-branco.svg" alt="" width="360" height="94" /><div class="sy">Cidades<i></i></div></div>
-
-<a class="sr" href="/#conteudo">Ir para o conteúdo</a>
-<div class="gstrip" role="navigation" aria-label="Ecossistema Voluen"><nav class="gnav" aria-label="Ecossistema Voluen"><a href="/">Voluen</a><a href="/solucoes/cidades/" aria-current="page">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></nav></div>
-<header class="fnav lg" data-refract><a class="logo" href="/" aria-label="Voluen, início"><img class="br" src="/logo-branco.svg" alt="voluen" width="110" height="28"><img class="cor" src="/logo-cor.svg" alt="" width="110" height="28"></a>
-<div class="secs"><a href="/sobre/">Sobre</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança</a><a href="/contato/">Contato</a></div>
-<a class="btn pri cta" href="/contato/" style="margin-left:6px"><span>Fale conosco</span></a>
-<div class="mob"><button class="chip-fr" type="button" aria-expanded="false" aria-controls="sheet"><span class="nome">Voluen Cidades</span></button><button class="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sheet"><i></i></button></div></header>
-<div class="veu" id="veu"></div>
-<div class="sheet lg" id="sheet" role="dialog" aria-label="Frentes da Voluen" aria-hidden="true"><h3>Ecossistema Voluen</h3><a href="/" data-f="Voluen">Voluen<small>Institucional</small></a><a href="/solucoes/cidades/" data-f="Voluen Cidades" aria-current="page">Voluen Cidades<small>Cidades e governos</small></a><a href="/solucoes/empresas/" data-f="Voluen Empresas">Voluen Empresas<small>Sistemas SaaS</small></a><a href="/solucoes/sites/" data-f="Voluen Sites">Voluen Sites<small>Presença digital</small></a><a href="/solucoes/sob-medida/" data-f="Voluen Sob Medida">Voluen Sob Medida<small>Projetos personalizados</small></a><hr><h3>Mais da Voluen</h3><a href="/sobre/">Sobre a Voluen</a><a href="/institucional/">Missão, visão e valores</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança e privacidade</a><a href="/contato/">Contato</a></div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+<body>
+<canvas id="mundo" aria-hidden="true"></canvas>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<div id="nav"><nav class="eco" aria-label="Ecossistema Voluen"><div><a href="/">Voluen</a><a href="/solucoes/cidades/" aria-current="page">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></div></nav>
+<header class="nav">
+  <a class="marca" href="/" aria-label="Voluen, página inicial"><img src="/logo-branco.svg" alt="voluen" width="108" height="26"></a>
+  <nav id="menu-m" aria-label="Principal"><ul><li class="volta-t"><a href="/"><span aria-hidden="true">← </span>Página inicial</a></li><li><a href="#problema">O problema</a></li><li><a href="#como">Como funciona</a></li><li><a href="#recursos">O que já faz</a></li><li><a href="#filme">Filme</a></li><li><a href="#estagio">Estágio atual</a></li></ul>
+    <div class="mais"><div><b>Frentes</b><a href="/solucoes/cidades/" aria-current="page">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></div><div><b>A Voluen</b><a href="/solucoes/">Soluções</a><a href="/sobre/">Sobre</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança</a><a href="/contato/">Contato</a></div></div></nav>
+  <a class="cta" href="/contato/?perfil=demonstracao#formulario">Fale conosco</a>
+  <button class="hamb" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-m"><i></i><i></i></button>
+</header></div>
 <main id="conteudo">
-<section id="topo-conteudo" class="sx-hero fm-h" data-tom="escuro"><video class="v5-bg" muted loop playsinline preload="none" poster="/media/home/hero-cidades.jpg" data-src="/media/home/hero-cidades.mp4" aria-hidden="true"></video><div class="v5-veu" aria-hidden="true"></div><div class="w sx-hg"><div class="sx-hc"><span class="fm-selo rv">Protótipo funcional em fase de validação</span><span class="tag rv">Voluen Cidades</span><h1 class="rv d1">Tecnologia para a gestão pública <em>entender e agir.</em></h1><p class="rv d2">O primeiro produto é o Voluen Alerta, para alagamentos e drenagem urbana: transforma avisos de moradores em informação confiável para quem decide.</p><div class="acoes rv d3"><a class="btn pri" href="https://imperatriz.voluen.com.br/"><span>Abrir o protótipo</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="/contato/?perfil=demonstracao#formulario"><span>Solicitar demonstração</span></a></div><div class="fm-pv rv d3"><span>Registro pelo celular</span><span>Mapa e relatórios para a gestão</span><span>Desenvolvido em Imperatriz (MA)</span></div></div><figure class="fm-mk rv d2"><img src="/img/alerta-vitrine-mapa.jpg" width="1915" height="1197" decoding="async" alt="Tela do Voluen Alerta com o mapa de calor das ocorrências e filtros por tipo de problema" /><div class="fm-fone"><img src="/img/alerta-vitrine-celular.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Tela inicial do Voluen Alerta no celular, com o convite para registrar um problema" /></div><figcaption class="fm-leg">Capturas ilustrativas do app, com dados de exemplo.</figcaption></figure></div></section>
-<section id="problema" class="v5-fala" data-tom="escuro"><div class="w"><span class="tag rv">O problema</span><h2 class="rv d1">Quem decide não vê o que os moradores veem.</h2><p class="rv d2">Os moradores percebem cada ponto, mas os relatos ficam em conversas, sem local, sem histórico. Sem visão de conjunto, é difícil saber onde o problema se repete.</p></div></section>
-<section id="como" class="v5-story" data-tom="escuro" aria-label="A solução proposta">
-<div class="v5-pin"><div class="w v5-sg">
-<div class="v5-st"><span class="tag">A solução proposta</span>
-<ol class="v5-steps">
-<li class="on"><b>Registro.</b><span>O morador marca o local no mapa, escolhe o tipo de problema, pode anexar foto e recebe um protocolo. Pode registrar de forma anônima.</span></li>
-<li><b>Conferência.</b><span>A equipe confere cada aviso antes de publicá-lo, para o mapa mostrar informação verificada.</span></li>
-<li><b>Análise.</b><span>Os avisos conferidos viram pontos e mapa de calor, com filtros por tipo e situação e indicadores por bairro.</span></li>
-<li><b>Acompanhamento.</b><span>Cada caso passa por situações (recebida, em análise, encaminhada, resolvida), e a gestão consulta relatórios mensais e semestrais.</span></li>
-</ol></div>
-<div class="v5-tela" aria-hidden="true">
-<img class="on" src="/img/alerta-vitrine-celular.jpg" alt="" width="780" height="1688" loading="lazy">
-<img src="/img/alerta-vitrine-mapa.jpg" alt="" width="1915" height="1197" loading="lazy">
-<img src="/img/alerta-mapa-calor.jpg" alt="" width="1920" height="1200" loading="lazy">
-<img src="/img/alerta-mapa.jpg" alt="" width="1920" height="1200" loading="lazy">
-<p>Capturas do protótipo, com dados de exemplo.</p></div>
-</div></div>
-</section>
-<section id="recursos" class="sx-s sx-l fm-s" data-tom="claro"><div class="w"><span class="tag rv">Funcionalidades do protótipo</span><h2 class="t rv d1">O que já funciona hoje.</h2><div class="fm-g2"><div class="fm-c rv"><h3>Para o morador</h3><ul><li>Registro pelo celular, com local, tipo de problema e foto opcional.</li><li>Protocolo para acompanhar o andamento.</li><li>Mapa público com os avisos já conferidos, em pontos e em mapa de calor.</li><li>Opção de registrar sem se identificar e de apagar a própria conta.</li><li>Avisos por e-mail sobre o andamento, para quem escolher receber.</li></ul></div><div class="fm-c rv"><h3>Para a equipe de gestão</h3><ul><li>Painel com fila de conferência, ocorrências e indicadores.</li><li>Mapa de ocorrências em aberto, ranking de bairros e divisão por tipo.</li><li>Controle de acesso por papéis, com dados de contato visíveis apenas a quem precisa.</li><li>Relatórios mensais e semestrais em PDF.</li></ul></div></div></div></section>
-<section id="filme" class="sx-s sx-d2 fm-s" data-tom="escuro"><div class="w"><span class="tag rv">Filme de apresentação</span><h2 class="t rv d1">Veja em 30 segundos.</h2><figure class="fm-fl rv">
- <video controls preload="none" playsinline poster="/media/alerta-filme-poster.jpg" width="1920" height="1080" aria-describedby="filme-txt">
-  <source src="/media/alerta-filme.webm" type="video/webm" /><source src="/media/alerta-filme.mp4" type="video/mp4" />
-  Seu navegador não reproduz vídeo. Leia a descrição abaixo.
- </video>
- <figcaption>Filme de apresentação (30 segundos, com narração em português e legendas na imagem). Usa o ambiente de demonstração do Voluen Alerta, com dados fictícios. O vídeo e o som só começam quando você aperta o play.</figcaption>
- <details ><summary>Descrição do filme em texto</summary><div id="filme-txt">
-  <p><b>0 a 8 s.</b> Uma cidade sob chuva, à noite. Em seguida, a paisagem vira uma rede digital de pontos e conexões. Texto na tela: “Sua cidade enfrenta desafios todos os dias. Mas e se a tecnologia pudesse ajudar a compreendê-los melhor?”</p>
-  <p><b>8 a 10 s.</b> Revelação do celular com a tela inicial do Voluen Alerta, protótipo em fase de validação.</p>
-  <p><b>10 a 16 s.</b> Registro de uma ocorrência no celular: pode ser anônimo, leva menos de 2 minutos e cada aviso ganha um protocolo.</p>
-  <p><b>16 a 20 s.</b> As ocorrências aparecem no mapa, com filtros por tipo e situação, e podem ser acompanhadas por protocolo, no celular e no computador.</p>
-  <p><b>20 a 30 s.</b> Encerramento com a identidade visual, o slogan “Tecnologia e inteligência para resolver problemas reais.”, o endereço imperatriz.voluen.com.br e o aviso “Protótipo em validação, dados demonstrativos”.</p>
- </div></details>
-</figure></div></section>
-<section id="beneficios" class="sx-s sx-l fm-s" data-tom="claro"><div class="w"><span class="tag rv">Benefícios esperados</span><h2 class="t rv d1">O que esperamos comprovar na validação.</h2><p class="lead rv d2">São hipóteses que o protótipo precisa testar com moradores e gestores. Ainda não são resultados.</p><div class="fm-g3"><div class="fm-c rv"><h3>Visão de conjunto</h3><p>Reunir os avisos em um mapa para mostrar onde os problemas se repetem.</p></div><div class="fm-c rv d1"><h3>Priorização com base em dados</h3><p>Apoiar a escolha de onde agir primeiro com indicadores, e não só com urgência percebida.</p></div><div class="fm-c rv d2"><h3>Transparência para o morador</h3><p>Dar a quem avisa um protocolo e a situação do caso, em vez de silêncio.</p></div></div><div class="fm-es rv"><span class="tag">Estágio atual</span><h2>Protótipo funcional, em validação.</h2><p>O Voluen Alerta funciona e pode ser testado, mas ainda não foi adotado por nenhuma instituição. Estamos validando se o problema é tão relevante quanto supomos, se o fluxo de registro é simples para os moradores e se as informações atendem a quem decide.</p><p>Não divulgamos contratos nem resultados, e este site só passará a fazê-lo quando existirem evidências reais. O potencial de aplicação inclui outras cidades, mas isso depende dessa validação.</p></div></div></section>
-<section class="sx-s sx-fim fm-fim" data-tom="escuro"><div class="w sx-fw"><i class="sx-o" aria-hidden="true"></i><h2 class="rv">Quer conhecer o protótipo ou apresentar uma necessidade?</h2><p class="rv d1">Abra o protótipo para testar, ou fale com a Voluen para uma demonstração.</p><div class="acoes rv d2"><a class="btn pri" href="https://imperatriz.voluen.com.br/"><span>Abrir o protótipo</span><span class="seta">→</span></a><a class="btn lg sx-gl" href="/contato/?perfil=demonstracao#formulario"><span>Solicitar demonstração</span></a><a class="btn lg sx-gl" href="https://www.instagram.com/voluen.ofc" target="_blank" rel="noopener noreferrer"><span>Instagram @voluen.ofc</span></a></div><div class="fm-ou rv"><a href="/solucoes/empresas/"><b>Voluen Empresas →</b><span>Voluen Agenda, para clínicas.</span></a><a href="/solucoes/sob-medida/"><b>Voluen Sob Medida →</b><span>Quando o sistema pronto não basta.</span></a></div></div></section>
-</main>
-<footer class="rod"><div class="w"><div><img src="/logo-branco.svg" alt="voluen" width="110" height="28"><p>Tecnologia e inteligência para resolver problemas reais.</p></div><div><h4>Documentos</h4><a href="/sobre/">Sobre a Voluen</a><a href="/como-pensamos/">Como pensamos</a><a href="/seguranca/">Segurança e privacidade</a><a href="/privacidade/">Política de privacidade</a><a href="/contato/">Contato</a></div><p class="leg2">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.</p></div></footer>
+<section class="hero" id="topo"><div class="fixo">
+  <div class="w hero-t" id="heroT">
+    <h1>Tecnologia para a gestão pública <em>entender e agir.</em></h1>
+    <p class="lead">O primeiro produto é o Voluen Alerta, para alagamentos e drenagem urbana: transforma avisos de moradores em informação confiável para quem decide.</p>
+    <div class="acoes"><a class="bt azul" href="https://imperatriz.voluen.com.br/">Abrir o protótipo</a><a class="bt linha" href="/contato/?perfil=demonstracao#formulario">Solicitar demonstração</a></div>
+    <p class="estado">Protótipo funcional em fase de validação</p>
+  </div>
+  <p class="gig" id="imp">Imperatriz,<br>rua por rua.</p>
+</div></section>
 
-<script src="/assets/vlg.js?v=252dfa0a" defer></script><script src="/assets/novo.js?v=f18fc38e" defer></script><script src="/assets/v5.js?v=1efa2ec7" defer></script>
+<section class="problema" id="problema"><h2 class="sr">Quem decide não vê o que os moradores veem.</h2><div class="fixo">
+  <div class="w pb" id="pbA"><p class="gig" aria-hidden="true">Quem decide<br>não vê</p><p class="lead">Os relatos ficam em conversas, sem local, sem histórico. Sem visão de conjunto, é difícil saber onde o problema se repete.</p></div>
+  <div class="vidro" id="vidro"><div id="vidroC"></div>
+    <div class="w pb" id="pbB"><p class="gig" aria-hidden="true">o que os<br>moradores veem.</p><p class="dica" id="dica">Limpe o vidro com o mouse ou o dedo.</p></div>
+    <p class="cred">Imagem ilustrativa, não é Imperatriz. Vídeo: Somogro Bangladesh, Pexels.</p></div>
+</div></section>
+
+<section class="como" id="como"><div class="fixo" id="palco">
+  <div class="w como-g">
+    <div class="como-t">
+      <h2>Do aviso à prioridade, com cada etapa visível.</h2>
+      <ol id="passos">
+        <li><h3>Registro</h3><p>O morador marca o local no mapa, escolhe o tipo de problema, pode anexar foto e recebe um protocolo. Pode registrar de forma anônima.</p></li>
+        <li><h3>Conferência</h3><p>A equipe confere cada aviso antes de publicá-lo, para o mapa mostrar informação verificada.</p></li>
+        <li><h3>Análise</h3><p>Os avisos conferidos viram pontos e mapa de calor, com filtros por tipo e situação e indicadores por bairro.</p></li>
+        <li><h3>Acompanhamento</h3><p>Cada caso passa por situações, e a gestão consulta relatórios mensais e semestrais.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="w trilha-w"><div class="trilha" id="trilha" role="group" aria-label="Ir para a etapa"><button type="button">Registro</button><button type="button">Conferência</button><button type="button">Análise</button><button type="button">Acompanhamento</button></div></div>
+  <div class="nomes" id="nomes" aria-hidden="true"><span>Rio Tocantins</span><span>Riacho Bacuri</span><span>Riacho Capivara</span></div>
+  <div class="mesa" id="mesa">
+    <p class="mesa-n" id="mesaN"><b id="conta">0</b><span>avisos no mapa</span></p>
+    <p class="mesa-t" id="mesaT" aria-live="polite"></p>
+    <div class="tipos" id="tipos" role="group" aria-label="Tipo de problema"><i class="luz" aria-hidden="true"></i></div>
+    <button class="bt linha" id="marcar" type="button">Marcar por mim</button>
+  </div>
+  <div class="ficha" id="ficha"><i class="fio" aria-hidden="true"></i><div class="fc"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fI" d=""/></svg><span id="fT"></span><b id="fP" role="status"></b><div class="fb" aria-hidden="true"><i></i><i></i><i></i><i></i></div><small id="fE"></small></div></div>
+  <p class="cred">Simulação. Ruas reais de Imperatriz; avisos de exemplo, que não indicam problemas reais. Mapa: © OpenStreetMap contributors, Overture Maps.</p>
+</div></section>
+
+<section class="gelo" id="recursos"><div class="w">
+  <div class="cab"><h2>O que já funciona hoje.</h2>
+    <div class="chave" role="tablist" aria-label="Quem usa"><button role="tab" id="tb0" aria-controls="ld0" aria-selected="true" type="button">Para o morador</button><button role="tab" id="tb1" aria-controls="ld1" aria-selected="false" tabindex="-1" type="button">Para a equipe de gestão</button><i aria-hidden="true"></i></div></div>
+  <div class="tanque" id="tanque">
+    <div class="lado mor" id="ld0" role="tabpanel" aria-labelledby="tb0">
+      <ul><li>Registro pelo celular, com local, tipo de problema e foto opcional.</li><li>Protocolo para acompanhar o andamento.</li><li>Mapa público com os avisos já conferidos, em pontos e em mapa de calor.</li><li>Opção de registrar sem se identificar e de apagar a própria conta.</li><li>Avisos por e-mail sobre o andamento, para quem escolher receber.</li></ul>
+      <div class="cel" id="cel"><img src="/img/cidades/alerta-celular.webp" width="620" height="1342" loading="lazy" alt="Tela inicial do Voluen Alerta no celular, com o convite para registrar um problema"></div>
+    </div>
+    <div class="cheia" id="cheia"><div class="onda" id="onda" aria-hidden="true"><svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 33.0L10 34.7L20 36.1L30 37.1L40 37.9L50 38.3L60 38.4L70 38.2L80 37.8L90 37.1L100 36.3L110 35.5L120 34.6L130 33.7L140 32.9L150 32.1L160 31.5L170 31.0L180 30.5L190 30.2L200 29.8L210 29.5L220 29.2L230 28.8L240 28.3L250 27.8L260 27.1L270 26.4L280 25.6L290 24.8L300 23.9L310 23.2L320 22.6L330 22.1L340 21.9L350 21.9L360 22.3L370 22.9L380 23.9L390 25.2L400 26.8L410 28.6L420 30.5L430 32.5L440 34.5L450 36.4L460 38.1L470 39.6L480 40.6L490 41.3L500 41.6L510 41.4L520 40.8L530 39.8L540 38.4L550 36.8L560 34.9L570 32.9L580 30.8L590 28.8L600 27.0L610 25.3L620 23.9L630 22.9L640 22.1L650 21.7L660 21.6L670 21.8L680 22.2L690 22.9L700 23.7L710 24.5L720 25.4L730 26.3L740 27.1L750 27.9L760 28.5L770 29.0L780 29.5L790 29.8L800 30.2L810 30.5L820 30.8L830 31.2L840 31.7L850 32.2L860 32.9L870 33.6L880 34.4L890 35.2L900 36.1L910 36.8L920 37.4L930 37.9L940 38.1L950 38.1L960 37.7L970 37.1L980 36.1L990 34.8L1000 33.2L1010 31.4L1020 29.5L1030 27.5L1040 25.5L1050 23.6L1060 21.9L1070 20.4L1080 19.4L1090 18.7L1100 18.4L1110 18.6L1120 19.2L1130 20.2L1140 21.6L1150 23.2L1160 25.1L1170 27.1L1180 29.2L1190 31.2L1200 33.0L1210 34.7L1220 36.1L1230 37.1L1240 37.9L1250 38.3L1260 38.4L1270 38.2L1280 37.8L1290 37.1L1300 36.3L1310 35.5L1320 34.6L1330 33.7L1340 32.9L1350 32.1L1360 31.5L1370 31.0L1380 30.5L1390 30.2L1400 29.8L1410 29.5L1420 29.2L1430 28.8L1440 28.3L1450 27.8L1460 27.1L1470 26.4L1480 25.6L1490 24.8L1500 23.9L1510 23.2L1520 22.6L1530 22.1L1540 21.9L1550 21.9L1560 22.3L1570 22.9L1580 23.9L1590 25.2L1600 26.8L1610 28.6L1620 30.5L1630 32.5L1640 34.5L1650 36.4L1660 38.1L1670 39.6L1680 40.6L1690 41.3L1700 41.6L1710 41.4L1720 40.8L1730 39.8L1740 38.4L1750 36.8L1760 34.9L1770 32.9L1780 30.8L1790 28.8L1800 27.0L1810 25.3L1820 23.9L1830 22.9L1840 22.1L1850 21.7L1860 21.6L1870 21.8L1880 22.2L1890 22.9L1900 23.7L1910 24.5L1920 25.4L1930 26.3L1940 27.1L1950 27.9L1960 28.5L1970 29.0L1980 29.5L1990 29.8L2000 30.2L2010 30.5L2020 30.8L2030 31.2L2040 31.7L2050 32.2L2060 32.9L2070 33.6L2080 34.4L2090 35.2L2100 36.1L2110 36.8L2120 37.4L2130 37.9L2140 38.1L2150 38.1L2160 37.7L2170 37.1L2180 36.1L2190 34.8L2200 33.2L2210 31.4L2220 29.5L2230 27.5L2240 25.5L2250 23.6L2260 21.9L2270 20.4L2280 19.4L2290 18.7L2300 18.4L2310 18.6L2320 19.2L2330 20.2L2340 21.6L2350 23.2L2360 25.1L2370 27.1L2380 29.2L2390 31.2L2400 33.0V60H0Z"/></svg><svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 33.4L10 34.7L20 35.9L30 36.8L40 37.6L50 38.1L60 38.4L70 38.6L80 38.5L90 38.3L100 38.0L110 37.6L120 37.1L130 36.6L140 36.1L150 35.6L160 35.2L170 34.8L180 34.5L190 34.3L200 34.2L210 34.1L220 34.2L230 34.2L240 34.3L250 34.3L260 34.3L270 34.3L280 34.1L290 33.8L300 33.4L310 32.8L320 32.1L330 31.3L340 30.2L350 29.1L360 27.8L370 26.5L380 25.1L390 23.7L400 22.4L410 21.1L420 20.0L430 19.0L440 18.2L450 17.6L460 17.3L470 17.2L480 17.4L490 17.9L500 18.6L510 19.6L520 20.8L530 22.2L540 23.7L550 25.3L560 27.0L570 28.7L580 30.4L590 31.9L600 33.4L610 34.7L620 35.9L630 36.8L640 37.6L650 38.1L660 38.4L670 38.6L680 38.5L690 38.3L700 38.0L710 37.6L720 37.1L730 36.6L740 36.1L750 35.6L760 35.2L770 34.8L780 34.5L790 34.3L800 34.2L810 34.1L820 34.2L830 34.2L840 34.3L850 34.3L860 34.3L870 34.3L880 34.1L890 33.8L900 33.4L910 32.8L920 32.1L930 31.3L940 30.2L950 29.1L960 27.8L970 26.5L980 25.1L990 23.7L1000 22.4L1010 21.1L1020 20.0L1030 19.0L1040 18.2L1050 17.6L1060 17.3L1070 17.2L1080 17.4L1090 17.9L1100 18.6L1110 19.6L1120 20.8L1130 22.2L1140 23.7L1150 25.3L1160 27.0L1170 28.7L1180 30.4L1190 31.9L1200 33.4L1210 34.7L1220 35.9L1230 36.8L1240 37.6L1250 38.1L1260 38.4L1270 38.6L1280 38.5L1290 38.3L1300 38.0L1310 37.6L1320 37.1L1330 36.6L1340 36.1L1350 35.6L1360 35.2L1370 34.8L1380 34.5L1390 34.3L1400 34.2L1410 34.1L1420 34.2L1430 34.2L1440 34.3L1450 34.3L1460 34.3L1470 34.3L1480 34.1L1490 33.8L1500 33.4L1510 32.8L1520 32.1L1530 31.3L1540 30.2L1550 29.1L1560 27.8L1570 26.5L1580 25.1L1590 23.7L1600 22.4L1610 21.1L1620 20.0L1630 19.0L1640 18.2L1650 17.6L1660 17.3L1670 17.2L1680 17.4L1690 17.9L1700 18.6L1710 19.6L1720 20.8L1730 22.2L1740 23.7L1750 25.3L1760 27.0L1770 28.7L1780 30.4L1790 31.9L1800 33.4L1810 34.7L1820 35.9L1830 36.8L1840 37.6L1850 38.1L1860 38.4L1870 38.6L1880 38.5L1890 38.3L1900 38.0L1910 37.6L1920 37.1L1930 36.6L1940 36.1L1950 35.6L1960 35.2L1970 34.8L1980 34.5L1990 34.3L2000 34.2L2010 34.1L2020 34.2L2030 34.2L2040 34.3L2050 34.3L2060 34.3L2070 34.3L2080 34.1L2090 33.8L2100 33.4L2110 32.8L2120 32.1L2130 31.3L2140 30.2L2150 29.1L2160 27.8L2170 26.5L2180 25.1L2190 23.7L2200 22.4L2210 21.1L2220 20.0L2230 19.0L2240 18.2L2250 17.6L2260 17.3L2270 17.2L2280 17.4L2290 17.9L2300 18.6L2310 19.6L2320 20.8L2330 22.2L2340 23.7L2350 25.3L2360 27.0L2370 28.7L2380 30.4L2390 31.9L2400 33.4V60H0Z"/><path class="ln" d="M0 33.4L10 34.7L20 35.9L30 36.8L40 37.6L50 38.1L60 38.4L70 38.6L80 38.5L90 38.3L100 38.0L110 37.6L120 37.1L130 36.6L140 36.1L150 35.6L160 35.2L170 34.8L180 34.5L190 34.3L200 34.2L210 34.1L220 34.2L230 34.2L240 34.3L250 34.3L260 34.3L270 34.3L280 34.1L290 33.8L300 33.4L310 32.8L320 32.1L330 31.3L340 30.2L350 29.1L360 27.8L370 26.5L380 25.1L390 23.7L400 22.4L410 21.1L420 20.0L430 19.0L440 18.2L450 17.6L460 17.3L470 17.2L480 17.4L490 17.9L500 18.6L510 19.6L520 20.8L530 22.2L540 23.7L550 25.3L560 27.0L570 28.7L580 30.4L590 31.9L600 33.4L610 34.7L620 35.9L630 36.8L640 37.6L650 38.1L660 38.4L670 38.6L680 38.5L690 38.3L700 38.0L710 37.6L720 37.1L730 36.6L740 36.1L750 35.6L760 35.2L770 34.8L780 34.5L790 34.3L800 34.2L810 34.1L820 34.2L830 34.2L840 34.3L850 34.3L860 34.3L870 34.3L880 34.1L890 33.8L900 33.4L910 32.8L920 32.1L930 31.3L940 30.2L950 29.1L960 27.8L970 26.5L980 25.1L990 23.7L1000 22.4L1010 21.1L1020 20.0L1030 19.0L1040 18.2L1050 17.6L1060 17.3L1070 17.2L1080 17.4L1090 17.9L1100 18.6L1110 19.6L1120 20.8L1130 22.2L1140 23.7L1150 25.3L1160 27.0L1170 28.7L1180 30.4L1190 31.9L1200 33.4L1210 34.7L1220 35.9L1230 36.8L1240 37.6L1250 38.1L1260 38.4L1270 38.6L1280 38.5L1290 38.3L1300 38.0L1310 37.6L1320 37.1L1330 36.6L1340 36.1L1350 35.6L1360 35.2L1370 34.8L1380 34.5L1390 34.3L1400 34.2L1410 34.1L1420 34.2L1430 34.2L1440 34.3L1450 34.3L1460 34.3L1470 34.3L1480 34.1L1490 33.8L1500 33.4L1510 32.8L1520 32.1L1530 31.3L1540 30.2L1550 29.1L1560 27.8L1570 26.5L1580 25.1L1590 23.7L1600 22.4L1610 21.1L1620 20.0L1630 19.0L1640 18.2L1650 17.6L1660 17.3L1670 17.2L1680 17.4L1690 17.9L1700 18.6L1710 19.6L1720 20.8L1730 22.2L1740 23.7L1750 25.3L1760 27.0L1770 28.7L1780 30.4L1790 31.9L1800 33.4L1810 34.7L1820 35.9L1830 36.8L1840 37.6L1850 38.1L1860 38.4L1870 38.6L1880 38.5L1890 38.3L1900 38.0L1910 37.6L1920 37.1L1930 36.6L1940 36.1L1950 35.6L1960 35.2L1970 34.8L1980 34.5L1990 34.3L2000 34.2L2010 34.1L2020 34.2L2030 34.2L2040 34.3L2050 34.3L2060 34.3L2070 34.3L2080 34.1L2090 33.8L2100 33.4L2110 32.8L2120 32.1L2130 31.3L2140 30.2L2150 29.1L2160 27.8L2170 26.5L2180 25.1L2190 23.7L2200 22.4L2210 21.1L2220 20.0L2230 19.0L2240 18.2L2250 17.6L2260 17.3L2270 17.2L2280 17.4L2290 17.9L2300 18.6L2310 19.6L2320 20.8L2330 22.2L2340 23.7L2350 25.3L2360 27.0L2370 28.7L2380 30.4L2390 31.9L2400 33.4"/></svg></div><div class="corpo">
+    <div class="lado ges" id="ld1" role="tabpanel" aria-labelledby="tb1" inert>
+      <ul><li>Painel com fila de conferência, ocorrências e indicadores.</li><li>Mapa de ocorrências em aberto, ranking de bairros e divisão por tipo.</li><li>Controle de acesso por papéis, com dados de contato visíveis apenas a quem precisa.</li><li>Relatórios mensais e semestrais em PDF.</li></ul>
+      <div class="jans"><img src="/img/cidades/alerta-calor.webp" width="1300" height="756" loading="lazy" alt="Mapa de calor das ocorrências no protótipo"><img src="/img/cidades/alerta-mapa.webp" width="1300" height="756" loading="lazy" alt="Mapa de ocorrências em pontos no protótipo"></div>
+    </div>
+    </div></div>
+  </div>
+  <p class="nota">Capturas do protótipo, com dados de exemplo.</p>
+</div></section>
+
+<section class="filme" id="filme"><div class="trilho"><div class="fixo">
+  <h2 id="filH">Veja em 30 segundos.</h2>
+  <div class="tela" id="tela"><video id="fv" preload="none" playsinline poster="/img/cidades/filme.jpg" width="1920" height="1080" aria-describedby="filD"><source src="/media/alerta-filme.webm" type="video/webm"><source src="/media/alerta-filme.mp4" type="video/mp4"></video><button id="play" type="button" aria-label="Assistir ao filme do Voluen Alerta, com som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg></button></div>
+</div></div>
+<div class="w filme-d" id="filD"><p>Filme de apresentação com narração em português e legendas na imagem. Usa o ambiente de demonstração do Voluen Alerta, com dados fictícios.</p>
+<details><summary>Descrição do filme em texto</summary><p>0 a 8 s: uma cidade sob chuva, à noite, vira uma rede digital de pontos e conexões. 8 a 10 s: o celular com a tela inicial do Voluen Alerta. 10 a 16 s: registro de uma ocorrência, que pode ser anônimo e gera um protocolo. 16 a 20 s: as ocorrências no mapa, com filtros por tipo e situação. 20 a 30 s: encerramento com a marca, o endereço imperatriz.voluen.com.br e o aviso “Protótipo em validação, dados demonstrativos”.</p></details></div></section>
+
+<section class="hip" id="hip"><div class="fixo">
+  <div class="w lago-c"><h2>O que esperamos comprovar na validação.</h2><p class="lead">São hipóteses que o protótipo precisa testar com moradores e gestores. Ainda não são resultados.</p></div>
+  <ul id="niveis"><li><div class="w"><h3 class="gig">Visão de conjunto</h3><p>Reunir os avisos em um mapa para mostrar onde os problemas se repetem.</p></div></li><li><div class="w"><h3 class="gig">Priorização com base em dados</h3><p>Apoiar a escolha de onde agir primeiro com indicadores, e não só com urgência percebida.</p></div></li><li><div class="w"><h3 class="gig">Transparência para o morador</h3><p>Dar a quem avisa um protocolo e a situação do caso, em vez de silêncio.</p></div></li></ul>
+  <div class="w hb" id="hb" aria-hidden="true"><i><i></i></i><i><i></i></i><i><i></i></i></div>
+</div></section>
+<section class="est-s" id="estagio"><div class="w est"><h2>Protótipo funcional, em validação.</h2><div><p>O Voluen Alerta funciona e pode ser testado, mas ainda não foi adotado por nenhuma instituição. Estamos validando se o problema é tão relevante quanto supomos, se o fluxo de registro é simples para os moradores e se as informações atendem a quem decide.</p><p>Não divulgamos contratos nem resultados, e este site só passará a fazê-lo quando existirem evidências reais. O potencial de aplicação inclui outras cidades, mas isso depende dessa validação.</p></div></div></section>
+
+<section class="fim" id="fim"><div class="fixo"><div class="fim-t"><h2>Quer conhecer o protótipo ou apresentar uma necessidade?</h2><p>Abra o protótipo para testar, ou fale com a Voluen para uma demonstração.</p><div class="acoes"><a class="bt azul" href="https://imperatriz.voluen.com.br/">Abrir o protótipo</a><a class="bt linha" href="/contato/?perfil=demonstracao#formulario">Solicitar demonstração</a></div></div></div></section>
+</main>
+<footer><div class="rod">
+  <div><img src="/logo-branco.svg" alt="voluen" width="124" height="30"><p>Tecnologia e inteligência para resolver problemas reais.</p><div class="redes"><a href="https://www.instagram.com/voluen.ofc" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Voluen" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/voluen-solu%C3%A7oes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Voluen" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.78 2.66 4.78 6.12v5.83h-4v-5.17c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.26h-4V9.75z"/></svg></a><a href="https://www.youtube.com/channel/UCa5PRmnaFDjdW0UJkDZf11Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Voluen" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.84C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.46A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.84c1.6.46 7.8.46 7.8.46s6.2 0 7.8-.46a2.6 2.6 0 0 0 1.8-1.84A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></div></div>
+  <nav aria-label="Frentes"><b>Frentes</b><a href="/solucoes/cidades/">Voluen Cidades</a><a href="/solucoes/empresas/">Voluen Empresas</a><a href="/solucoes/sites/">Voluen Sites</a><a href="/solucoes/sob-medida/">Voluen Sob Medida</a></nav>
+  <nav aria-label="A Voluen"><b>A Voluen</b><a href="/">Página inicial</a><a href="/sobre/">Sobre a Voluen</a><a href="/institucional/">Missão, visão e valores</a><a href="/como-pensamos/">Como pensamos</a><a href="/solucoes/">Soluções e estágios</a></nav>
+  <nav aria-label="Contato e documentos"><b>Contato e documentos</b><a href="/contato/">Fale conosco</a><a href="mailto:contato@voluen.com.br">contato@voluen.com.br</a><a href="/seguranca/">Segurança e privacidade</a><a href="/privacidade/">Política de privacidade</a></nav>
+  <p class="miudo">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios. Vídeo da rua: Somogro Bangladesh, Pexels. Mapa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation.</p>
+</div></footer>
+
+<script src="/assets/cidades.js?v=32ad6783" defer></script>
 </body>
 </html>
