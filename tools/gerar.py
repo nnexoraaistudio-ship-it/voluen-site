@@ -68,7 +68,7 @@ def rodape(meta):
   <nav aria-label="Frentes"><b>Frentes</b>{lig(FRENTES[1:])}</nav>
   <nav aria-label="A Voluen"><b>A Voluen</b>{lig([("Página inicial", "/"), ("Sobre a Voluen", "/sobre/"), ("Missão, visão e valores", "/institucional/"), ("Como pensamos", "/como-pensamos/"), ("Soluções e estágios", "/solucoes/")])}</nav>
   <nav aria-label="Contato e documentos"><b>Contato e documentos</b>{lig([("Fale conosco", "/contato/"), ("contato@voluen.com.br", "mailto:contato@voluen.com.br"), ("Segurança e privacidade", "/seguranca/"), ("Política de privacidade", "/privacidade/")])}</nav>
-  <p class="miudo">Voluen · Imperatriz, Maranhão. Empresa ainda em formalização. Texto institucional provisório, em revisão pelos sócios.{" " + cred if cred else ""}</p>
+  <p class="miudo">Voluen · Imperatriz, Maranhão.{" " + cred if cred else ""}</p>
 </div></footer>'''
 
 def ld_org():
