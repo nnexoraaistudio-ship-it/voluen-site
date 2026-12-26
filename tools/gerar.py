@@ -28,8 +28,8 @@ ICONES = {
  "YouTube": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.84C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.46A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.84c1.6.46 7.8.46 7.8.46s6.2 0 7.8-.46a2.6 2.6 0 0 0 1.8-1.84A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
 }
 
-FRENTES = [("Voluen", "/"), ("Voluen Cidades", "/solucoes/cidades/"), ("Voluen Empresas", "/solucoes/empresas/"),
-           ("Voluen Sites", "/solucoes/sites/"), ("Voluen Sob Medida", "/solucoes/sob-medida/")]
+FRENTES = [("Início", "/"), ("Gestão Pública", "/solucoes/cidades/"), ("Sistemas", "/solucoes/empresas/"),
+           ("Sites", "/solucoes/sites/"), ("Projetos Especiais", "/solucoes/sob-medida/")]
 EMPRESA = [("Soluções", "/solucoes/"), ("Sobre", "/sobre/"), ("Como pensamos", "/como-pensamos/"), ("Segurança", "/seguranca/")]
 VOLTA = '<li class="volta-t"><a href="/"><span aria-hidden="true">← </span>Página inicial</a></li>'
 
