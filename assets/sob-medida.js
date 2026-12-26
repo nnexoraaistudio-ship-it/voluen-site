@@ -1,4 +1,4 @@
-// Voluen Sob Medida: "a peça que falta".
+// Projetos Especiais: "a peça que falta".
 // Uma tela 3D fixa ao fundo mostra três cenas (história, montagem, final); o texto é HTML por cima.
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -93,7 +93,7 @@ function por(id, v) {
 function atualiza() {
   MODS.forEach(m => $('#m-' + m.id).setAttribute('aria-pressed', ordem.includes(m.id)));
   const livre = campo.value.trim(), nomes = ordem.filter(i => i !== 'livre').map(i => MODS.find(m => m.id === i).nome);
-  let t = 'Olá! Montei uma necessidade na página Voluen Sob Medida.';
+  let t = 'Olá! Montei uma necessidade na página Projetos Especiais.';
   if (nomes.length) t += '\nPreciso de: ' + nomes.join(', ') + '.';
   if (livre) t += '\nTambém preciso de: ' + livre;
   if (!ordem.length) t = 'Olá! Tenho uma necessidade que não cabe num sistema pronto.';
