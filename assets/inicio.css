@@ -202,3 +202,5 @@ em{font-style:normal;color:#5CC8F2}
 /* iPhone: com a barra do navegador recolhida a tela é maior que 100svh e aparecia uma faixa da seção seguinte sob a abertura; a abertura passa a ocupar a altura grande e o texto continua na mesma posição */
 @supports (height:100lvh){.hero{height:100lvh}@media(max-width:860px){.hero-t{bottom:calc(126px + 100lvh - 100svh)}}}
 @supports (height:100lvh){.palco .fixo{--dh:calc(100svh - 100lvh);overflow-x:clip;overflow-y:visible;clip-path:inset(0 0 var(--dh) 0)}#rua{bottom:var(--dh);height:calc(100% - var(--dh))}#sombra{bottom:var(--dh)}}
+/* a abertura nasce com o quadro final da cena (já no HTML) e a animação assume depois, sem esperar */
+.pg[data-pg=inicio] .hero>.quadro{display:block}
