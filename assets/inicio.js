@@ -11,7 +11,7 @@ var fase=function(v,a,b){var t=lim((v-a)/(b-a),0,1);return t*t*(3-2*t)};
 
 /* ---- títulos e entradas ---- */
 $$('[data-luz]').forEach(function(h){h.innerHTML=h.textContent.trim().split(/\s+/).map(function(p){return '<span class="l">'+p+'</span>'}).join(' ')});
-$$('[data-split]').forEach(function(h){var n=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(function(p){return '<span class="p" style="--i:'+(n++)+'">'+p+'</span>'}).join(' ')});
+$$('[data-split]').forEach(function(h){if(h.hasAttribute('data-pre'))return;var n=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(function(p){return '<span class="p" style="--i:'+(n++)+'">'+p+'</span>'}).join(' ')});
 var atual=$('.pg').dataset.pg,noIni=atual==='inicio';
 var olho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');olho.unobserve(e.target)}})},{threshold:.18});
 
@@ -236,6 +236,11 @@ function desenhaFio(){if(!fio)return;var b=fio.getBoundingClientRect();if(!b.wid
  var d='M'+pts[0][0]+' '+pts[0][1];for(var i=1;i<pts.length;i++){var a=pts[i-1],c=pts[i],m=c[0]-130;d+=' H'+m+' C'+(m+70)+' '+a[1]+' '+(m+50)+' '+c[1]+' '+c[0]+' '+c[1]}
  d+=' H'+(b.width+innerWidth*.2);f0.setAttribute('d',d);f1.setAttribute('d',d);compr=f1.getTotalLength();f1.style.strokeDasharray=compr}
 var PR=[.231,.077,.363,.183],nasc=[0,0,0,0],av=new Float32Array(4),ao=new Float32Array(4),lx=innerWidth*.62,ly=innerHeight*.45,lr=0,qual=1,lento=0,ant=0,pedido=0;
+/* a cena de luz só liga quando a página está parada e carregada ou quando a pessoa mexe nela; até lá o quadro estático (poster) da própria cena ocupa o lugar, igual ao primeiro instante da animação */
+var acordado=false,EV=['scroll','wheel','touchstart','pointerdown','pointermove','keydown'];
+function acorda(){if(acordado)return;acordado=true;EV.forEach(function(n){removeEventListener(n,acorda)});cenaPrincipal().then(demaisCenas);pede()}
+EV.forEach(function(n){addEventListener(n,acorda,{passive:true})});
+addEventListener('load',function(){setTimeout(acorda,3000)});
 function pede(){if(!pedido){pedido=1;requestAnimationFrame(quadro)}}
 function ver(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width&&r.bottom>-40&&r.top<innerHeight+40?r:null}
 function quadro(t){
@@ -275,7 +280,7 @@ function quadro(t){
   var a0=ini?metodo.getBoundingClientRect().top:0,sc=ini?lim((vh-a0)/(document.documentElement.scrollHeight-(a0+y)),0,1):lim(y/9000,0,1),fr0=ini?fim.getBoundingClientRect():null;
   pintaCeu(suave('sc',sc,dt,200),1,ini?suave('on',fase(vh-fr0.top,vh*.15,vh*.95)*(1-fase(vh-fr0.bottom,vh*.10,vh*.42)),dt,260):0)}
  internas(t,vh,dt);
- if(!calmo&&!document.hidden)pede()}
+ if(!calmo&&!document.hidden&&acordado)pede()}
 
 /* ---- cenas das páginas internas ---- */
 /* segurança: teclado, escudo e seis placas em camadas, cada uma com vida própria */
@@ -386,7 +391,7 @@ function demaisCenas(){return vez().then(function(){var g=gl_(of,1);if(!g)return
   var de={inicio:[FS,FC],sobre:[FA,FC],'como-pensamos':[FO,FC],seguranca:[FE,FC]}[atual]||[FC];
   return Voluen.programas(g,de.map(function(f){return [VT,f]})).then(function(){var u={};de.forEach(function(f){try{u[f]=programa(g,f)}catch(e){falha(e)}});
    if(noIni&&!u[FS])return;u2=u[FS];u3=u[FC]||null;u5=u[FE]||null;u6=u[FO]||null;u7=u[FA]||null;g2=g;pede()})}).catch(falha)}
-cenaPrincipal().then(demaisCenas);
+if(calmo)acorda();
 addEventListener('scroll',function(){if(calmo)pede()},{passive:true});
 addEventListener('resize',function(){desenhaFio();pede()});
 document.addEventListener('visibilitychange',pede);

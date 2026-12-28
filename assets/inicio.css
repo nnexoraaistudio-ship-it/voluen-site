@@ -21,6 +21,9 @@ canvas{display:block}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .js .p{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(12px);transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--i)*65ms)}
 .js .on .p{opacity:1;transform:none;filter:none}
+/* título da abertura já vem dividido no HTML: anima sem esperar o JavaScript, e a palavra mais larga aparece cedo */
+@keyframes pEntra{from{opacity:0;transform:translateY(.55em);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+.js [data-pre] .p{transition:none;animation:pEntra .9s var(--ease) calc(var(--i)*65ms) both}
 .js .r{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,.1s)}
 .js .r.on{opacity:1;transform:none}
 .vd{--tinta:#0a2a5c4d;isolation:isolate}

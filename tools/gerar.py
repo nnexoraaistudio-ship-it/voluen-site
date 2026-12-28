@@ -98,6 +98,7 @@ def pagina(meta, corpo, scripts):
     q = meta.get("quadro")
     quadro = f'<div class="quadro" aria-hidden="true" style="--q:url(/img/quadros/{q}.webp);--qm:url(/img/quadros/{q}-m.webp)"></div>' if q else ""
     corpo = corpo.replace("{{QUADRO}}", quadro) if "{{QUADRO}}" in corpo else quadro + corpo
+    corpo = corpo.replace("{{TITULO}}", f'<script src="/assets/titulo.js?v={ver("titulo.js")}"></script>')
     if "{{" in corpo:
         sys.exit(f"marcação sem troca em {meta['corpo']}")
     org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
