@@ -199,3 +199,8 @@ em{font-style:normal;color:#5CC8F2}
 @media(max-width:860px) and (max-height:700px){.passos-c h2{font-size:26px}.telas{height:32svh}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(min-width:861px) and (max-width:1180px){.simb{width:min(116px,15vh)}.s3-t .lead{max-width:30ch}.sg-l>*,#comps li{max-width:min(400px,39vw)}.sg-h.sg-h h1{font-size:40px}}
+/* iPhone: com a barra do navegador recolhida a tela é maior que 100svh e aparecia uma faixa da seção seguinte sob a abertura; a abertura passa a ocupar a altura grande e o texto continua na mesma posição */
+@supports (height:100lvh){.hero{height:100lvh}@media(max-width:860px){.hero-t{bottom:calc(126px + 100lvh - 100svh)}}}
+@supports (height:100lvh){.palco .fixo{--dh:calc(100svh - 100lvh);overflow-x:clip;overflow-y:visible;clip-path:inset(0 0 var(--dh) 0)}#rua{bottom:var(--dh);height:calc(100% - var(--dh))}#sombra{bottom:var(--dh)}}
+/* a abertura nasce com o quadro final da cena (já no HTML) e a animação assume depois, sem esperar */
+.pg[data-pg=inicio] .hero>.quadro{display:block}

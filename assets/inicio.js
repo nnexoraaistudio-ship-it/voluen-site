@@ -173,7 +173,7 @@ function abertura(t,y,dt){
  if(!G||calmo)heroi.style.opacity=1-fase(s,.45,.9);else heroi.style.background=s>.40?'none':'';
  if(!G)return;
  if(s>=.999){cena.style.visibility='hidden';return}cena.style.visibility='visible';
- if(!maoOk){if(!mao.complete||!mao.naturalWidth||!sobe(G,TX,mao))return;maoOk=1}if(!ini){ini=t-(Voluen.chegou?6000:0);cena.style.opacity=1;Voluen.mostra()}
+ if(!maoOk){if(!mao.complete||!mao.naturalWidth||!sobe(G,TX,mao))return;maoOk=1}if(!ini){ini=t-6000;cena.style.opacity=1;Voluen.mostra()}
  var q=dens()*qual;ajusta(cena,q);
  var W=cena.width,H=cena.height,peq=W/H<.95,a=(t-ini)/1000,T=calmo?14:a%6000,R=peq?Math.min(W*.255,H*.125):Math.max(Math.min(H*.205,W*.118),W*.092),mv=calmo?0:fase(s,.05,.55),cr=calmo?0:Math.pow(lim((s-.38)/.60,0,1),1.7);
  ms.x+=((temMouse?mx/innerWidth-.5:0)-ms.x)*.05;ms.y+=((temMouse?my/innerHeight-.5:0)-ms.y)*.05;
