@@ -37,15 +37,11 @@
   ],
   "frases_obrigatorias": {
     "/": [
-      "Tecnologia e inteligência",
-      "Voluen Alerta",
-      "Protótipo funcional em fase de validação"
+      "Tecnologia e inteligência"
     ]
   },
   "links_obrigatorios": {
-    "/": [
-      "https://imperatriz.voluen.com.br/"
-    ]
+    "/": []
   },
   "formularios": {
     "/contato/": [

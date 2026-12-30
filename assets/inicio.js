@@ -18,7 +18,7 @@ var olho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInt
 /* ---- quatro frentes ---- */
 $$('.r,[data-split]').forEach(function(e){olho.observe(e)});
 /* cada cartão é uma mola: abre, fecha ou muda de ideia no meio do caminho sem dar tranco */
-var fr=$$('.fr').map(function(f,i){return {e:f,c:f.querySelector('canvas'),h:f.querySelector('h3'),ab:f.querySelector('.ab'),a:i?0:1,v:0,cor:i?0:1,x:.5,y:.6}}),aberto=0;
+var ORD=[2,1,0,3];var fr=$$('.fr').map(function(f,i){return {e:f,c:f.querySelector('canvas'),h:f.querySelector('h3'),ab:f.querySelector('.ab'),a:i?0:1,v:0,cor:i?0:1,x:.5,y:.6}}),aberto=0;
 function abre(k,e){if(k===aberto)return;aberto=k;var o=fr[k],b=o.c.getBoundingClientRect();if(e&&o.cor<.15&&b.width){o.x=lim((e.clientX-b.left)/b.width,0,1);o.y=lim((e.clientY-b.top)/b.height,0,1)}if(calmo)pede()}
 fr.forEach(function(o,i){o.e.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!pequeno.matches)abre(i,e)});o.e.addEventListener('focusin',function(){abre(i)})});
 function mola(o,al,dt){if(calmo){o.a=al;o.v=0;return}var n=Math.max(1,Math.ceil(dt/8)),d=dt/1000/n;while(n--){o.v+=((al-o.a)*46-o.v*13.2)*d;o.a+=o.v*d}}
@@ -248,7 +248,7 @@ function quadro(t){
  /* em aparelho lento, a cena perde resolução antes de perder fluidez */
  if(!document.hidden&&t>5000){lento=dt>30?lento+1:Math.max(0,lento-.5);if(lento>45&&qual>.5){qual-=.17;lento=0}}
  var y=scrollY,vh=innerHeight,r;
- if(atual==='inicio'&&(ver(topoEl)||passou<.999))abertura(t,y,dt);
+ if(atual==='inicio'&&ver(topoEl))abertura(t,0,dt);
  var usaRua=false,p=0;
  if(r=ver(palco)){usaRua=true;p=suave('rua',lim((-r.top-vh*.8)/(r.height-vh*1.8),0,1),dt,150);
   var W0=innerWidth,pq=pequeno.matches,ent=fase(p,.13,.29),qd=fase(p,.44,.58),az=fase(p,.10,.30);
@@ -264,14 +264,14 @@ function quadro(t){
   fr.forEach(function(o,i){var b=pq2?o.e.getBoundingClientRect():null,al=pq2?1-fase(Math.abs(b.top+b.height/2-vh*.5),vh*.30,vh*.55):i===aberto?1:0;if(pq2){o.a=al;o.cor=suave('cor'+i,al,dt,260)}else{mola(o,al,dt);o.cor=calmo?al:o.cor+(al-o.cor)*(1-Math.exp(-dt/(al?430:300)))}
    tot+=1+GR*o.a});
   var ab_=pq2?Lt:(Lt-gp)*(1+GR)/(4+GR),un=(Lt-gp)/tot;
-  fr.forEach(function(o,i){var m=ms4[i],a=pq2?1:o.a,wd=pq2?Lt:un*(1+GR*o.a);if(!pq2)o.e.style.flexGrow=(1+GR*o.a).toFixed(4);else o.e.style.flexGrow='';
+  fr.forEach(function(o,i){var m=ms4[ORD[i]],a=pq2?1:o.a,wd=pq2?Lt:un*(1+GR*o.a);if(!pq2)o.e.style.flexGrow=(1+GR*o.a).toFixed(4);else o.e.style.flexGrow='';
    if(o.w!==ab_){o.w=ab_;o.c.style.width=Math.ceil(ab_*1.06)+'px'}
    o.c.style.transform='translate3d(-50%,0,0) scale('+(1.07-.07*o.a).toFixed(4)+')';
    var hh=o.ab.offsetHeight,ef=Math.min(.66,((Lt-gp)/(4+GR)-44)/o.h.scrollWidth);o.h.style.transform=pq2?'':'translate3d(0,'+((1-a)*hh).toFixed(2)+'px,0) scale('+(ef+(1-ef)*a).toFixed(4)+')';
    var op=pq2?1:fase(a,.42,.96);o.ab.style.opacity=op;o.ab.style.transform=pq2?'':'translate3d(0,'+((1-a)*34).toFixed(2)+'px,0)';
    var vis=ver(o.e);if(!vis){if(m.v&&m!==rua)desliga(m.v);return}if(m===rua)usaRua=true;else if(m.v)liga(m.v);
-   pinta(o.c,m,{x:[.36,.5,.5,.45][i],y:i===2?0:.5,grau:.92,dim:mix(.90,1,o.cor),rv:[o.x,o.y,o.cor>.004?-.16+o.cor*1.9:0],zoom:i===1?1.12:1})})}
- else fr.forEach(function(o,i){var m=ms4[i];if(m.v&&m!==rua&&atual==='inicio')desliga(m.v)});
+   pinta(o.c,m,{x:[.36,.5,.5,.45][ORD[i]],y:ORD[i]===2?0:.5,grau:.92,dim:mix(.90,1,o.cor),rv:[o.x,o.y,o.cor>.004?-.16+o.cor*1.9:0],zoom:ORD[i]===1?1.12:1})})}
+ else fr.forEach(function(o,i){var m=ms4[ORD[i]];if(m.v&&m!==rua&&atual==='inicio')desliga(m.v)});
  if(rua){if(usaRua)liga(rua.v);else desliga(rua.v)}
  if(compr&&(r=ver(fio)))f1.style.strokeDashoffset=compr*(1-(calmo?1:suave('fio',fase(vh-r.top,vh*.35,r.height+vh*.12),dt,190)));
  /* céu */
@@ -398,3 +398,8 @@ document.addEventListener('visibilitychange',pede);
 if(document.fonts)document.fonts.ready.then(desenhaFio);desenhaFio();addEventListener('load',function(){desenhaFio();pede()});
 pede();
 })();
+
+/* vídeos das seções comerciais: só carregam e tocam quando aparecem na tela */
+(function(){var vs=[].slice.call(document.querySelectorAll('video[data-v]'));if(!vs.length||!window.IntersectionObserver)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=(v.dataset.m&&innerWidth<861)?v.dataset.m:v.dataset.v}var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{rootMargin:'120px'});
+vs.forEach(function(v){io.observe(v)})})();

@@ -28,8 +28,8 @@ ICONES = {
  "YouTube": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.84C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.46A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.84c1.6.46 7.8.46 7.8.46s6.2 0 7.8-.46a2.6 2.6 0 0 0 1.8-1.84A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
 }
 
-FRENTES = [("Início", "/"), ("Gestão Pública", "/solucoes/cidades/"), ("Sistemas", "/solucoes/empresas/"),
-           ("Sites", "/solucoes/sites/"), ("Projetos Especiais", "/solucoes/sob-medida/")]
+FRENTES = [("Início", "/"), ("Sites", "/solucoes/sites/"), ("Sistemas", "/solucoes/empresas/"),
+           ("Gestão Pública", "/solucoes/cidades/"), ("Projetos Especiais", "/solucoes/sob-medida/")]
 EMPRESA = [("Soluções", "/solucoes/"), ("Sobre", "/sobre/"), ("Como pensamos", "/como-pensamos/"), ("Segurança", "/seguranca/")]
 VOLTA = '<li class="volta-t"><a href="/"><span aria-hidden="true">← </span>Página inicial</a></li>'
 
@@ -73,11 +73,13 @@ def rodape(meta):
 
 def ld_org():
     return json.dumps({
-        "@context": "https://schema.org", "@type": "Organization", "name": "Voluen",
+        "@context": "https://schema.org", "@type": ["Organization", "ProfessionalService"], "name": "Voluen", "alternateName": "Voluen Soluções",
         "url": SITE + "/", "logo": SITE + "/logo-cor.svg",
         "slogan": "Tecnologia e inteligência para resolver problemas reais.",
         "description": "Empresa de tecnologia de Imperatriz (MA) que desenvolve software e soluções inteligentes para cidades e organizações.",
         "foundingLocation": {"@type": "Place", "name": "Imperatriz, Maranhão, Brasil"},
+        "areaServed": [{"@type": "City", "name": "Imperatriz"}, {"@type": "AdministrativeArea", "name": "Maranhão"}],
+        "knowsAbout": ["criação de sites", "desenvolvimento de software", "sistemas para empresas", "tecnologia para a gestão pública"],
         "email": "contato@voluen.com.br", "sameAs": [u for _, u in REDES]},
         ensure_ascii=False)
 
@@ -102,6 +104,13 @@ def pagina(meta, corpo, scripts):
     if "{{" in corpo:
         sys.exit(f"marcação sem troca em {meta['corpo']}")
     org = f'<script type="application/ld+json">{ld_org()}</script>' if meta["url"] == "/" else ""
+    if meta["url"] not in ("/", "/404.html"):
+        trilha = [{"@type": "ListItem", "position": 1, "name": "Voluen", "item": SITE + "/"}]
+        if meta["url"].startswith("/solucoes/") and meta["url"] != "/solucoes/":
+            trilha.append({"@type": "ListItem", "position": 2, "name": "Soluções", "item": SITE + "/solucoes/"})
+        trilha.append({"@type": "ListItem", "position": len(trilha) + 1, "name": meta["titulo"].split(" | ")[0], "item": url})
+        org = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": trilha}, ensure_ascii=False) + '</script>\n'
+
     return f'''<!doctype html>
 <html lang="pt-BR" class="sem-gl sem3d">
 <head>
