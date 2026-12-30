@@ -255,7 +255,7 @@ function quadro(t){
   /* a luz vem do fim da rua; onde ela passa, um aviso nasce na água e segue vivo no próprio tempo */
   var si=calmo?fase(p,.13,.40):lim((p-.13)/.27,0,1);
   for(var k=0;k<4;k++){var vivo=si*1.15>PR[k]+.03;if(vivo&&!nasc[k])nasc[k]=t;ao[k]=calmo?+vivo:ao[k]+((vivo?1:0)-ao[k])*(1-Math.exp(-dt/320));if(!vivo&&ao[k]<.01)nasc[k]=0;av[k]=nasc[k]?(calmo?7.5:Math.min((t-nasc[k])/1000,3000)):0}
-  pinta(cRua,pal,{si:.0001,av:sem4,ao:sem4,dim:mix(mix(1,.80,az),.42,qd),grau:mix(.10,.74,az),x:pq?.40:.5});
+  pinta(cRua,pal,{si:.0001,av:sem4,ao:sem4,dim:mix(mix(.72,.64,az),.42,qd),grau:mix(.10,.74,az),x:pq?.40:.5});
   var a=fase(p,.16,.25),b=fase(p,.29,.36)*(1-fase(p,.44,.50));
   g1.style.opacity=(1-a)*fase(passou,.80,.99);g1.style.transform='translateX('+a*-7+'vw)';gg2.style.opacity=b;gg2.style.transform='translateX('+(1-fase(p,.27,.37))*7+'vw)';
   var c=fase(p,.49,.56);ag.style.visibility=c>0?'visible':'hidden';ag.style.opacity=c;ag.style.transform='translateY('+(1-c)*50+'px)';
