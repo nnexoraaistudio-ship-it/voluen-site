@@ -36,7 +36,7 @@ canvas{display:block}
 @media(prefers-reduced-transparency:reduce){.lam{-webkit-backdrop-filter:none;backdrop-filter:none;background:#051a3d}}
 
 /* abertura */
-.hero-p{position:relative;z-index:3;height:240vh;margin-bottom:-180vh;pointer-events:none}.hero-p a{pointer-events:auto}
+.hero-p{position:relative;z-index:3;pointer-events:none}.hero-p a{pointer-events:auto}
 .hero{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 80% at 74% 42%,#06307c,#020b20)}
 .hero.sem3d{background:#01060f url(/img/inicio/abertura.jpg) 70% 0/cover}
 #cena{transition:opacity .7s ease;position:absolute;inset:0;width:100%;height:100%}
@@ -204,3 +204,37 @@ em{font-style:normal;color:#5CC8F2}
 @supports (height:100lvh){.palco .fixo{--dh:calc(100svh - 100lvh);overflow-x:clip;overflow-y:visible;clip-path:inset(0 0 var(--dh) 0)}#rua{bottom:var(--dh);height:calc(100% - var(--dh))}#sombra{bottom:var(--dh)}}
 /* a abertura nasce com o quadro final da cena (já no HTML) e a animação assume depois, sem esperar */
 .pg[data-pg=inicio] .hero>.quadro{display:block}
+
+/* sites e sistemas: o foco comercial da página inicial */
+.hero-l{margin-top:22px;max-width:24ch;font-size:clamp(18px,1.5vw,23px);line-height:1.4;color:#E3EDF9}
+.vit,.sis{position:relative;z-index:2;background:#020A1A}
+.vit{padding-block:clamp(80px,10vw,150px)}
+.vit-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.selo-l{display:inline-block;margin-bottom:22px;padding:8px 18px;border-radius:99px;border:1px solid #2BB3E6;background:#2BB3E61f;color:#8be0fb;font:600 13px/1.3 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.vit h2,.sis h2{font-size:clamp(36px,4.6vw,68px)}
+.vit .lead,.sis .lead{margin-top:20px;color:#DCE7F5}
+.preco{margin-top:26px;font:600 clamp(48px,5.4vw,76px)/1 Outfit,sans-serif;color:#fff;letter-spacing:-.03em}
+.preco small{display:block;font:500 15px/1.4 Inter,sans-serif;letter-spacing:0;color:#8be0fb;margin-bottom:6px}
+.preco sup{font-size:.42em;vertical-align:top;position:relative;top:.18em}
+.preco span{display:block;margin-top:10px;font:500 16px/1.4 Inter,sans-serif;letter-spacing:0;color:#C3D3E8}
+.vit-v{margin:0;border-radius:26px;overflow:hidden;background:#051227;border:1px solid #2BB3E655;box-shadow:0 40px 100px -50px #2BB3E6}
+.vit-v video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.vit-v figcaption{padding:14px 22px;font-size:14px;color:#C9DAF0}
+.demos{display:flex;gap:16px;margin-top:clamp(40px,5vw,72px);padding-bottom:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#2BB3E6 transparent}
+.demos li{flex:0 0 clamp(220px,21vw,290px);scroll-snap-align:start}
+.demos a{display:block;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#051227;border:1px solid #17345f;text-decoration:none;transition:transform .5s var(--ease),border-color .3s}
+.demos img{width:100%;height:100%;object-fit:cover;object-position:top}
+.demos span{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:99px;background:#04163acc;color:#fff;font:600 14px/1.2 Inter,sans-serif}
+@media(hover:hover){.demos a:hover{transform:translateY(-6px);border-color:#2BB3E6}}
+.vit .miudo{margin-top:18px}
+.sis{overflow:hidden;padding-block:clamp(80px,10vw,150px)}
+.sis-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.sis::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#020A1A 8%,#020A1Acc 45%,#020A1A66)}
+.sis-g{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.pts{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.pts li{position:relative;padding-left:30px;font-size:19px;color:#fff}
+.pts li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;border-radius:50%;background:var(--ciano);box-shadow:0 0 18px 2px #2bb3e6}
+.sis .miudo{margin-top:20px}
+.sis-f{margin:0;border-radius:24px;overflow:hidden;border:1px solid #ffffff33;box-shadow:0 40px 100px -40px #000,0 0 80px -30px #2BB3E6;background:#cfe6fa;aspect-ratio:1.45/1}
+.sis-f img{width:142%;max-width:none;height:auto}
+@media(max-width:860px){.vit-g,.sis-g{grid-template-columns:1fr}.vit-v{order:-1}.hero-l{max-width:20ch}.sis::before{background:linear-gradient(180deg,#020A1Acc,#020A1AE6)}.pts li{font-size:18px}.demos li{flex-basis:62vw}}

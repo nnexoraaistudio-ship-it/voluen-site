@@ -3,9 +3,9 @@
   "arquivo": "index.html",
   "url": "/",
   "corpo": "inicio.html",
-  "titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
-  "og_titulo": "Voluen | Empresa de tecnologia em Imperatriz, Maranhão",
-  "descricao": "Empresa de tecnologia de Imperatriz (MA). Quatro frentes: Gestão Pública, Sistemas, Sites e Projetos Especiais. Produtos: Voluen Agenda e Voluen Alerta.",
+  "titulo": "Voluen | Sites e sistemas em Imperatriz, Maranhão",
+  "og_titulo": "Voluen | Sites e sistemas em Imperatriz, Maranhão",
+  "descricao": "Criação de sites e sistemas em Imperatriz (MA): sites profissionais a partir de R$ 99,90 por mês, Voluen Agenda para clínicas, gestão pública e projetos especiais.",
   "scripts": [
    "inicio.js"
   ],
