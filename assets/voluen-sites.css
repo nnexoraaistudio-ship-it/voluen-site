@@ -268,3 +268,11 @@ footer{border-top:1px solid #123058;background:#020814;padding-block:56px 40px}
 .zap{position:fixed;right:18px;bottom:18px;z-index:30;display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:99px;background:#1fb77a;color:#022b1b;font:700 16px/1 Inter,sans-serif;text-decoration:none;box-shadow:0 10px 30px -8px #1fb77a}
 .zap:active{transform:scale(1.05)}
 @media(max-width:860px){.pq-g{grid-template-columns:1fr}.zap{right:12px;bottom:12px;left:12px;justify-content:center}}
+/* ajuste do cartão anual: títulos alinhados no topo, rodapé largo embaixo */
+.pc.dest{align-items:start;align-content:stretch;grid-template-rows:1fr auto}
+.pc-f{grid-column:1/-1;display:flex;align-items:center;gap:26px;padding:22px clamp(28px,3vw,44px) 0 0;margin-top:18px;border-top:1px solid #ffffff2e}
+.pc-f .bt{min-height:58px;padding-inline:34px;font-size:18px;flex:none}
+.pc-f .pc-m{margin:0;padding:0;max-width:56ch}
+.pc.dest .pc-l{gap:17px}.pc.dest .pc-l li{font-size:19px}
+.pc-de{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}.pc-de span{margin:0;white-space:nowrap}
+@media(max-width:860px){.pc-f{flex-direction:column;align-items:stretch;gap:14px;padding-right:0}.pc-f .bt{width:100%}.pc.dest{grid-template-rows:auto}.pc-de s{font-size:15px}.pc-de span{font-size:12.5px;padding-inline:8px}}
