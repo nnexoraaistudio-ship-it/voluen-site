@@ -36,7 +36,7 @@ canvas{display:block}
 @media(prefers-reduced-transparency:reduce){.lam{-webkit-backdrop-filter:none;backdrop-filter:none;background:#051a3d}}
 
 /* abertura */
-.hero-p{position:relative;z-index:3;pointer-events:none}.hero-p a{pointer-events:auto}
+.hero-p{position:relative;z-index:3;height:240vh;margin-bottom:-180vh;pointer-events:none}.hero-p a{pointer-events:auto}.hero-p a{pointer-events:auto}
 .hero{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 80% at 74% 42%,#06307c,#020b20)}
 .hero.sem3d{background:#01060f url(/img/inicio/abertura.jpg) 70% 0/cover}
 #cena{transition:opacity .7s ease;position:absolute;inset:0;width:100%;height:100%}
@@ -238,3 +238,4 @@ em{font-style:normal;color:#5CC8F2}
 .sis-f{margin:0;border-radius:24px;overflow:hidden;border:1px solid #ffffff33;box-shadow:0 40px 100px -40px #000,0 0 80px -30px #2BB3E6;background:#cfe6fa;aspect-ratio:1.45/1}
 .sis-f img{width:142%;max-width:none;height:auto}
 @media(max-width:860px){.vit-g,.sis-g{grid-template-columns:1fr}.vit-v{order:-1}.hero-l{max-width:20ch}.sis::before{background:linear-gradient(180deg,#020A1Acc,#020A1AE6)}.pts li{font-size:18px}.demos li{flex-basis:62vw}}
+.jan img{aspect-ratio:1300/756;object-fit:cover;object-position:top}
