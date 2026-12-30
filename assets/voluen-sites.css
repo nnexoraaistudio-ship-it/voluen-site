@@ -229,3 +229,9 @@ footer{border-top:1px solid #123058;background:#020814;padding-block:56px 40px}
 @keyframes pulso{50%{box-shadow:0 0 0 8px #2BB3E622}}
 @media(max-width:860px){.pc.dest{transform:none}}
 @media(prefers-reduced-motion:reduce){.pc.dest::before,.pc.dest .pc-v,.pc.dest .pc-fita{animation:none}}
+/* comercial: preço cheio riscado + economia */
+.pc-de s{color:#ff6b6b;text-decoration-thickness:2px;font-weight:600;font-size:17px}
+.pc.dest .pc-de s{color:#ffb3b3}
+.pc-de span{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;background:#ffffff1c;font-size:13px;font-weight:600;color:#E6EEF9}
+.pc-eco{align-self:flex-start;padding:7px 14px;border-radius:99px;background:#1fb77a;color:#022b1b;font:700 14px/1.2 Inter,sans-serif}
+.selo-l{background:#2BB3E61f}
