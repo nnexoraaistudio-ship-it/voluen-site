@@ -248,7 +248,7 @@ function quadro(t){
  /* em aparelho lento, a cena perde resolução antes de perder fluidez */
  if(!document.hidden&&t>5000){lento=dt>30?lento+1:Math.max(0,lento-.5);if(lento>45&&qual>.5){qual-=.17;lento=0}}
  var y=scrollY,vh=innerHeight,r;
- if(atual==='inicio'&&ver(topoEl))abertura(t,0,dt);
+ if(atual==='inicio'&&(ver(topoEl)||passou<.999))abertura(t,y,dt);
  var usaRua=false,p=0;
  if(r=ver(palco)){usaRua=true;p=suave('rua',lim((-r.top-vh*.8)/(r.height-vh*1.8),0,1),dt,150);
   var W0=innerWidth,pq=pequeno.matches,ent=fase(p,.13,.29),qd=fase(p,.44,.58),az=fase(p,.10,.30);
