@@ -217,3 +217,15 @@ footer{border-top:1px solid #123058;background:#020814;padding-block:56px 40px}
 .pc .bt .lam{display:none}
 .pc.dest .bt.azul{background:#fff;color:#072B5A}
 .pc .bt.linha{background:none;border-color:#5d97cf}
+/* destaque do plano anual */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.pc.dest{z-index:1;transform:scale(1.03);transform-origin:center;box-shadow:0 30px 110px -26px #2BB3E6,0 0 0 1px #8be0fb55}
+.pc.dest::before{content:"";position:absolute;inset:-2px;border-radius:30px;padding:2px;z-index:-1;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 55%,#2BB3E6 75%,#fff 85%,#2BB3E6 92%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:gira 4.5s linear infinite}
+.pc.dest .pc-v{background:linear-gradient(100deg,#fff 30%,#8be0fb 48%,#fff 66%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:brilho 3.8s ease-in-out infinite}
+.pc.dest .pc-v small{-webkit-text-fill-color:#D3E4F7}
+.pc.dest .pc-fita{animation:pulso 2.4s ease-in-out infinite}
+@keyframes gira{to{--ang:360deg}}
+@keyframes brilho{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes pulso{50%{box-shadow:0 0 0 8px #2BB3E622}}
+@media(max-width:860px){.pc.dest{transform:none}}
+@media(prefers-reduced-motion:reduce){.pc.dest::before,.pc.dest .pc-v,.pc.dest .pc-fita{animation:none}}
