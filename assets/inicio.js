@@ -191,7 +191,7 @@ function abertura(t,y,dt){
 var of=document.createElement('canvas'),g2=null,u2;
 var M={};function midia(n,ve){return M[n]||(M[n]={v:ve?video(ve):null,i:foto(n),t:null,p:null,q:-1})}
 function texs(m){if(!m.t){m.t=textura(g2);m.p=textura(g2)}}
-var rua=null,ms4=[];if(noIni){rua=midia('rua',innerWidth<861?'rua-m':'rua');ms4=[rua,midia('recepcao','recepcao'),midia('site'),midia('codigo','codigo')]}
+var rua=null,pal=null,ms4=[],sem4=new Float32Array(4);if(noIni){rua=midia('rua',innerWidth<861?'rua-m':'rua');pal=midia('palco',innerWidth<861?'palco-m':'palco');ms4=[rua,midia('recepcao','recepcao'),midia('site'),midia('codigo','codigo')]}
 function pinta(c,m,o){
  var q=(o.q||1)*Math.min(dens(),1.5)*qual;if(!ajusta(c,q))return;var W=c.width,H=c.height,x=c.getContext('2d'),f=m.v&&m.v.readyState>=2?m.v:m.i;
  var fw=f.videoWidth||f.naturalWidth,fh=f.videoHeight||f.naturalHeight;if(!fw||(f===m.i&&!f.complete))return;
@@ -249,13 +249,13 @@ function quadro(t){
  if(!document.hidden&&t>5000){lento=dt>30?lento+1:Math.max(0,lento-.5);if(lento>45&&qual>.5){qual-=.17;lento=0}}
  var y=scrollY,vh=innerHeight,r;
  if(atual==='inicio'&&(ver(topoEl)||passou<.999))abertura(t,y,dt);
- var usaRua=false,p=0;
- if(r=ver(palco)){usaRua=true;p=suave('rua',lim((-r.top-vh*.8)/(r.height-vh*1.8),0,1),dt,150);
+ var usaRua=false,usaPal=false,p=0;
+ if(r=ver(palco)){usaPal=true;p=suave('rua',lim((-r.top-vh*.8)/(r.height-vh*1.8),0,1),dt,150);
   var W0=innerWidth,pq=pequeno.matches,ent=fase(p,.13,.29),qd=fase(p,.44,.58),az=fase(p,.10,.30);
   /* a luz vem do fim da rua; onde ela passa, um aviso nasce na água e segue vivo no próprio tempo */
   var si=calmo?fase(p,.13,.40):lim((p-.13)/.27,0,1);
   for(var k=0;k<4;k++){var vivo=si*1.15>PR[k]+.03;if(vivo&&!nasc[k])nasc[k]=t;ao[k]=calmo?+vivo:ao[k]+((vivo?1:0)-ao[k])*(1-Math.exp(-dt/320));if(!vivo&&ao[k]<.01)nasc[k]=0;av[k]=nasc[k]?(calmo?7.5:Math.min((t-nasc[k])/1000,3000)):0}
-  pinta(cRua,rua,{si:Math.max(si,.0001),av:av,ao:ao,dim:mix(mix(1,.80,az),.42,qd),grau:mix(.10,.74,az),x:pq?.40:.5});
+  pinta(cRua,pal,{si:.0001,av:sem4,ao:sem4,dim:mix(mix(.72,.64,az),.42,qd),grau:mix(.10,.74,az),x:pq?.40:.5});
   var a=fase(p,.16,.25),b=fase(p,.29,.36)*(1-fase(p,.44,.50));
   g1.style.opacity=(1-a)*fase(passou,.80,.99);g1.style.transform='translateX('+a*-7+'vw)';gg2.style.opacity=b;gg2.style.transform='translateX('+(1-fase(p,.27,.37))*7+'vw)';
   var c=fase(p,.49,.56);ag.style.visibility=c>0?'visible':'hidden';ag.style.opacity=c;ag.style.transform='translateY('+(1-c)*50+'px)';
@@ -273,6 +273,7 @@ function quadro(t){
    pinta(o.c,m,{x:[.36,.5,.5,.45][ORD[i]],y:ORD[i]===2?0:.5,grau:.92,dim:mix(.90,1,o.cor),rv:[o.x,o.y,o.cor>.004?-.16+o.cor*1.9:0],zoom:ORD[i]===1?1.12:1})})}
  else fr.forEach(function(o,i){var m=ms4[ORD[i]];if(m.v&&m!==rua&&atual==='inicio')desliga(m.v)});
  if(rua){if(usaRua)liga(rua.v);else desliga(rua.v)}
+ if(pal){if(usaPal)liga(pal.v);else desliga(pal.v)}
  if(compr&&(r=ver(fio)))f1.style.strokeDashoffset=compr*(1-(calmo?1:suave('fio',fase(vh-r.top,vh*.35,r.height+vh*.12),dt,190)));
  /* céu */
  var ini=atual==='inicio',topo=ini?ver(metodo)||ver(fim)||ver(rodape):true;ceu.style.visibility=topo&&u3?'visible':'hidden';if(u3&&!ceu._v){ceu._v=1;ceu.style.opacity=1}
